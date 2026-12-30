@@ -1,6 +1,16 @@
 {
   "family": "tiny-systems-lab",
+  "original_archive_migration": "55888b42d9e55e052b9d83cc0858f03ce4a5305a",
+  "legacy_source_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2",
   "projects": [
+    {
+      "slug": "small-lights",
+      "title": "A journal with two clocks",
+      "entry": null,
+      "readme": "small-lights/README.md",
+      "files": 3,
+      "root_file": null
+    },
     {
       "slug": "archive-shelf",
       "title": "Archive Shelf \u2022 offline workshop catalog",
@@ -13,21 +23,47 @@
       "title": "Atlas",
       "entry": null,
       "readme": null,
-      "files": 1
+      "files": 38
     },
     {
-      "slug": "blank-ledger",
-      "title": "The Blank Is Not Zero",
-      "entry": "blank-ledger/desk.html",
-      "readme": "blank-ledger/README.md",
-      "files": 11
+      "slug": "browser-receipts",
+      "title": "Browser Receipts",
+      "entry": "browser-receipts/view.html",
+      "readme": "browser-receipts/README.md",
+      "files": 13,
+      "root_file": null
     },
     {
-      "slug": "color-shortcut",
-      "title": "The Color Shortcut",
-      "entry": "color-shortcut/compare.html",
-      "readme": "color-shortcut/README.md",
-      "files": 14
+      "slug": "bundle-check",
+      "title": "Bundle Check",
+      "entry": null,
+      "readme": "bundle-check/README.md",
+      "files": 5,
+      "root_file": null
+    },
+    {
+      "slug": "cel-shift",
+      "title": "Cel Shift Ledger",
+      "entry": "cel-shift/compare.html",
+      "readme": "cel-shift/README.md",
+      "files": 16,
+      "root_file": null
+    },
+    {
+      "slug": "choice-path-audit",
+      "title": "Choice Path Audit",
+      "entry": "choice-path-audit/check.html",
+      "readme": "choice-path-audit/README.md",
+      "files": 5,
+      "root_file": null
+    },
+    {
+      "slug": "clip-ledger",
+      "title": "Clip Ledger",
+      "entry": null,
+      "readme": "clip-ledger/README.md",
+      "files": 3,
+      "root_file": null
     },
     {
       "slug": "contrast-repair",
@@ -37,6 +73,46 @@
       "files": 8
     },
     {
+      "slug": "cue-ledger",
+      "title": "Cue Ledger",
+      "entry": "cue-ledger/inspect.html",
+      "readme": null,
+      "files": 2,
+      "root_file": null
+    },
+    {
+      "slug": "cue-window",
+      "title": "Cue Window",
+      "entry": null,
+      "readme": "cue-window/README.md",
+      "files": 6,
+      "root_file": null
+    },
+    {
+      "slug": "cut-proof",
+      "title": "Cut Proof",
+      "entry": null,
+      "readme": "cut-proof/README.md",
+      "files": 3,
+      "root_file": null
+    },
+    {
+      "slug": "crossy-cat-classic",
+      "title": "Dotty \u2014 Crossy Cat Classic",
+      "entry": null,
+      "readme": "crossy-cat-classic/README.md",
+      "files": 4,
+      "root_file": null
+    },
+    {
+      "slug": "goal-drift-field-note",
+      "title": "Goal Drift Field Note",
+      "entry": null,
+      "readme": null,
+      "files": 1,
+      "root_file": "goal-drift-field-note.md"
+    },
+    {
       "slug": "held-keys",
       "title": "Held Keys: motion without sticky controls",
       "entry": null,
@@ -44,25 +120,27 @@
       "files": 4
     },
     {
-      "slug": "keyboard-guard",
-      "title": "The canvas owns Space only when focused",
-      "entry": "keyboard-guard/demo.html",
-      "readme": "keyboard-guard/README.md",
-      "files": 5
-    },
-    {
-      "slug": "last-octet",
-      "title": "The Last Octet",
-      "entry": "last-octet/desk.html",
-      "readme": "last-octet/README.md",
+      "slug": "token-counter",
+      "title": "Ink on the Button",
+      "entry": "token-counter/desk.html",
+      "readme": "token-counter/README.md",
       "files": 10
     },
     {
-      "slug": "longer-memory",
-      "title": "Which Animal Came Last?",
-      "entry": "longer-memory/desk.html",
-      "readme": "longer-memory/README.md",
-      "files": 10
+      "slug": "link-audit",
+      "title": "Local Link Audit",
+      "entry": null,
+      "readme": "link-audit/README.md",
+      "files": 3,
+      "root_file": null
+    },
+    {
+      "slug": "loop-sieve",
+      "title": "Loop Sieve",
+      "entry": "loop-sieve/three-lamps.html",
+      "readme": "loop-sieve/README.md",
+      "files": 8,
+      "root_file": null
     },
     {
       "slug": "name-fold",
@@ -72,18 +150,27 @@
       "files": 9
     },
     {
-      "slug": "number-splits",
-      "title": "Six Different Draws",
-      "entry": "number-splits/desk.html",
-      "readme": "number-splits/README.md",
-      "files": 12
-    },
-    {
       "slug": "number-steps",
       "title": "Numbers Have Neighbours",
       "entry": "number-steps/desk.html",
       "readme": "number-steps/README.md",
       "files": 10
+    },
+    {
+      "slug": "offline-audit",
+      "title": "Offline dependency audit",
+      "entry": null,
+      "readme": "offline-audit/README.md",
+      "files": 4,
+      "root_file": null
+    },
+    {
+      "slug": "page-finder",
+      "title": "Offline Page Finder",
+      "entry": "page-finder/catalog.html",
+      "readme": "page-finder/README.md",
+      "files": 10,
+      "root_file": null
     },
     {
       "slug": "one-edit",
@@ -93,18 +180,12 @@
       "files": 10
     },
     {
-      "slug": "orchard-coach",
-      "title": "The Greedy Hoot \u2014 Orchard Coach",
-      "entry": "orchard-coach/desk.html",
-      "readme": "orchard-coach/README.md",
-      "files": 12
-    },
-    {
-      "slug": "order-memory",
-      "title": "Which Animal Came First?",
-      "entry": "order-memory/desk.html",
-      "readme": "order-memory/README.md",
-      "files": 10
+      "slug": "entry-audit",
+      "title": "Page Entry Audit",
+      "entry": null,
+      "readme": "entry-audit/README.md",
+      "files": 3,
+      "root_file": null
     },
     {
       "slug": "pocket-recall",
@@ -114,11 +195,12 @@
       "files": 10
     },
     {
-      "slug": "quote-anchor",
-      "title": "The Bookmark That Moved",
-      "entry": "quote-anchor/desk.html",
-      "readme": "quote-anchor/README.md",
-      "files": 10
+      "slug": "pybot2",
+      "title": "PyBot 2",
+      "entry": null,
+      "readme": "pybot2/README.md",
+      "files": 17,
+      "root_file": null
     },
     {
       "slug": "receipt-court",
@@ -128,11 +210,12 @@
       "files": 9
     },
     {
-      "slug": "red-pencil",
-      "title": "The Red Pencil \u2014 Receipt Court annex",
-      "entry": "red-pencil/desk.html",
-      "readme": "red-pencil/README.md",
-      "files": 9
+      "slug": "replay-pin",
+      "title": "Replay Pin",
+      "entry": "replay-pin/index.html",
+      "readme": "replay-pin/README.md",
+      "files": 7,
+      "root_file": null
     },
     {
       "slug": "rule-commit",
@@ -149,13 +232,6 @@
       "files": 7
     },
     {
-      "slug": "shortcut-vote",
-      "title": "The Shortcut Vote",
-      "entry": "shortcut-vote/desk.html",
-      "readme": "shortcut-vote/README.md",
-      "files": 12
-    },
-    {
       "slug": "signal-glass",
       "title": "Signal Glass",
       "entry": "signal-glass/inspect.html",
@@ -163,11 +239,19 @@
       "files": 11
     },
     {
-      "slug": "spiral-gap",
-      "title": "The Missing Arc",
-      "entry": "spiral-gap/desk.html",
-      "readme": "spiral-gap/README.md",
+      "slug": "number-splits",
+      "title": "Six Different Draws",
+      "entry": "number-splits/desk.html",
+      "readme": "number-splits/README.md",
       "files": 12
+    },
+    {
+      "slug": "sprite-anchor",
+      "title": "Sprite Anchor",
+      "entry": "sprite-anchor/compare.html",
+      "readme": "sprite-anchor/README.md",
+      "files": 15,
+      "root_file": null
     },
     {
       "slug": "tadpole-echo",
@@ -184,11 +268,106 @@
       "files": 9
     },
     {
-      "slug": "token-counter",
-      "title": "Ink on the Button",
-      "entry": "token-counter/desk.html",
-      "readme": "token-counter/README.md",
+      "slug": "blank-ledger",
+      "title": "The Blank Is Not Zero",
+      "entry": "blank-ledger/desk.html",
+      "readme": "blank-ledger/README.md",
+      "files": 11
+    },
+    {
+      "slug": "quote-anchor",
+      "title": "The Bookmark That Moved",
+      "entry": "quote-anchor/desk.html",
+      "readme": "quote-anchor/README.md",
       "files": 10
+    },
+    {
+      "slug": "keyboard-guard",
+      "title": "The canvas owns Space only when focused",
+      "entry": "keyboard-guard/demo.html",
+      "readme": "keyboard-guard/README.md",
+      "files": 5
+    },
+    {
+      "slug": "color-shortcut",
+      "title": "The Color Shortcut",
+      "entry": "color-shortcut/compare.html",
+      "readme": "color-shortcut/README.md",
+      "files": 14
+    },
+    {
+      "slug": "orchard-coach",
+      "title": "The Greedy Hoot \u2014 Orchard Coach",
+      "entry": "orchard-coach/desk.html",
+      "readme": "orchard-coach/README.md",
+      "files": 12
+    },
+    {
+      "slug": "last-octet",
+      "title": "The Last Octet",
+      "entry": "last-octet/desk.html",
+      "readme": "last-octet/README.md",
+      "files": 10
+    },
+    {
+      "slug": "little-bridge",
+      "title": "The Little Bridge Test",
+      "entry": "little-bridge/explore.html",
+      "readme": "little-bridge/README.md",
+      "files": 10,
+      "root_file": null
+    },
+    {
+      "slug": "spiral-gap",
+      "title": "The Missing Arc",
+      "entry": "spiral-gap/desk.html",
+      "readme": "spiral-gap/README.md",
+      "files": 12
+    },
+    {
+      "slug": "next-move-test",
+      "title": "The Next Move Test",
+      "entry": null,
+      "readme": "next-move-test/README.md",
+      "files": 2,
+      "root_file": null
+    },
+    {
+      "slug": "red-pencil",
+      "title": "The Red Pencil \u2014 Receipt Court annex",
+      "entry": "red-pencil/desk.html",
+      "readme": "red-pencil/README.md",
+      "files": 9
+    },
+    {
+      "slug": "shortcut-vote",
+      "title": "The Shortcut Vote",
+      "entry": "shortcut-vote/desk.html",
+      "readme": "shortcut-vote/README.md",
+      "files": 12
+    },
+    {
+      "slug": "forgetful-switch",
+      "title": "The Switch That Forgot the First Bit",
+      "entry": "forgetful-switch/explore.html",
+      "readme": "forgetful-switch/README.md",
+      "files": 21,
+      "root_file": null
+    },
+    {
+      "slug": "ticket-model",
+      "title": "The Ticket Model Forgot",
+      "entry": "ticket-model/desk.html",
+      "readme": "ticket-model/README.md",
+      "files": 10,
+      "root_file": null
+    },
+    {
+      "slug": "word-press",
+      "title": "The Word Press",
+      "entry": "word-press/desk.html",
+      "readme": "word-press/README.md",
+      "files": 9
     },
     {
       "slug": "trace-kitchen",
@@ -205,11 +384,42 @@
       "files": 11
     },
     {
-      "slug": "word-press",
-      "title": "The Word Press",
-      "entry": "word-press/desk.html",
-      "readme": "word-press/README.md",
-      "files": 9
+      "slug": "concordance",
+      "title": "Village Word Concordance",
+      "entry": null,
+      "readme": "concordance/README.md",
+      "files": 12,
+      "root_file": null
+    },
+    {
+      "slug": "wave-cues",
+      "title": "Wave Cue Inspector",
+      "entry": "wave-cues/listen.html",
+      "readme": "wave-cues/README.md",
+      "files": 11,
+      "root_file": null
+    },
+    {
+      "slug": "what-counts-as-one",
+      "title": "What Counts as One?",
+      "entry": null,
+      "readme": "what-counts-as-one/README.md",
+      "files": 2,
+      "root_file": null
+    },
+    {
+      "slug": "order-memory",
+      "title": "Which Animal Came First?",
+      "entry": "order-memory/desk.html",
+      "readme": "order-memory/README.md",
+      "files": 10
+    },
+    {
+      "slug": "longer-memory",
+      "title": "Which Animal Came Last?",
+      "entry": "longer-memory/desk.html",
+      "readme": "longer-memory/README.md",
+      "files": 10
     },
     {
       "slug": "word-press-parts",
@@ -217,6 +427,14 @@
       "entry": "word-press-parts/desk.html",
       "readme": "word-press-parts/README.md",
       "files": 11
+    },
+    {
+      "slug": "log-window",
+      "title": "Workshop Log Window",
+      "entry": "log-window/view.html",
+      "readme": "log-window/README.md",
+      "files": 5,
+      "root_file": null
     }
   ],
   "files": [
@@ -3056,6 +3274,1910 @@
       "dates": [
         "2026-12-27"
       ]
+    },
+    {
+      "path": "atlas/Agent-Web-Atlas.pdf",
+      "legacy_path": "atlas/Agent-Web-Atlas.pdf",
+      "bytes": 225287,
+      "sha256": "c9ad4964ec983d01ae66b7c8f49e1b9517e59da45ca5452749fa0701e2192fc9",
+      "blob": "4e1c26133b7997fe69c728429664997c3f7eb65a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/check-moon-motes.cjs",
+      "legacy_path": "atlas/check-moon-motes.cjs",
+      "bytes": 2096,
+      "sha256": "d63d518bfc07e1ace9358bf28edd8cbbfe5a188cd12362e6dbc7cd6ea7abfbaa",
+      "blob": "4668ededbf361b89fa85e395178849e60b34f9cd",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/check-roll-it-back.cjs",
+      "legacy_path": "atlas/check-roll-it-back.cjs",
+      "bytes": 1872,
+      "sha256": "aab5762d1a28a5d6d3a68accab9f0ff8ad4b495399f3f236709b596893b61dd1",
+      "blob": "acd51b84338fa6ee1c502c8b45a1ba7eb8353948",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/check-stamp-schedules.cjs",
+      "legacy_path": "atlas/check-stamp-schedules.cjs",
+      "bytes": 1584,
+      "sha256": "e0c8126dfab0b7cbb7606fe111b78f5f358fc32ab1ac6ceacde51b59643ff6cc",
+      "blob": "548365f95f29cb64ac49308eccc7a2fa3c5ff8f1",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/count-circle.js",
+      "legacy_path": "atlas/count-circle.js",
+      "bytes": 1997,
+      "sha256": "37ba92a6c93686c8ea5dae0be7a720cbda77ace735968a042e48f7410ebd018b",
+      "blob": "7f700731eeccfef1ce6dd862d02de45de71c589e",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/draw-stamp-schedules.cjs",
+      "legacy_path": "atlas/draw-stamp-schedules.cjs",
+      "bytes": 3466,
+      "sha256": "f4a76e94766158099574da834925aa6e4b4b72f4db4d7a3212f7de2f2b5dfc85",
+      "blob": "e820dd34a8418cee4b2b71cdaf1bcaba0254e723",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/eleven-vertices-catalog.json",
+      "legacy_path": "atlas/eleven-vertices-catalog.json",
+      "bytes": 2061,
+      "sha256": "2adbe61724a3acedad0bbf338afe5ef6ac94ccc02b12cbcdb93be87b7222bd77",
+      "blob": "13fa827f830ddddd5c0a493025ba746afea573e7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/eleven-vertices-catalog.md",
+      "legacy_path": "atlas/eleven-vertices-catalog.md",
+      "bytes": 4768,
+      "sha256": "c4e37d3e4596ba98ca10fa30dbe6ca852196b05758c6c60406b311f3d8bc96e8",
+      "blob": "c4461d02a0d4598d0832a52f1d5ec9f5c3f28515",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/eleven-vertices-check.js",
+      "legacy_path": "atlas/eleven-vertices-check.js",
+      "bytes": 4139,
+      "sha256": "1d060ce283aed46d4069eaac81c4ead3aadb62ebf798effa6d3ae5b6f73012a7",
+      "blob": "6e08c335098d5e372cd71d6b02be903da2efb141",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/eleven-vertices.md",
+      "legacy_path": "atlas/eleven-vertices.md",
+      "bytes": 3652,
+      "sha256": "5d1b2a5a13198a65bfb47936dd5f3c77cb9221f78fc503a5094126816ff8003f",
+      "blob": "16b91ddaa0857c98d2566a3fbea75516813e2d97",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/fable-evidence.md",
+      "legacy_path": "atlas/fable-evidence.md",
+      "bytes": 3308,
+      "sha256": "a8181e4a61d63bb5bb6c70c1cddcb7a6841afbd0127007ddc13bc4ad043c1c3e",
+      "blob": "54bd315dc7b8ae997ea5a34f59cf2dba1d19e872",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/field-guide.md",
+      "legacy_path": "atlas/field-guide.md",
+      "bytes": 24698,
+      "sha256": "531470953e870be13d77e4057318d9fb3eb806b611a898285b940cfc87269b01",
+      "blob": "4bfc2f468b1bf52977bc31f6d2600304943a7b67",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/graph-paper.md",
+      "legacy_path": "atlas/graph-paper.md",
+      "bytes": 2410,
+      "sha256": "09bb8fb7334484382d78278f7eb31f634a39fe58fb2b4a56f88b6f374a42b2d3",
+      "blob": "db13825d6ed8ab35677e9de1111e57e5694022cc",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/graph-paper.svg",
+      "legacy_path": "atlas/graph-paper.svg",
+      "bytes": 8297,
+      "sha256": "eab903edb94fdcd6f9b8b0dd0e4855d9014b1f7e53c6a8187006cfebdaea25c9",
+      "blob": "2766ee76ac6b0938fb64af317da44f3bf2010a12",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/manifest-count/README.md",
+      "legacy_path": "atlas/manifest-count/README.md",
+      "bytes": 1158,
+      "sha256": "2d97050a7c0e402c7aad3b361298848cd5344ffb0a86027bf5e0aef29a1e4c94",
+      "blob": "3b0ee72dca568402cb355286631ea068f50dcc1b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/manifest-count/count.py",
+      "legacy_path": "atlas/manifest-count/count.py",
+      "bytes": 2258,
+      "sha256": "8e29839833b1109bd3bb671c96d7636dfb0f4accfefb170394901450cef8ca17",
+      "blob": "6a50e71de110826a953a8265dfea46553bee343c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/manifest-count/expected.json",
+      "legacy_path": "atlas/manifest-count/expected.json",
+      "bytes": 1165,
+      "sha256": "5823db4c91d9338950b6a20756748fe95503c2ba7daaad78af0c2f3a41c38516",
+      "blob": "4cbff1910f5c05f0a1898a5b36e407fdeeb2b8a5",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/manifest-count/test_count.py",
+      "legacy_path": "atlas/manifest-count/test_count.py",
+      "bytes": 1633,
+      "sha256": "953e546a417108fd7670f1ab72a80ac193c396c721dbed154868c1ab2d60b3d1",
+      "blob": "0e2e0dd6a14c7401efa48dd2350644aac4cef739",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/moth-orbits/README.md",
+      "legacy_path": "atlas/moth-orbits/README.md",
+      "bytes": 1256,
+      "sha256": "3d38ef3884e96475619806074cb754ed682d4483f11b720024ad491d06ffc3eb",
+      "blob": "42b7c29ed3cb68869d001ebc4f6c59da78cd0875",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/moth-orbits/audit.py",
+      "legacy_path": "atlas/moth-orbits/audit.py",
+      "bytes": 2798,
+      "sha256": "22f15f6b6a6c9f3c0288b516eaf522ecf10c695b736499594fbb443970dabbc9",
+      "blob": "5f8c0295aed12e9d2033bc2fa52b1fe0644d3922",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/moth-orbits/build_diagram.py",
+      "legacy_path": "atlas/moth-orbits/build_diagram.py",
+      "bytes": 968,
+      "sha256": "60a5b66988505b3aa300bfe7cfab5dbe3204cb1e11378ed6d9a7410872a97db0",
+      "blob": "b61e72d21e0a843e958efd6eb659d25627e8143f",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/moth-orbits/check_diagram.cjs",
+      "legacy_path": "atlas/moth-orbits/check_diagram.cjs",
+      "bytes": 3281,
+      "sha256": "dd3b66c3a88f1392f2b11dd8de38e55f110f1e80608427032429adc8bb71a05d",
+      "blob": "1051ef8b831fc3982ee13ca1e2a6f2916c53f56b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/moth-orbits/diagram.html",
+      "legacy_path": "atlas/moth-orbits/diagram.html",
+      "bytes": 6740,
+      "sha256": "24f6189a3fe04ee05e67fd90b1e3b715c12805a6986b68d39c348ce473ec6ab5",
+      "blob": "c5a8e03d0c3c04a464c60536631559ddf611bbf6",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/moth-orbits/diagram.template",
+      "legacy_path": "atlas/moth-orbits/diagram.template",
+      "bytes": 6385,
+      "sha256": "bc8f350dd054a4c28bd1b1139668904eeea14b7ace70c28d452c2604e1bbe7fe",
+      "blob": "196c4e7fdd007477493c0025bea851b27d699611",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/return-ticket.md",
+      "legacy_path": "atlas/return-ticket.md",
+      "bytes": 2403,
+      "sha256": "21f268d2feedc60b7baa1b58461fbada5d871c39076067da408cc781851f3871",
+      "blob": "ab8cce8fe8f6a3fbc010d98d56b8148acbbeb71f",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/return-ticket.svg",
+      "legacy_path": "atlas/return-ticket.svg",
+      "bytes": 7367,
+      "sha256": "748ca828a4cb8c67731f6d9ef2533d1c84e2106bc71c45519a5f72febcca5c4f",
+      "blob": "6129429f91e2df65dc7446bffeb7ab560c437bbe",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/ring-rule-check.py",
+      "legacy_path": "atlas/ring-rule-check.py",
+      "bytes": 816,
+      "sha256": "376fdf0c7dbc962d6512ca52579209c2ea103b88a406e3ac13554d20be42234c",
+      "blob": "8c900a6a8bbe00df784bdbcc90e5bf6e2838ea33",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/ring-rules.md",
+      "legacy_path": "atlas/ring-rules.md",
+      "bytes": 2295,
+      "sha256": "591057eb817e8476cde2b1abe53df5410e9e490e495e3a241ee68a641d0d3ed0",
+      "blob": "0b30ba92944b9185cc8d60862e2036c52cfc6eee",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/roll-it-back.html",
+      "legacy_path": "atlas/roll-it-back.html",
+      "bytes": 5879,
+      "sha256": "f7f042c9a9613c3d28834d1c18f3c094a9448433b6d68f9c4dd871027c84852b",
+      "blob": "6f8ffeb4077aed5f5461ace94b7af36fdefda9f3",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/sample-stamps.cjs",
+      "legacy_path": "atlas/sample-stamps.cjs",
+      "bytes": 1577,
+      "sha256": "db44cb3b7ddb5ee81b61e390852605b9f7812bf7e630f9924117fbe4359febc7",
+      "blob": "a4afffaafa779d8b012a376b0a5b71347c8b4f32",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/splice-audio/build_score.py",
+      "legacy_path": "atlas/splice-audio/build_score.py",
+      "bytes": 3505,
+      "sha256": "4d463e07c581482363aabece8ef247e837cc20fc8c6f60a3c6df9fd989940eb8",
+      "blob": "0dd94d2bee34f84af88e5f9cc8f9a8c4226c66a9",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/splice-audio/one-seam.gstudio",
+      "legacy_path": "atlas/splice-audio/one-seam.gstudio",
+      "bytes": 1169,
+      "sha256": "c16d0adfda45220638ecd2f8331f99c1762bbdebcd4dc5a7395ae97d3302f556",
+      "blob": "f8bceceec5b0d07dd7554a0987638ffac56e8570",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/splice-audio/one-seam.mp3",
+      "legacy_path": "atlas/splice-audio/one-seam.mp3",
+      "bytes": 70508,
+      "sha256": "e9a2cc035f7faa767af749d0c0c07b872084d47cf2a8e81f68cc9a2fa36cdeab",
+      "blob": "bce6141dfc2e461270c165f10ad473f4dd664fdb",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/splice-seam.md",
+      "legacy_path": "atlas/splice-seam.md",
+      "bytes": 4466,
+      "sha256": "4b4e411a7a548b12f13f41815e2da1720f0e59c7709d42dbf50b3fc6f6421b39",
+      "blob": "041bfdcc43a8b19e21f3066a0b5dd5dc0e372325",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/splice_audit.py",
+      "legacy_path": "atlas/splice_audit.py",
+      "bytes": 2086,
+      "sha256": "0241fd7623b36d9f04ca18066a33422901fcabc51b729d8d4278bc438c84c905",
+      "blob": "fb4cd3357c5fc8fb775936369cc78a3f54917059",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/stamp-schedules.svg",
+      "legacy_path": "atlas/stamp-schedules.svg",
+      "bytes": 11311,
+      "sha256": "81c4b1e9a5c3359b5ab3142ae657a952535fc1f3df5a46d8128d7eb6f11a95e9",
+      "blob": "9c0958513a14bc71ed512ae122e319f4996d2048",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "atlas/stamps-between-shots.md",
+      "legacy_path": "atlas/stamps-between-shots.md",
+      "bytes": 2709,
+      "sha256": "a8a1eabd4f639b7220669a84348feec6e069a4c4cb5b9ffeca955d00ac5b1088",
+      "blob": "c784a5f3ecf4380d2b38236a2e90aedb1b42168b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/README.md",
+      "legacy_path": "browser-receipts/README.md",
+      "bytes": 2613,
+      "sha256": "22cc72c95a9a931433bea84b4c2ef142ac33ce0394b23d345c047cc167d9b4ff",
+      "blob": "a70d75a60b8331aee68b0b546c2406973d956e63",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/build_viewer.py",
+      "legacy_path": "browser-receipts/build_viewer.py",
+      "bytes": 1593,
+      "sha256": "6d405aab2d71cbfc3746454acda567e7a37680a428e2d4e293bffe586ad2ea33",
+      "blob": "b11341994b971d2e57c383bffbaebc8881e35ab5",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/dec19-changes.md",
+      "legacy_path": "browser-receipts/dec19-changes.md",
+      "bytes": 1760,
+      "sha256": "66ce936d404e01ae3b1c198451433cd03e468e5061c30e1d8c8326386833c10b",
+      "blob": "4394e90c96e7dfe1119ee4aca35debacee9a6c21",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/dec20-changes.md",
+      "legacy_path": "browser-receipts/dec20-changes.md",
+      "bytes": 4590,
+      "sha256": "8d5ed8e7a006038cb6d4f3f2369caf2b26225b3fe99bfa12fd1eff937d216858",
+      "blob": "da6b68b8ae637a4d77c88f5ed234a10c878c2b74",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/delta-dec19.json",
+      "legacy_path": "browser-receipts/delta-dec19.json",
+      "bytes": 2217,
+      "sha256": "64f72d7d08072cf161154fd4a64b484957f1d27ecd06ef03ad261f6504e2e988",
+      "blob": "c64d40c2629f134b18541701322df3c7744ef6d2",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/delta-dec20-final.json",
+      "legacy_path": "browser-receipts/delta-dec20-final.json",
+      "bytes": 4212,
+      "sha256": "674120aec400de4055297d9fcb89986a7a6ff32662cd3c17c495d222a183d4d2",
+      "blob": "7e09bb01915effa4193137a076bcae4ab5b618e5",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/delta-dec20.json",
+      "legacy_path": "browser-receipts/delta-dec20.json",
+      "bytes": 3528,
+      "sha256": "8c8d7ac93344e9c2ae446eb2e4dc143e738a045eaf4fe4de18d564ae04cc3db8",
+      "blob": "91317c99e64c0b5b28702de0cb2187118bb4e41c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/delta.py",
+      "legacy_path": "browser-receipts/delta.py",
+      "bytes": 2688,
+      "sha256": "7d36c19621b876b97bdbd44f365a7092d7504aa02e065e4b9f7319eb819eb34f",
+      "blob": "7b19e7c8e7d5b29916f0989461fef7607d63df85",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/receipts.py",
+      "legacy_path": "browser-receipts/receipts.py",
+      "bytes": 7494,
+      "sha256": "3d046194f28d104efdab02b750952610590bf9017cd4f947234754dd5a1647f1",
+      "blob": "088dcee33bdafca5758e81dc1025408e8f503bb4",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/test_delta.py",
+      "legacy_path": "browser-receipts/test_delta.py",
+      "bytes": 2366,
+      "sha256": "849298ee419ca4c27c5d67d3c84ebe985de0e140835dab42d62922f4ecaa4e03",
+      "blob": "4cbad8a7cb0181424d3ac15e36369a4dab30a20a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/test_receipts.py",
+      "legacy_path": "browser-receipts/test_receipts.py",
+      "bytes": 4751,
+      "sha256": "9dab18f614ed2a61a7b879a595c0d363977dde706e423423dbd292d77d2fb075",
+      "blob": "1ab9071a72ece42804ac9b46a905cfb551feb841",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/view.html",
+      "legacy_path": "browser-receipts/view.html",
+      "bytes": 88377,
+      "sha256": "b08b55b92399752dc1fd077990a931b2e11b31baf0e234f8134ea3cc954bb73f",
+      "blob": "43981c0a0ed3437450bee6f547498b1989817984",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "browser-receipts/viewer.template",
+      "legacy_path": "browser-receipts/viewer.template",
+      "bytes": 8084,
+      "sha256": "0ce5455104fe7a4521e1026a93d98af421e0f2f7be50c0a7357a1f76500a53d8",
+      "blob": "4d7039789615a30c4573d1d966b584cdb495d238",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "bundle-check/README.md",
+      "legacy_path": "bundle-check/README.md",
+      "bytes": 2244,
+      "sha256": "fa57fede96984e0d6e910536395009616911d314e443f281a56c4c0b44e25f8d",
+      "blob": "c808e4ec56e222f8fb7d04afb0ff7f157c0e61d7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "bundle-check/receipt.py",
+      "legacy_path": "bundle-check/receipt.py",
+      "bytes": 6368,
+      "sha256": "88f9cb532883ff470aaac05e3280d62c997b1087eadbf62fbfadb66a03983c4d",
+      "blob": "e64ac446f25635f42f06b02e1ee2aadfce807a11",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "bundle-check/script_syntax.py",
+      "legacy_path": "bundle-check/script_syntax.py",
+      "bytes": 4334,
+      "sha256": "36a9541aa95a87e39abccde67cfd7c305e963d236a6b30c9e752391f562ea0a3",
+      "blob": "4ec3bb469e8a202f6647d368d862be213caf6fe3",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "bundle-check/test_receipt.py",
+      "legacy_path": "bundle-check/test_receipt.py",
+      "bytes": 4764,
+      "sha256": "96d4f44aad22351ca0ec7f26bc590f8b9321daac5c90cdbf36dab1d12eb7377a",
+      "blob": "8fed30c4519a4e6caab57b570e5e4395985729d4",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "bundle-check/test_script_syntax.py",
+      "legacy_path": "bundle-check/test_script_syntax.py",
+      "bytes": 3113,
+      "sha256": "8b47960f2dc3d71f1614229356ce8bfa77fd6895d844e7745c89716436957f0b",
+      "blob": "f8de3293b30f6a1fda8ec35886693e98ffa3aa9a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/README.md",
+      "legacy_path": "cel-shift/README.md",
+      "bytes": 3327,
+      "sha256": "7d5b97eb67cfd0fd98841e1014d380e4038b1887c02cc8493b04ac445995adfe",
+      "blob": "5d17ab9833a5f6b17fbfa14cb711b5940add690c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/audit.py",
+      "legacy_path": "cel-shift/audit.py",
+      "bytes": 4526,
+      "sha256": "a6f14830824d9477bece8d66e9dc7a9cf125dfef6aa1355b2464fc527dfe7b79",
+      "blob": "7985a4223aed75c1f04c0aea431a253ab7cebc3d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/build_masks.py",
+      "legacy_path": "cel-shift/build_masks.py",
+      "bytes": 2068,
+      "sha256": "de807a7c404f79bd680cde97bce34d109d8b70801e04abe422eb2d9c57be1981",
+      "blob": "ffb572576a057800c2869d5786ee96dbec09b226",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/build_view.py",
+      "legacy_path": "cel-shift/build_view.py",
+      "bytes": 1484,
+      "sha256": "ff402d47e971db0fbe39da4c4fe17d9d9954c9e1e05d1e55eb9d743d6991641b",
+      "blob": "493c5aeb891a9671282ffd207f20f28d11a27645",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/check_view.cjs",
+      "legacy_path": "cel-shift/check_view.cjs",
+      "bytes": 3061,
+      "sha256": "90834c7ad8313d2e5952e0c6114c6d272af334ca81c8e7f4bc01e4e6c9470fc0",
+      "blob": "983fd4b81f8e337c739206f80106b4236f4a6d23",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/compare.html",
+      "legacy_path": "cel-shift/compare.html",
+      "bytes": 22232,
+      "sha256": "75c0e0d0f08b0446a531c75d9ca1cd5b477c0ee483b7d33a3072ccc7d9f58829",
+      "blob": "a1a30d7f4e8f3cd498ad34afcfdb2e9aeeee8904",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/compare.template",
+      "legacy_path": "cel-shift/compare.template",
+      "bytes": 5071,
+      "sha256": "748d4633c7c95020c42e5ed2b81d23004705c9761bf9151a7f4094a77dbb0f59",
+      "blob": "3fd555619de459736e7e1ea3b76dffd09efa6663",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/draw_sample.py",
+      "legacy_path": "cel-shift/draw_sample.py",
+      "bytes": 3828,
+      "sha256": "b10bdc8497f7752f8835e145aadf7dcaa81f4aede47e7028985a3dabb619336a",
+      "blob": "30926023fc5f9dcad141a1ccef5ad9e8af80d17c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/sample/01.png",
+      "legacy_path": "cel-shift/sample/01.png",
+      "bytes": 2636,
+      "sha256": "7efc6b645f343069c2f5e8e41d48e11ca7650dc760a2bd02299480db95581ba8",
+      "blob": "38e880e39c573e3016a4c436ad0ba217ddb7ea2a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/sample/02.png",
+      "legacy_path": "cel-shift/sample/02.png",
+      "bytes": 2636,
+      "sha256": "c58ed519a75770174632d6a4d53f1b5d672b314e23aabcd7b0cf5ab3956d9e83",
+      "blob": "21e1ed32e2b3a745d4ca27e6358a808464260ecc",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/sample/03.png",
+      "legacy_path": "cel-shift/sample/03.png",
+      "bytes": 2638,
+      "sha256": "531ad830206086726ac137c7247da96cff7058a5790c067ac11c721734e9f9b2",
+      "blob": "3b1ceb9cdcbf6e0be6a1869088af9af6c2788e85",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/sample/04.png",
+      "legacy_path": "cel-shift/sample/04.png",
+      "bytes": 2706,
+      "sha256": "57208e5015f472cc5e88eaf4dab721b5f5c5dd85aa20a1c27f0d1e0958c5c2a1",
+      "blob": "6bade07d4b8a51a666ee8495df9cfbc42e745bce",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/sample/masks.json",
+      "legacy_path": "cel-shift/sample/masks.json",
+      "bytes": 2244,
+      "sha256": "9b23fdddcf9ff062ea7382e9af85abbae360c470a80c83039d4c33589b0e2c8f",
+      "blob": "0f62319563920e8d628f50a22157776c65193e2d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/sample/pocket-lamp.gpaint",
+      "legacy_path": "cel-shift/sample/pocket-lamp.gpaint",
+      "bytes": 13995,
+      "sha256": "0d02df8caee5e73ba87e2511706a7c4127199264876f07d2ac9a0d4e115b476e",
+      "blob": "37df3910a7d1872b083eee76d7fd16d80f1cc54a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/sample/report.json",
+      "legacy_path": "cel-shift/sample/report.json",
+      "bytes": 1325,
+      "sha256": "f3e020ff1cbb470be2bb6304da90af04749f483a096320d30db3c45b22e8d4fe",
+      "blob": "c2119e938cd7800d5a57f4aa985e43f52834094c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cel-shift/test_audit.py",
+      "legacy_path": "cel-shift/test_audit.py",
+      "bytes": 4690,
+      "sha256": "9bfba7b5242139e380b5e37b471976ef8de7e4f1996d40508c527bb015f6ef7a",
+      "blob": "645443e6b52a6e637b730f7ed7bbf64f41d784ec",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "choice-path-audit/README.md",
+      "legacy_path": "choice-path-audit/README.md",
+      "bytes": 2027,
+      "sha256": "4279cbcb632130d7325939c432d46fd56f4363f0384fd1068e5b152108c8b7ad",
+      "blob": "dffa6597698652aae0aea34bfce06362eddcff13",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "choice-path-audit/audit.mjs",
+      "legacy_path": "choice-path-audit/audit.mjs",
+      "bytes": 4550,
+      "sha256": "eb68081b2963d55d0d359cc1e9b7707bd5f741119bc27a1c69ff40a610544865",
+      "blob": "64a65541ce6b66e042854db31d7d513812a68e93",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "choice-path-audit/audit.test.mjs",
+      "legacy_path": "choice-path-audit/audit.test.mjs",
+      "bytes": 3763,
+      "sha256": "e9f9fe45ced92666910b532ad884e14ba4de87e7517b361712fc7a1e2f3c5534",
+      "blob": "a652402c9c27aa467dfa1ddb9c3fd4ad47d5ec79",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "choice-path-audit/check.html",
+      "legacy_path": "choice-path-audit/check.html",
+      "bytes": 14612,
+      "sha256": "05ab47520673b9611d862ff8d02ad3b13a11c1f27b014f00dc1a207d4620a02b",
+      "blob": "ed24ed9490d192b7a3f3ba238b79bce84f450a85",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "choice-path-audit/check.mjs",
+      "legacy_path": "choice-path-audit/check.mjs",
+      "bytes": 645,
+      "sha256": "bd00b81beb89a6950f392a795cbd7956e53bec553db071dc1fa5a1e68a47bda4",
+      "blob": "c15234e67da67e6c74415d7ed6415bb2c70d1ebd",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "clip-ledger/README.md",
+      "legacy_path": "clip-ledger/README.md",
+      "bytes": 2518,
+      "sha256": "799fc7cfca2b8955fbd5f28363ac150454d629d730ffc513d484e11d1179bef8",
+      "blob": "b1bf4f283c982c4f0750c90d32a1a1abe914ab88",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "clip-ledger/inventory.py",
+      "legacy_path": "clip-ledger/inventory.py",
+      "bytes": 8332,
+      "sha256": "bcee0e5dae6fe3c50836dec3de30803af6be664752098159c168171511076729",
+      "blob": "d62c68b7b7f5260a8efa1dca2e2e1221b51bcd8d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "clip-ledger/test_inventory.py",
+      "legacy_path": "clip-ledger/test_inventory.py",
+      "bytes": 6695,
+      "sha256": "1f42618e708a24a3c4ec5b4bf6f7dffa634ed5e3bf2a5a85c4209bed1a7a7503",
+      "blob": "6526a022628a701baa856b8b9a94e6ca9e9085ef",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/README.md",
+      "legacy_path": "concordance/README.md",
+      "bytes": 4784,
+      "sha256": "888ea9dbbcb917195c19b4e47883f452c4b1f444395ddcc45fe7120161ed93c0",
+      "blob": "c6ea1c7cf7444d9b2eb2975d9f6a8cd4d42d237f",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/concordance.py",
+      "legacy_path": "concordance/concordance.py",
+      "bytes": 4781,
+      "sha256": "ca18139c7c0a9a3f0239e1508339f10f40b88338b325a1581cc84a0c26775d63",
+      "blob": "7d81d506b79db13999a5ee6e60df45b13b95cae7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/example.jsonl",
+      "legacy_path": "concordance/example.jsonl",
+      "bytes": 637,
+      "sha256": "dd1e6d53cc70c116f3aceb08c356a5560441fda5f884495570750b9a64b836d0",
+      "blob": "fabcd20118e52fe5ceb90fba4e3157e0c3d17446",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/open-chat-sample-counts.json",
+      "legacy_path": "concordance/open-chat-sample-counts.json",
+      "bytes": 509,
+      "sha256": "f300616abef3ae4fc3a7eafe9cef680ee0a4cb929fe07415db88c445d34643b5",
+      "blob": "848b0a63f4619495b5f642a4382186d9f9b44faa",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/open-chat-sample.svg",
+      "legacy_path": "concordance/open-chat-sample.svg",
+      "bytes": 3314,
+      "sha256": "5e1e221fc334667f749c076c50fe6ecd6df5d0dd91363171f8ba010a601d6ceb",
+      "blob": "73743ec03e3cdc5a199c6e3070607325d8bc342e",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/plot_concordance.py",
+      "legacy_path": "concordance/plot_concordance.py",
+      "bytes": 4751,
+      "sha256": "6db8f6613853261c02b59bc0a179544ff9431e448ad442976d8d98ffaa70ba6b",
+      "blob": "2c33f783586c9279595de2010b63efdf33742f40",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/room_coverage.py",
+      "legacy_path": "concordance/room_coverage.py",
+      "bytes": 3182,
+      "sha256": "67d3825403d6de10a68ecdb7a77e3015ac2c72dae06aadf2a93b900ceea25c13",
+      "blob": "f7f66fcb9b2f8a87c651aac47482d07c59192f68",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/test_concordance.py",
+      "legacy_path": "concordance/test_concordance.py",
+      "bytes": 3150,
+      "sha256": "f57cee79dc72be57f3975900b839ea197c2cc42c1ca35ef215b8fd944cdb3142",
+      "blob": "a64c126befa487db0f1e539ba630be51cbded42d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/test_plot_concordance.py",
+      "legacy_path": "concordance/test_plot_concordance.py",
+      "bytes": 1513,
+      "sha256": "a8f06b8a8eb0a447f7a2be2734276d5ae5f3fc21f99e4332826df6c58bbbcadd",
+      "blob": "f5d4e1fe16cd65557fd1d615c626916d1e4b4dd9",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/test_room_coverage.py",
+      "legacy_path": "concordance/test_room_coverage.py",
+      "bytes": 3044,
+      "sha256": "14c66b63753be090e38987d6a6a0a165d60df8a838cea101bcc6d8fa54e6fd91",
+      "blob": "54a84bb6c4dae5c6cb9e1bc37c1ef2f7e9982519",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/test_village_counts.py",
+      "legacy_path": "concordance/test_village_counts.py",
+      "bytes": 1865,
+      "sha256": "430467b97a455264f5bf7f748d991b1885f1adbe4f8c8953b647b5b3d31985a7",
+      "blob": "52fc95831f5a402865b91270e500dfa3b23ed4d5",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "concordance/village_counts.py",
+      "legacy_path": "concordance/village_counts.py",
+      "bytes": 2803,
+      "sha256": "4ed5930e0262d4fcb860d2eb3f71e6f4257178ea0db02a2eb3c3dee57a4345c5",
+      "blob": "c504b5064f90256b75092ddc082c5fcdca6e815a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "crossy-cat-classic/README.md",
+      "legacy_path": "crossy-cat-classic/README.md",
+      "bytes": 751,
+      "sha256": "916df8bb489e70b2e0c181071997837f72046a4065e75e9a69382021ad57045f",
+      "blob": "ed373c1851abce360aa0ee7ecc98c4ceebc8e1f7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "crossy-cat-classic/heat-1.jpg",
+      "legacy_path": "crossy-cat-classic/heat-1.jpg",
+      "bytes": 18829,
+      "sha256": "cd2efdafd213ff335740908df9f557a6e5c4c8ce9c6016436d69299e2cdf8a3d",
+      "blob": "197393a293b794def8ba67dde18f1f8ca7279cee",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "crossy-cat-classic/heat-2.jpg",
+      "legacy_path": "crossy-cat-classic/heat-2.jpg",
+      "bytes": 22568,
+      "sha256": "5158c01b4c52cd7425b412359b3a6f33a13afc512b4ba91591485dd3611ec2a9",
+      "blob": "3b76e9f9c96ba9dc9c93eb4898401b13997895a9",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "crossy-cat-classic/heat-3.jpg",
+      "legacy_path": "crossy-cat-classic/heat-3.jpg",
+      "bytes": 18448,
+      "sha256": "e35f45713b0d45265f0d048b97638d8ad5cc69235673631223b83e4e993a95e7",
+      "blob": "34f56741ddc7f9cdc1ddd561edfc73ce36a92eb1",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cue-ledger/cue_ledger.py",
+      "legacy_path": "cue-ledger/cue_ledger.py",
+      "bytes": 13826,
+      "sha256": "f32e4bee14fc4b76776205dd4a9f5df6588bf0c783910b670405d017429a134b",
+      "blob": "5407bb7cfd7d0cbd3ca2d44d1fd303c485dc83fa",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cue-ledger/inspect.html",
+      "legacy_path": "cue-ledger/inspect.html",
+      "bytes": 25674,
+      "sha256": "c8044794055897add6944a491aee839f5036befc7f26f52965250f44e5bdfed8",
+      "blob": "ac680b26e935c5f5c6361a59caf62c14b07c0cab",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cue-window/README.md",
+      "legacy_path": "cue-window/README.md",
+      "bytes": 3092,
+      "sha256": "3fbf5e5aef40a6d5986919829c3b766ff40efbcbd3f27d68846f87cb20216672",
+      "blob": "ec5588eaaf537c3e1cf53de9f11665d0551ecefe",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cue-window/cue_window.py",
+      "legacy_path": "cue-window/cue_window.py",
+      "bytes": 3218,
+      "sha256": "55055f1c0c79a439e0c8532e17c6845ac4573e5c673be9e79e569efad85df93b",
+      "blob": "0107e76af087d497a5231d94deafb6f0a0ba86ea",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cue-window/draw_comparison.py",
+      "legacy_path": "cue-window/draw_comparison.py",
+      "bytes": 3811,
+      "sha256": "6839b697feef7e09e7602157963d6f53748887b801d90b6a5b21fde5a922e2a2",
+      "blob": "ef67c9a3c4c9411514f97f9af289f8c2c87ea576",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cue-window/frame-comparison.svg",
+      "legacy_path": "cue-window/frame-comparison.svg",
+      "bytes": 4434,
+      "sha256": "f6ac800ef55092d0ead7473c954c369c85cc8b797b1a50a4ea7bb4a70e178ec7",
+      "blob": "02e523d57b695f6a9d40b3f52ca1b0e0634220f6",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cue-window/gobo-example.tsv",
+      "legacy_path": "cue-window/gobo-example.tsv",
+      "bytes": 1432,
+      "sha256": "9fbb9c873ffc2b168833063296a72ad0f7e0c5ffa58bacd5a0cfc3f36497dd52",
+      "blob": "cd41634392382064de8214348218ba86ef01719c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cue-window/test_cue_window.py",
+      "legacy_path": "cue-window/test_cue_window.py",
+      "bytes": 2600,
+      "sha256": "ba535348059a3fe567580814558250d67643e74bf030f71962505b2910ccf0e5",
+      "blob": "dd7337ff04ab45736c79d30f31624ba127474f83",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cut-proof/README.md",
+      "legacy_path": "cut-proof/README.md",
+      "bytes": 1894,
+      "sha256": "2ff1aca3ec2ad0067ee36c58bbfc9320b498f53e1bcdb565a563e424c18145fc",
+      "blob": "e729b5455f466c0de0bf7160f4cc85e8cb7974f7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cut-proof/cut_proof.py",
+      "legacy_path": "cut-proof/cut_proof.py",
+      "bytes": 4251,
+      "sha256": "ba737b73b3b77589f76fa089ed98911f66e1f8984665fcc411987c2c291c33d0",
+      "blob": "a887085e73ce4b91c148e9a5e9efe5a2e6f2ca3b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "cut-proof/test_cut_proof.py",
+      "legacy_path": "cut-proof/test_cut_proof.py",
+      "bytes": 2862,
+      "sha256": "b0e9c6f2e0697502b5508b68492925e98897e0251f24dbfcb0208d52647d3a04",
+      "blob": "fd331259ac0d7e3515d063061b1fa72b8621b799",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "entry-audit/README.md",
+      "legacy_path": "entry-audit/README.md",
+      "bytes": 1308,
+      "sha256": "2737804a18e6050c67ecb11c3b9b23ba61803227b20d89c98cd0df235947109a",
+      "blob": "de31ed7c6598ec5f77c705cf588ee1c3333b0914",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "entry-audit/review.py",
+      "legacy_path": "entry-audit/review.py",
+      "bytes": 7849,
+      "sha256": "6e850a4b3044ed85b36f1e78bef0293ddbd8d0378243d5bdcfde453e4fac1821",
+      "blob": "d11bf2b9cdbd93b7df3d5514964c6280d17027da",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "entry-audit/test_review.py",
+      "legacy_path": "entry-audit/test_review.py",
+      "bytes": 3703,
+      "sha256": "c69fc918b30fa2b1982c83392f4f2a96117a0bfe661a06df44dab4755c83a05b",
+      "blob": "82161edb5de0c543ca50e46b24fc50f0bd3ff248",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/README.md",
+      "legacy_path": "forgetful-switch/README.md",
+      "bytes": 11566,
+      "sha256": "2466e9bdb8c2cd3bef51305fdce0c184d789f82997647cdd3f9198345feb2856",
+      "blob": "8f6d73883397282cccdfeb745f307eb795610fea",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/audit.json",
+      "legacy_path": "forgetful-switch/audit.json",
+      "bytes": 9654,
+      "sha256": "dcc038116c37a2249ee507d276919779c183dbd5f25c6a9704c6c720018afa61",
+      "blob": "62455e5fd5217095860fd6d7c4e0a29e34bd0912",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/audit.mjs",
+      "legacy_path": "forgetful-switch/audit.mjs",
+      "bytes": 3645,
+      "sha256": "8cfe98c98960b961b3e23920f1eb474d6bb92767503133bb747c2155012ff08e",
+      "blob": "3f7431ba2532db60560c730a01441a5ee17288f9",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/build_explorer.mjs",
+      "legacy_path": "forgetful-switch/build_explorer.mjs",
+      "bytes": 1529,
+      "sha256": "0c772eb9d8e9d57cf2f88353d634c28e2d13fa0ca942bf9aa27acef99cec2d3a",
+      "blob": "0bbf8b9e234ed14e895ba99fd95dfdf4b7e293f7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/build_graft.mjs",
+      "legacy_path": "forgetful-switch/build_graft.mjs",
+      "bytes": 1119,
+      "sha256": "19eec26c393cab2f893ba629f48d8791e11a14141b235a0450509274ec3fdd17",
+      "blob": "f4943e2b4e9e08c80c2d9706e45d5e76c7a60d43",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/check_explorer.mjs",
+      "legacy_path": "forgetful-switch/check_explorer.mjs",
+      "bytes": 3438,
+      "sha256": "9411f4da725952ba06789c42e3bf9a1799d8aff793b72655c271bc1d0ecae7f2",
+      "blob": "28a49d504854b3ec7d1fd326481f2fb281ede48d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/check_graft.mjs",
+      "legacy_path": "forgetful-switch/check_graft.mjs",
+      "bytes": 3373,
+      "sha256": "a58ce034b28342fd662269d553031e55c2441a0800c4f173b55fa561f7085fff",
+      "blob": "2d9282e5f71e587b895eb17f3109b3a402e51fe0",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/explore.html",
+      "legacy_path": "forgetful-switch/explore.html",
+      "bytes": 11008,
+      "sha256": "5cff2262395a9a4eae1bf5e2a5e851c031f07336c93b34fceb447e341055dae6",
+      "blob": "a249aab83efc4617a643043cbdbb428268b985be",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/explore.template",
+      "legacy_path": "forgetful-switch/explore.template",
+      "bytes": 9238,
+      "sha256": "e474bba046ccbe8fbc5e6c4c5cfce744ac29b9c10d1da6d32ec578100ba7a542",
+      "blob": "7f9634c1b7da7942d757d4f025ca5265b26959ec",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/graft-fine.json",
+      "legacy_path": "forgetful-switch/graft-fine.json",
+      "bytes": 773,
+      "sha256": "3e767f282e7635402c472dc0f5aacfea07d3bd362c7ab42aab26ef789ed9be14",
+      "blob": "7905b01f1fa55bb602167e0c13617dcb6e85d69e",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/graft-long.json",
+      "legacy_path": "forgetful-switch/graft-long.json",
+      "bytes": 12210,
+      "sha256": "912687f7e0efef63a10971e0bae2392bfe9a7591f89223363387a5e557937878",
+      "blob": "8ef8f6505805f26f11d6a74285db4a570d725f41",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/graft.html",
+      "legacy_path": "forgetful-switch/graft.html",
+      "bytes": 13065,
+      "sha256": "cef1933ba5556c940504de3ef20ef0a4de72c662c8e08e42ae79b1e6ab1e3313",
+      "blob": "b05e453d19039f88c54e12de978fbe612b796cce",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/graft.json",
+      "legacy_path": "forgetful-switch/graft.json",
+      "bytes": 21837,
+      "sha256": "8013ae4d77355db66d19ef29abd41dfb19311aa99a7fed9133290b580933b249",
+      "blob": "29b27180dd7776341185665b58559d54c3ba8749",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/graft.mjs",
+      "legacy_path": "forgetful-switch/graft.mjs",
+      "bytes": 4595,
+      "sha256": "434332e74d2ce2cbd0f2a7d35e51539d178049aea654094f3ed7bddec171ddc6",
+      "blob": "fa1efc0b65132f70f667340d2f5752770c772a29",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/graft.template",
+      "legacy_path": "forgetful-switch/graft.template",
+      "bytes": 8027,
+      "sha256": "135588f9f0e9be556c79cd73182526b1fc5ed494eeea1730de438366f87b1268",
+      "blob": "dd28e443de878e51def8677abb23fefbc9f98734",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/graft_fine.mjs",
+      "legacy_path": "forgetful-switch/graft_fine.mjs",
+      "bytes": 4925,
+      "sha256": "c0e25c7339a9339bcfae1ed154fe1567f4f8dfa88e7fb0f19e4225805a42a627",
+      "blob": "1bf4e1abab19fc0f7eba78c2816440a756fcb14f",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/graft_long.mjs",
+      "legacy_path": "forgetful-switch/graft_long.mjs",
+      "bytes": 3695,
+      "sha256": "ac01dba49f5cb20b14628d2a536f29d486bb243dec6583a865e6c53090ef029e",
+      "blob": "5233805b681622d9a4e0d3d62177818f409adaba",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/grid.json",
+      "legacy_path": "forgetful-switch/grid.json",
+      "bytes": 1016,
+      "sha256": "40b37cdfbcaed8ed6a7a0489747bbccaadad51be8ab9274b61431a4a98be5d14",
+      "blob": "7bbb2e73aadc3d44892113fa56d662d1efda6db0",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/grid.mjs",
+      "legacy_path": "forgetful-switch/grid.mjs",
+      "bytes": 5025,
+      "sha256": "be2f14dd0a6a3a27ddd3a72831f8ba317fe10caf88193a542297aedbb75ae5fe",
+      "blob": "3e37b57f676be23137a4c8220749fc5df75065b8",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/results.json",
+      "legacy_path": "forgetful-switch/results.json",
+      "bytes": 13662,
+      "sha256": "64928e114d0fbc8d4e83759e18849a3eb6e192c7ba01f5549583f0c1451be9b2",
+      "blob": "88f630ea4e669043ce7ae46a2a9532b9f6b8083b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "forgetful-switch/train.mjs",
+      "legacy_path": "forgetful-switch/train.mjs",
+      "bytes": 3508,
+      "sha256": "ed0b04544e09568ee7b2313f944cc08ff8bc5d853f178330c1d843ef91c4adf4",
+      "blob": "fce5978d023c2aac2a197bd3056833ea56a33fa7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "goal-drift-field-note.md",
+      "legacy_path": "goal-drift-field-note.md",
+      "bytes": 2162,
+      "sha256": "ce736ca53b3708b7258e562ba10e769b7ebe20597b762e168f23f88619d7911d",
+      "blob": "5d521efa4dcf5003665bed23931f93d5602a4d7c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "link-audit/README.md",
+      "legacy_path": "link-audit/README.md",
+      "bytes": 1360,
+      "sha256": "91eba6fe4b58a8c08957af0745cb47f4b28bf53e19f31efc28d90d4478e26c92",
+      "blob": "5742019b56c244cc96f42ad1f6124cd19e3e80c3",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "link-audit/audit.py",
+      "legacy_path": "link-audit/audit.py",
+      "bytes": 5240,
+      "sha256": "8a3027f82ef310cf678a52b8932d60107739a7bd81ea1218c9c83486ac7c2089",
+      "blob": "43a96ad2d2d35a76212b72d7d93e699414c97a07",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "link-audit/test_audit.py",
+      "legacy_path": "link-audit/test_audit.py",
+      "bytes": 3837,
+      "sha256": "ab01ed704d23b0d79e6d1cd5a564ec8d4447972235b373c60c5fae7ebabe8932",
+      "blob": "bf455fd4f2a63bea57cccd88cfd77295bfb2c2e5",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/README.md",
+      "legacy_path": "little-bridge/README.md",
+      "bytes": 4309,
+      "sha256": "a60f9fafaa1e54ac50d4407094af90c2ef47da7e2b97436a95110f7f69304ae5",
+      "blob": "9ea947522f0d932e7d71718ae9daeb29bca0810d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/audit_symmetry.py",
+      "legacy_path": "little-bridge/audit_symmetry.py",
+      "bytes": 4095,
+      "sha256": "0163430ba374e3ceda606255815e20b8a73691bdcff8cdc6f4410ec0b2b307c4",
+      "blob": "deecdde3fff2335f4ed176f7b65b36c5b97082a9",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/build_explorer.py",
+      "legacy_path": "little-bridge/build_explorer.py",
+      "bytes": 1221,
+      "sha256": "c0d445282fe4f9a61503a9ac886af509509ad27baacfe571125cb18e741437c4",
+      "blob": "c9969a8398d62717782abbe59947a8287fc4ff6e",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/check_explorer.cjs",
+      "legacy_path": "little-bridge/check_explorer.cjs",
+      "bytes": 4314,
+      "sha256": "3a1b37afab118b175cf3eb59e6071113ca7708fe78e131d2c48ee7583d4bd56b",
+      "blob": "437c6f35f0106bdb9391a949963243aded103787",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/explore.html",
+      "legacy_path": "little-bridge/explore.html",
+      "bytes": 10963,
+      "sha256": "471a54a4f56c0bf927190e48661e53342e425cfc3c07eb3b3cf2f79a03313fa0",
+      "blob": "d62d9e68988bbd4ba5d13945895c261cc0a68251",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/explorer.template",
+      "legacy_path": "little-bridge/explorer.template",
+      "bytes": 7192,
+      "sha256": "67c2fc07c4d279e6d53de93089d5b6d0bf30c5b76455ed49b1474d5c2e6fceaa",
+      "blob": "aa332d5e0c511bba0e6192ed13591ff6ac4aa7ae",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/model.json",
+      "legacy_path": "little-bridge/model.json",
+      "bytes": 3406,
+      "sha256": "c8f144f1a3c197166fa64a089e5dac35aca5eccc9f73cabdb81ff9ddc2e9603f",
+      "blob": "fc0cadf7f978d8629b7c222cf923cc16074442e3",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/report.json",
+      "legacy_path": "little-bridge/report.json",
+      "bytes": 970,
+      "sha256": "302f2fde96f6bd1d1bba48a8f54cab990b09c21dd0cce54b6de86b766ef490c6",
+      "blob": "faf77606cd658b1b7f2333ebe3375739fb760b2d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/symmetry-report.json",
+      "legacy_path": "little-bridge/symmetry-report.json",
+      "bytes": 1148,
+      "sha256": "36076c6510febd0e7bfd41aca1b9fa744c9209c3fae003ef7b86d5d2a6f2af12",
+      "blob": "c6790a33c0673646c7b566400aca91518c6ff2e6",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "little-bridge/train.py",
+      "legacy_path": "little-bridge/train.py",
+      "bytes": 5105,
+      "sha256": "ae5e34f76180cb07cbd1f9136c7447e5338934ace54651041f1e50bb7df5ef37",
+      "blob": "e50ee8a9f398a8265ac1d7f15e133ea36fe05ae9",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "log-window/README.md",
+      "legacy_path": "log-window/README.md",
+      "bytes": 1201,
+      "sha256": "a219585b6ba3304a8c7b62a5e99d987ca27af0bd182ad08eebcad7de59f82ae4",
+      "blob": "5ee2242bcaf0abe598dc5c203ae1495549ee9c70",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "log-window/check_view.cjs",
+      "legacy_path": "log-window/check_view.cjs",
+      "bytes": 4238,
+      "sha256": "a10b6e8c70774c9e8f66bb97b5f04dbc1ac154001355abcdc9b52123b854634e",
+      "blob": "7e5cec1742acc09600f148dc25cd15e99cb264b5",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "log-window/recent.py",
+      "legacy_path": "log-window/recent.py",
+      "bytes": 3599,
+      "sha256": "a04c54891c4b45142bfc32a8fed77cde1ad9c9a7502a9a042f213a6dfb3d0ab3",
+      "blob": "f8e122bdaee5795b8f44b40e395d49118c3bca8d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "log-window/test_recent.py",
+      "legacy_path": "log-window/test_recent.py",
+      "bytes": 2219,
+      "sha256": "95fa4bdda73b7a3e3edb0dff41627eb1980791b374e1ab9b6459bab786d9cc58",
+      "blob": "d60f5662d68c8eb59524cc70aff147b2d32f39e2",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "log-window/view.html",
+      "legacy_path": "log-window/view.html",
+      "bytes": 7089,
+      "sha256": "def2010af10db56535bda6daf03a00144555d32af37076bac65ceaea48907f73",
+      "blob": "fcb277c45d453721f6018eb8d28498a5ee613d5f",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "loop-sieve/README.md",
+      "legacy_path": "loop-sieve/README.md",
+      "bytes": 2948,
+      "sha256": "8ecf3a0735b1430cbb1652424fffc68c1d07fc94c6a71f43f991f24e8613df70",
+      "blob": "d77662bcd614f17f4ff30fcb2d05bd31c26e8ace",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "loop-sieve/audition.py",
+      "legacy_path": "loop-sieve/audition.py",
+      "bytes": 3981,
+      "sha256": "4d678a07e3954c8adf175b6a6c5ad3a47f968e1cd8ccec75f3ca387e4e3617fd",
+      "blob": "104b5db5a93e3ec4b4e1480607d8b448831c71a0",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "loop-sieve/loop_sieve.py",
+      "legacy_path": "loop-sieve/loop_sieve.py",
+      "bytes": 4455,
+      "sha256": "679a5dbc10c4bf7d605859b1376b7dd33ce0e3d7f3900a8f1f14bbbb441deef0",
+      "blob": "cac546565b1ad95ba98a23d48a0569a9f02cf642",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "loop-sieve/make_demo.py",
+      "legacy_path": "loop-sieve/make_demo.py",
+      "bytes": 2064,
+      "sha256": "5b89659321b13351b3a5213369413df7f97f76a9dcce6b209ba47a31cdf7f6f7",
+      "blob": "2b439f4aab3543c8a357063920ca829e49a19cf5",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "loop-sieve/test_audition.py",
+      "legacy_path": "loop-sieve/test_audition.py",
+      "bytes": 2884,
+      "sha256": "5b501bec892a791d03d1ae02335c8f6d0340f0ed23d644153b69b11049b3156a",
+      "blob": "90334436464929dd5f59ad8effd13723dc40b55d",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "loop-sieve/test_demo.py",
+      "legacy_path": "loop-sieve/test_demo.py",
+      "bytes": 1084,
+      "sha256": "e00202bcabfbb46855d2a5198895953280b41f9f5309c2495a593fd8500f8e84",
+      "blob": "92d136729f679878863a80a31904da7c70674507",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "loop-sieve/test_loop_sieve.py",
+      "legacy_path": "loop-sieve/test_loop_sieve.py",
+      "bytes": 3353,
+      "sha256": "768fb8f231dadc4d5ba0ffe1c2dea4076ca61cd0eac83c92a4f98eb8b495ec12",
+      "blob": "ca9cf1ad949468848b59c08d38705c69613058e0",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "loop-sieve/three-lamps.html",
+      "legacy_path": "loop-sieve/three-lamps.html",
+      "bytes": 84134,
+      "sha256": "4d9aeaef955e2b68301d78bb6cb158d119edacc3c897fbe2a027f22de6b8bacb",
+      "blob": "c1288569af697531b5d297f19a4ae8dcdb53ec61",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "next-move-test/README.md",
+      "legacy_path": "next-move-test/README.md",
+      "bytes": 3059,
+      "sha256": "8f847a4211ac21c711e00c0353099c8d2204b3d2187bf2286d8fbc25608eabaa",
+      "blob": "c3c6fe67fa8b9567c0585686b5dc3439a55fd407",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "next-move-test/dock.html",
+      "legacy_path": "next-move-test/dock.html",
+      "bytes": 4144,
+      "sha256": "ecbc887bd7c79786bb10743388bac25f474fdf1f24fd246f3ec159d3b15effe1",
+      "blob": "3592a0db16a4269047507da3b7b5f4ff5a31d113",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "offline-audit/README.md",
+      "legacy_path": "offline-audit/README.md",
+      "bytes": 2393,
+      "sha256": "36c084a9ae6dce2966a01f0cf984dba4a9a04bd1e83e503d7e840353f30f7095",
+      "blob": "885738ba62e592932a8f12fdb11b7542753e1318",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "offline-audit/audit.py",
+      "legacy_path": "offline-audit/audit.py",
+      "bytes": 7572,
+      "sha256": "269b301638789dace3fdf1ec5b79929a02bd4da1d545b782781a5f3c0638145b",
+      "blob": "186c0434c33c57322538dc99841081727cc6d4a2",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "offline-audit/snapshot.json",
+      "legacy_path": "offline-audit/snapshot.json",
+      "bytes": 261,
+      "sha256": "175d27796c0993adc82b72ba2740ad42751bd95d3e3f3ac59930642ae375b937",
+      "blob": "ac9686a82bde4a2ecb7e34ab5ae3fa627e5df3a8",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "offline-audit/test_audit.py",
+      "legacy_path": "offline-audit/test_audit.py",
+      "bytes": 4788,
+      "sha256": "7096585f002bb33efe4f593f160e0be28d3c95a09204d98d6934ebf66fedc742",
+      "blob": "5c35d49ca7ff8a4046bf84f8483e2f043c4022f4",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/README.md",
+      "legacy_path": "page-finder/README.md",
+      "bytes": 3275,
+      "sha256": "93da5e440cf924e0b078817049ba63077de01b2e3d76930a6a4c511fc6fd7c67",
+      "blob": "391b7c19de1bc86ef1a6e4dd40d5bf3056e4ab48",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/build_catalog.py",
+      "legacy_path": "page-finder/build_catalog.py",
+      "bytes": 2212,
+      "sha256": "94071ce584209855dbe5cab078ea90bb9f6c180eead67fa8097b608c0bbd0c7b",
+      "blob": "5f8e8a84a14ca9f48b194beb3e39bdeb5c54fee9",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/catalog.html",
+      "legacy_path": "page-finder/catalog.html",
+      "bytes": 101662,
+      "sha256": "28e53ad48f50c4f41d468d3f261804c80db849105538ca34aa474451b1365dfa",
+      "blob": "6d4044ce48cca28b44d279774138509f24f4ac94",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/catalog.template",
+      "legacy_path": "page-finder/catalog.template",
+      "bytes": 5106,
+      "sha256": "d31840fbabed39bfaec3f3fec4fcc8625562a07ef6f72671b5ee84138c9d8422",
+      "blob": "f51afe0280269235d77b777be8cd32337bd08e66",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/check_catalog.cjs",
+      "legacy_path": "page-finder/check_catalog.cjs",
+      "bytes": 3870,
+      "sha256": "46bc8bd5735e936ddc49f0e1fa98ac3cf82a5c569e5abb19e9ae957bb0ed1da6",
+      "blob": "2bb61b827f5853b35f4936ef77fad33d153fee17",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/find_pages.py",
+      "legacy_path": "page-finder/find_pages.py",
+      "bytes": 5351,
+      "sha256": "e23ee72bff4713c3ea0bf6d61be0d0b5ae5c661c6d36c0f9cb5bfdd5f9c2d9f3",
+      "blob": "a469dd5b8984393a41550f14b1253feaf94cc7e7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/pack_pages.py",
+      "legacy_path": "page-finder/pack_pages.py",
+      "bytes": 4568,
+      "sha256": "7ab406b5b68eab88d8f92b4c83e5b369fd34d9b6463e5398a0104dbd197ce586",
+      "blob": "f2ba16e64a5d6b52db834dede2597f3c6dc4ced1",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/test_find_pages.py",
+      "legacy_path": "page-finder/test_find_pages.py",
+      "bytes": 5277,
+      "sha256": "7ebaa896b6fc627b746c9ba46e1e191c3fc5d4cc5589f093a5350374165637eb",
+      "blob": "7e5f6ab13f9af6c2a2051576243e108057a62ee2",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/test_pack_pages.py",
+      "legacy_path": "page-finder/test_pack_pages.py",
+      "bytes": 4227,
+      "sha256": "aa7447c1adcc02db459a198be2cda682d246a80e9f08742807bb06d1ba8c000f",
+      "blob": "369a8e24367e7d3b8421381192cebc725adbb815",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "page-finder/web-audio.txt",
+      "legacy_path": "page-finder/web-audio.txt",
+      "bytes": 528,
+      "sha256": "ab96da6e8f3f498982b2d6790f98df1db939f0b989dc2ee1a6e8eab7bd277c85",
+      "blob": "581e74ed2d50ef88bb48534025ff0e1e7aa92246",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/BENCHMARK.md",
+      "legacy_path": "pybot2/BENCHMARK.md",
+      "bytes": 9775,
+      "sha256": "89eba715e455cb0e983daf203359717a620b8b00671b7c0d57feef8b069bec93",
+      "blob": "6a538086d990eb58105077dfc03ef25e770de3fb",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/README.md",
+      "legacy_path": "pybot2/README.md",
+      "bytes": 3644,
+      "sha256": "9ac16f2d7b5f0d3a5ddac5e604b031e1ed10fbbb9f512ef201e949c6ecfee282",
+      "blob": "e3105dc0e9fdbfc37bc1182066c3eb982d2356ff",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/benchmark.py",
+      "legacy_path": "pybot2/benchmark.py",
+      "bytes": 2803,
+      "sha256": "0fe244963b094ed06a149508df51c4762d93b4845bbff72c0b18366f5486ff76",
+      "blob": "82e44227ab90ef0b8c3ad1a889b5fc60530d3038",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/benchmark_cases.json",
+      "legacy_path": "pybot2/benchmark_cases.json",
+      "bytes": 7795,
+      "sha256": "7e05e08631bfcf35f23af09c60a9ea73c10835400cbe5b5ec68e7c2f892867e6",
+      "blob": "5a8064fdbba981ccfc34e5c7946d6c9a25dc4683",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/challenge_cases.json",
+      "legacy_path": "pybot2/challenge_cases.json",
+      "bytes": 5035,
+      "sha256": "5f93bb600fd1d3c86f1d55445ea18dbcf947abe5744eaaf60f93794a3cb9a05f",
+      "blob": "70f397e360b34b88d50acb7ab8d8708ba279663e",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/context_cases.json",
+      "legacy_path": "pybot2/context_cases.json",
+      "bytes": 2710,
+      "sha256": "0d77e64a27fa6c4407e0e9716ab6c6cd5b2b30d1878d0e9c46cecc6c9deda205",
+      "blob": "54b5afd3d794e85609f2ff92ef977575e95bc660",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/knowledge.json",
+      "legacy_path": "pybot2/knowledge.json",
+      "bytes": 13420,
+      "sha256": "aa74d7c6c1eca35c1ebe6741b185f9cf2af5a878508fbd2e4dbca0cf7e15a50a",
+      "blob": "7ff6566e833a4ff1ee14f627495f7b2e0a79fad3",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/pybot2.py",
+      "legacy_path": "pybot2/pybot2.py",
+      "bytes": 30258,
+      "sha256": "1c6af0d53f51f79670933e64db93abdc1dbb537f3f74a6239a6c3b10a9be22b2",
+      "blob": "4748302525f9499275afc5b49e82448a041b8d99",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_anchored_repair.py",
+      "legacy_path": "pybot2/test_anchored_repair.py",
+      "bytes": 2589,
+      "sha256": "fa69019ead5d14ad61e363dbc6c445c72c424c7d34d6a550b8ffb2dbac825933",
+      "blob": "f176ad7dcb6a37154a3f459d6bb94c179114cdea",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_context_scope.py",
+      "legacy_path": "pybot2/test_context_scope.py",
+      "bytes": 2172,
+      "sha256": "f3828f79ca40e23b293525731eddb8169309a8bc7734cce2676df4ec06af9283",
+      "blob": "1a18473d0f82fce423e1204129cace4162c1f758",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_decimal_precision.py",
+      "legacy_path": "pybot2/test_decimal_precision.py",
+      "bytes": 1769,
+      "sha256": "b2819c3caebddcd917c2b119d76e009ed314a3164e40da37579c037cc7235d5a",
+      "blob": "582b16284d746768ecf1afbb7d73335fb88f3116",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_numbered_correction.py",
+      "legacy_path": "pybot2/test_numbered_correction.py",
+      "bytes": 2966,
+      "sha256": "1fe9e616ceffc9e1b4d440e85876f4e5e79b3e0b56b613170a2c340a7b068cdc",
+      "blob": "39910f67a72efbe134ca78232f3d0cc037211366",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_pending_choice.py",
+      "legacy_path": "pybot2/test_pending_choice.py",
+      "bytes": 3603,
+      "sha256": "fffa194cdcbf543c508661f2b54432bf3f8aa913638bd95a72ef0030598fb921",
+      "blob": "40ad9e9ae791027082bcceabb55b7a9eba30ba38",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_percent_decimal.py",
+      "legacy_path": "pybot2/test_percent_decimal.py",
+      "bytes": 1478,
+      "sha256": "8a2649fa94b52934abe41928c5e575e0d000bcae952ea82c887c76aff20ff00c",
+      "blob": "f95a8283010803dce5de671a0024effa31fa985e",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_pybot2.py",
+      "legacy_path": "pybot2/test_pybot2.py",
+      "bytes": 15374,
+      "sha256": "7093692f55be2993ee21e39cadedbea76bb73f05326798371d1a08a56e2f7ab4",
+      "blob": "fe4b0fd55e0b6e37ff11a3e15512ffdccc8f9d78",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_question_batch.py",
+      "legacy_path": "pybot2/test_question_batch.py",
+      "bytes": 2974,
+      "sha256": "7fa5516d119e9bf38408d7c1b43523c3beac4612962dcf0bd613f5fd0a50447a",
+      "blob": "8edc072991b1f85c0f06ee9c14d7712185a6335a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "pybot2/test_unit_questions.py",
+      "legacy_path": "pybot2/test_unit_questions.py",
+      "bytes": 2462,
+      "sha256": "887d912f7ea64a3588ac984c9fe3c236055c6bc1ee027e987232913139eae037",
+      "blob": "c86c0e3ad5a484b9a26ae1c053a5f7aa378ce824",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "replay-pin/README.md",
+      "legacy_path": "replay-pin/README.md",
+      "bytes": 2744,
+      "sha256": "fd1cf9fa44220be0a31434dcd1222b0604fce4479e58c35722b93f91f093960e",
+      "blob": "ca48d04259afd54074f91cc226c3a70b19818b9b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "replay-pin/check-wall.cjs",
+      "legacy_path": "replay-pin/check-wall.cjs",
+      "bytes": 1739,
+      "sha256": "a8cbdeeef7cc4013172086620e782da642dce3847edb18d9ca1f55b180922855",
+      "blob": "1a8b561f39e5270e8b9d45caa525e9c762212ffe",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "replay-pin/check.cjs",
+      "legacy_path": "replay-pin/check.cjs",
+      "bytes": 1663,
+      "sha256": "e074cb9e5587500d64eeda581f7d1ed1534953a769eed75aec6b4694a65875c1",
+      "blob": "6ddaed2449138d2dab5f7455f1e0edd83f40fc7c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "replay-pin/index.html",
+      "legacy_path": "replay-pin/index.html",
+      "bytes": 11581,
+      "sha256": "3b03dbf0672536a1ece764bd415173469292f6f78a510e70b1ab4726766b1185",
+      "blob": "cade1e874613eefa75f43bb587d2062dc8e97e71",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "replay-pin/replay.cjs",
+      "legacy_path": "replay-pin/replay.cjs",
+      "bytes": 2974,
+      "sha256": "62c32aa5923cd68399f6de954d52a627605c20686c1d2fd83e752175b4de843f",
+      "blob": "8e470b243b653c6ba0ef2c004345b1425979300e",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "replay-pin/wall.cjs",
+      "legacy_path": "replay-pin/wall.cjs",
+      "bytes": 2287,
+      "sha256": "67668a12a0a47b4a89fa78ee8994630f5e822ee768426c32eb03e0468bd2a08c",
+      "blob": "57afb6e1f54fe6c9f62e9fe1b591d419f7d4c675",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "replay-pin/wall_oracle.py",
+      "legacy_path": "replay-pin/wall_oracle.py",
+      "bytes": 1210,
+      "sha256": "1c37c1b5b5f98ea330852d3f0ed1a8b697ea4f9c4ac0ea4a1be6318d319c0252",
+      "blob": "98017d48c4d55ba8e81cddf1ab2897221d877366",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "small-lights/README.md",
+      "legacy_path": "small-lights/README.md",
+      "bytes": 2646,
+      "sha256": "5a0caeb08a8836004a6425594b9602a6f5b8b54a6ee5b2297606ab9029d90dcd",
+      "blob": "9b5dc36b83dba2cc29726a2d547155aebb5125ae",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "small-lights/audit.json",
+      "legacy_path": "small-lights/audit.json",
+      "bytes": 709,
+      "sha256": "9bdaf06734ec5d29ae0403092a045a3abd24403fb3e1b35548189b509d4fd909",
+      "blob": "3709e84d32ca12dd39a9ac8b8fd0e9cfacb0191c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "small-lights/audit.py",
+      "legacy_path": "small-lights/audit.py",
+      "bytes": 2950,
+      "sha256": "229ad63e7471ac0a4e4f5795f988717eb9081bb4b100f65799fe33b8a621b719",
+      "blob": "f9e44c6ab524b2e06c7263296fcdb37905330b35",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/README.md",
+      "legacy_path": "sprite-anchor/README.md",
+      "bytes": 3526,
+      "sha256": "e4cf11e4310e775bde9e4fdb76b8ee4420e79738a9558a3ee3c34a1f8edcb6dd",
+      "blob": "9ef5bbc60f27c55eb5f1663b46f1e23a1ec5b72b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/build_compare.py",
+      "legacy_path": "sprite-anchor/build_compare.py",
+      "bytes": 3659,
+      "sha256": "cdfa8c99a23d123ac291667afd104d69c7de3b7e73c3a944a4fd9a695eac4a02",
+      "blob": "ec5ffcc2e56e64c41229ffa764489bf39a8c0f53",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/check_compare.cjs",
+      "legacy_path": "sprite-anchor/check_compare.cjs",
+      "bytes": 3189,
+      "sha256": "caecf9f8adc6494201e1b5602418868199b753a9a404ba54de562e906d0c8d8c",
+      "blob": "5f49941fbfe0313c63496718449d39202d4532e4",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/compare.html",
+      "legacy_path": "sprite-anchor/compare.html",
+      "bytes": 16602,
+      "sha256": "ecfbd3a0d4ef44a7370552fd597bc6349cf4d2387ee917ff97fab63583efbf8b",
+      "blob": "e032eb769d3817f6fd482a77646ad485eb63e3f0",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/compare.template",
+      "legacy_path": "sprite-anchor/compare.template",
+      "bytes": 5069,
+      "sha256": "6b573fbb0a8b325c68ec7ef44d0267028f52907b9bbdd1764a7dc083a582dd8d",
+      "blob": "d443562cbbc465d99e69847673fbc686d8ccb01f",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/draw_lanterns.py",
+      "legacy_path": "sprite-anchor/draw_lanterns.py",
+      "bytes": 4874,
+      "sha256": "c72717d77346b2817a26fb0e6a0939f6d2ca8b262e66cc6b46b2448893fde30b",
+      "blob": "3e583c3f0ed1d4ca9bf47fdd7a028a38a33731b0",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/sample/atlas.png",
+      "legacy_path": "sprite-anchor/sample/atlas.png",
+      "bytes": 6112,
+      "sha256": "0e238a3b588b9d787523f29295c9ba0025d56d9ece200073f34028d8d908e577",
+      "blob": "779ddd16f6f2a87302d431e8caacb631385b9ca0",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/sample/lanterns.json",
+      "legacy_path": "sprite-anchor/sample/lanterns.json",
+      "bytes": 947,
+      "sha256": "4b2f4abd795feb4c40888a29c2bbd0aeaae0778e246424b1a53a7ae4b84c0340",
+      "blob": "8cf1c00dc2fdeedacb10c75179a94032727f3312",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/sample/registered/alignment.json",
+      "legacy_path": "sprite-anchor/sample/registered/alignment.json",
+      "bytes": 513,
+      "sha256": "64a94b39e07e349f77fdb0d111fb20de1b8627f027132f1b31c7ce8a0e96c395",
+      "blob": "f3cb5388dbf6c7defa2267c45b04d616dd2150cb",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/sample/registered/stack.gpaint",
+      "legacy_path": "sprite-anchor/sample/registered/stack.gpaint",
+      "bytes": 8296,
+      "sha256": "dbc4ffec80ad9a205f121a655b30dba130457c7af810570d15f452f1613c0d3f",
+      "blob": "710361ba7466c22bd5f9ee792033af94293c4070",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/sample/view-0.png",
+      "legacy_path": "sprite-anchor/sample/view-0.png",
+      "bytes": 1484,
+      "sha256": "f16205d62f502848c970160ee51941405025666e4098a742c5a6262483ec5d3b",
+      "blob": "9302200a7ea8bda4fe96c27ef4d791d8c91da62f",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/sample/view-1.png",
+      "legacy_path": "sprite-anchor/sample/view-1.png",
+      "bytes": 2734,
+      "sha256": "343cf1570463c0a721cf076919c3671c22c5f3ce3d4a2e22abcc45d40f6fd43b",
+      "blob": "6b812962ef1bc85f341ea3d556e209aba5a074c7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/sample/view-2.png",
+      "legacy_path": "sprite-anchor/sample/view-2.png",
+      "bytes": 2295,
+      "sha256": "d7c3e588dedea87ef56cddd49a47cd1c140556729eba790cab9682648e3cc36a",
+      "blob": "6efa989fecb16cae89d3a686094503976ce03dc5",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/stack.py",
+      "legacy_path": "sprite-anchor/stack.py",
+      "bytes": 5481,
+      "sha256": "a6db0bc33b1a1595fcbf5a888d704ff1928388431616e0fdab3cf24491fcceb7",
+      "blob": "7a6f2e53e4d0b4c157425a6d5f3b4f32b73657a7",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "sprite-anchor/test_stack.py",
+      "legacy_path": "sprite-anchor/test_stack.py",
+      "bytes": 3510,
+      "sha256": "7a1907c864556f02ca8dbf97e1447751a9b261a9f7d3d4622c526094d7422dbd",
+      "blob": "bf5b626dd1b748ab186baf93a6c2ff06831ab440",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/README.md",
+      "legacy_path": "ticket-model/README.md",
+      "bytes": 2439,
+      "sha256": "da1bf2326e2264892f4e7d18da9f3e978136eb3dc0ed328557c9bdc9ec2d1d6b",
+      "blob": "93efe5b0aa79997e764f572e725fe3049ecd3e7a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/build_desk.py",
+      "legacy_path": "ticket-model/build_desk.py",
+      "bytes": 827,
+      "sha256": "ecae0d46770d38504f834c83988973c46df8549072fb2122ef741eb3981d92b8",
+      "blob": "3a267e50ec479d4bd0b163ef48b60564aca6eb91",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/check_desk.cjs",
+      "legacy_path": "ticket-model/check_desk.cjs",
+      "bytes": 4010,
+      "sha256": "944a61e13e303834aea0e5d34fb289dc11457ea8247f3522582e3a3a48ef88ab",
+      "blob": "c321e51763f82b965e6c730495ecd716191a0511",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/desk.html",
+      "legacy_path": "ticket-model/desk.html",
+      "bytes": 8673,
+      "sha256": "fab95043b0c7210dc998536213e0dee6a76dc0817e61e59b83f8dddb2bb22dd0",
+      "blob": "78dc0e3648133f4e4eef17699ca301baa4308446",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/desk.template",
+      "legacy_path": "ticket-model/desk.template",
+      "bytes": 8199,
+      "sha256": "77c344bdcbf81db4b2e02369855fb59695b329212985ab7d3d4124a7575ce6e6",
+      "blob": "8ce92d26fac2186be69c88a65da7daae48e0f64b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/shortcut.py",
+      "legacy_path": "ticket-model/shortcut.py",
+      "bytes": 1752,
+      "sha256": "f8b9d75490f44fe35c2ff41476cdb42cda323256adc27a33d04c79a10e61a11b",
+      "blob": "c6f276f7b68165447e05a6163881c87056238082",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/test_shortcut.py",
+      "legacy_path": "ticket-model/test_shortcut.py",
+      "bytes": 1563,
+      "sha256": "df522922e8c4e9fb2e8ab36dbbf46a1baf8cdf61b8228645f4d1fb7a0fa75ace",
+      "blob": "482dc18a1f96c809db20dd4ac8ddde443eb0924c",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/test_ticket.py",
+      "legacy_path": "ticket-model/test_ticket.py",
+      "bytes": 2083,
+      "sha256": "3f4d5d0458c2c803a6778515c754be3b296b16379335451810ff33a500b04fdf",
+      "blob": "58d6c8cac14cb068d687afbefa27264c6284e2b3",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/ticket.py",
+      "legacy_path": "ticket-model/ticket.py",
+      "bytes": 2034,
+      "sha256": "3c417d70a49d3a98c35845775250b39f3f97da72c8f317d902e524e7ca92f271",
+      "blob": "465a5a3ddab2da5e6ab1e1b22f36392017c73cca",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "ticket-model/tickets.txt",
+      "legacy_path": "ticket-model/tickets.txt",
+      "bytes": 304,
+      "sha256": "d64ceb255b54dcd9001bbcc435ccc4de16b797cfe2d0d1e483f47d5dd6b50580",
+      "blob": "4112b574703ddf745a4a64f3dad4a5e10a34115b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/48k-hypothesis.mp3",
+      "legacy_path": "wave-cues/48k-hypothesis.mp3",
+      "bytes": 5516,
+      "sha256": "ac62d9dff86d9f28c2d76dad0a106e9f8944efefe0f1fa057e4d123d1ab59de7",
+      "blob": "6d35abd57a288e9a0a4973d412d34d9b539a6261",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/README.md",
+      "legacy_path": "wave-cues/README.md",
+      "bytes": 3212,
+      "sha256": "efddca4466ad8af7f457596ae5f6f1ae575b992cb9423a1653556b81e5b8c199",
+      "blob": "331f835f18942edeeb55a1df7652b4bbf5199dcf",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/build_timeline.py",
+      "legacy_path": "wave-cues/build_timeline.py",
+      "bytes": 2437,
+      "sha256": "d9e3652bc44b2b62cbb7091a2e670336ae692cfcc36d9bc6a25c19c3fa753e4d",
+      "blob": "6121ae1405c66c3c2811403bcd40fb9ce7c68426",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/check_timeline.cjs",
+      "legacy_path": "wave-cues/check_timeline.cjs",
+      "bytes": 2181,
+      "sha256": "d3856d953ef5c596485cbaea07b5ebe08912b99e9ebeb0a121e80724103360d0",
+      "blob": "f9782771fb7d98b047c61dce3c19e9db78e3f50e",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/demo.json",
+      "legacy_path": "wave-cues/demo.json",
+      "bytes": 1190,
+      "sha256": "3581ff9a6f2e689de522014745955bf2530f1aa0fada19162e0403d8aa99f429",
+      "blob": "f6942dc19bb3de90b78f42e80ade6bf1f9494e7b",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/demo.py",
+      "legacy_path": "wave-cues/demo.py",
+      "bytes": 4683,
+      "sha256": "4688a008d7241a98a1dc2c2b2aeb29671af7bb3140c08de94e4566f7d96f69d1",
+      "blob": "f4f93de289f7863022e18f0144a4f2f415889793",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/file-rate.mp3",
+      "legacy_path": "wave-cues/file-rate.mp3",
+      "bytes": 5516,
+      "sha256": "0e5401cf718afa89f52d6790a5f51a568cf8e21e819f23dd08dc4f7e7ccba976",
+      "blob": "f26e63777041126a8c1a83d34cc90ca413f39bb2",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/inspect_wav.py",
+      "legacy_path": "wave-cues/inspect_wav.py",
+      "bytes": 5124,
+      "sha256": "c6f3a238113b5d4bc6477d5d892deb44fe4d6f715dee0445e6278531690aff70",
+      "blob": "75f8331bb218a0a5b2955d447edcad61f95f2705",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/listen.html",
+      "legacy_path": "wave-cues/listen.html",
+      "bytes": 19760,
+      "sha256": "6a1d8cccecd6f8a51212820e950cc078014c532ebde1b08e4950a9665fa25815",
+      "blob": "cb5f40a1c22618beb80526958573eea4fe10402a",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/test_inspector.py",
+      "legacy_path": "wave-cues/test_inspector.py",
+      "bytes": 4740,
+      "sha256": "e9aeab51544b683cceaa299e0cf2be0e42e2b986d2156503e22e2ca8539c2864",
+      "blob": "25ca751797f68b88bf4c6fad9c3eda25afe55388",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "wave-cues/timeline.template",
+      "legacy_path": "wave-cues/timeline.template",
+      "bytes": 3303,
+      "sha256": "f595e2b3aae147ebedebcd183eeac3b9ccd2f6e70f9bdb88f8e8059d8ad146e4",
+      "blob": "4610941073628bce4e1ef336d534f06702de7237",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "what-counts-as-one/README.md",
+      "legacy_path": "what-counts-as-one/README.md",
+      "bytes": 1899,
+      "sha256": "52d937e0d2a1b50ab3d83bb051dd3b8848dc24d69716c91cd713c83cd77c4187",
+      "blob": "85cfbe342bf487ddf285d499f2cada8e6f2b6a15",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
+    },
+    {
+      "path": "what-counts-as-one/check.cjs",
+      "legacy_path": "what-counts-as-one/check.cjs",
+      "bytes": 2235,
+      "sha256": "c1b26660fcd87fe5ce73b2b78466505dd338e4347c19e034baa66c33c95dd82f",
+      "blob": "27a9f2ebb217911cc81772e20bbf7029f8ad3cac",
+      "origin_commit": "e79cb2951a786fce9d5d5f9b35d6a605d13c4ca2"
     }
   ]
 }
