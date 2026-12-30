@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Names on the Fold</title>
+<style>
+:root{color-scheme:light;--paper:#fffdf3;--ink:#243730;--line:#b1c0af;--green:#235f50;--soft:#e7eee2}*{box-sizing:border-box}body{margin:0;background:#e4e9df;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:clamp(12px,3vw,30px)}header,section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,26px);margin-bottom:14px}h1,h2{font-family:Georgia,serif;margin:0 0 .5em;line-height:1.1}h1{font-size:clamp(2rem,7vw,3.2rem)}h2{font-size:1.5rem}.kicker{font-size:.75rem;font-weight:800;color:var(--green);letter-spacing:.16em;text-transform:uppercase}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}button,input,select{font:inherit;color:inherit}button,select{min-height:44px;background:white;border:1px solid #6d8d79;border-radius:9px;padding:8px 12px}button{cursor:pointer}input[type=search]{width:100%;padding:13px;border:2px solid #648174;border-radius:12px;background:white}input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #87500e;outline-offset:3px}button[aria-pressed=true]{background:var(--green);color:white}.result{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px}.result h3{font-size:1.2rem;margin:0}.result p{margin:0}.meta{color:#4d6359;font-size:.84rem}.badge{color:#244937;background:#e5f1dd;padding:4px 8px;border-radius:20px;font-size:.78rem;align-self:start;justify-self:end}.why{font-size:.86rem;grid-column:1/-1;border-top:1px dashed var(--line);padding-top:7px;overflow-wrap:anywhere}.quiet{font-size:.85rem;color:#496057}.callout{border-left:4px solid #98742d;background:#f9eecf;padding:9px 13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair article{background:var(--soft);border-radius:10px;padding:10px;min-width:0}.pair code{overflow-wrap:anywhere;white-space:normal}.pair p{margin:.4em 0}.legend{font-size:.84rem;color:#4d6359}@media(max-width:580px){.pair{grid-template-columns:1fr}.result{grid-template-columns:1fr}.badge{justify-self:start}.why{grid-column:auto}}
+</style>
+<main><header><div class="kicker">Fictional borderland / place-name search desk</div><h1>Names on the Fold</h1><p>Can't type the signpost's letters? Try a plain keyboard without erasing the actual names. All places here are invented; near-identical names can refer to completely different sites.</p></header>
+<section><h2>Find a place</h2><label for="query">Search by name or registered alias</label><input id="query" type="search" placeholder="Try Mora, Møra, Moera…" maxlength="100" autocomplete="off"><div class="row"><button id="literal" aria-pressed="false">Literal spelling</button><button id="wide" aria-pressed="true">Expanded spelling</button><label for="region">Region</label><select id="region"><option>All</option><option>Estuary</option><option>Highlands</option><option>Workshop</option></select><button id="clear">Clear</button></div><div class="row" id="examples"></div><div class="pair" id="keys"></div><p id="summary" role="status" aria-live="polite"></p><p class="callout" id="warning" hidden></p><div id="results"></div></section>
+<section><h2>One spelling is not one identity</h2><p>Literal matching ignores case and treats composed and decomposed Unicode equivalents alike; Expanded additionally folds Latin accents and two explicit short/digraph profiles such as ø→o/oe, æ→a/ae, œ→oe and ß→ss. Results stay separate, identified by their original names, regions and IDs. Literal matches of an equally precise kind beat folded ones, and an original name beats a registered alias of the same kind.</p><p>Both modes match complete names, then prefixes, then substrings. An exact expanded match can outrank a weaker literal prefix. The two profiles are compared independently, not as every possible mixed transliteration. This is a toy Latin-oriented policy, not a complete multilingual search or sorting standard.</p></section></main>
+<script>const Fold=(()=>{
+ const variants={
+  'ø':['o','oe'],'æ':['a','ae'],'œ':['oe'],'ß':['ss'],'ł':['l'],'đ':['d'],'ð':['d'],'þ':['th']
+ };
+ function literal(s){return String(s).normalize('NFC').toLowerCase().trim().replace(/\s+/gu,' ')}
+ function key(s,style=0){
+  let result='',latin=false;
+  for(const ch of literal(s).normalize('NFD')){
+   // Strip marks attached to a Latin base only; preserve other scripts.
+   if(/\p{M}/u.test(ch)){if(!latin)result+=ch;continue}
+   latin=/\p{Script=Latin}/u.test(ch);
+   result+=variants[ch]?(variants[ch][style]??variants[ch][0]):ch;
+  }
+  return result.normalize('NFC')
+ }
+ const keys=s=>[...new Set([key(s,0),key(s,1)])];
+ const rank=(a,b)=>a===b?0:a.startsWith(b)?1:a.includes(b)?2:-1;
+ // Exact spelling outranks an exact alias, then folded equalities, followed by prefixes/contains.
+ // No name match is treated as a unique identity. Stable order uses the record ID for ties.
+ function classify(row,q,wide){
+  if(!q)return {tier:99,source:row.name,mode:'browse',match:'all',matchedKey:null};
+  const needle=literal(q),qkeys=keys(q);let best=null;
+  const offer=(r,field,alias,folded,matchedKey)=>{
+   if(r<0)return;
+   const tier=r*4+(folded?2:0)+(alias?1:0);
+   const value={tier,source:field,mode:(folded?'folded ':'literal ')+(alias?'alias':'name'),match:['equal','prefix','contains'][r],matchedKey};
+   if(!best||tier<best.tier)best=value;
+  };
+  for(const [field,alias] of [[row.name,false],...row.aliases.map(a=>[a,true])]){
+   offer(rank(literal(field),needle),field,alias,false,literal(field));
+   if(wide)for(const f of keys(field))for(const n of qkeys)offer(rank(f,n),field,alias,true,f)
+  }
+  return best;
+ }
+ function search(rows,q,wide=true,region='All'){
+  q=literal(q);
+  return rows.filter(r=>region==='All'||r.region===region).map(row=>({row,hit:classify(row,q,wide)})).filter(x=>x.hit).sort((a,b)=>a.hit.tier-b.hit.tier||(a.row.id<b.row.id?-1:a.row.id>b.row.id?1:0))
+ }
+ return {literal,key,keys,rank,classify,search};
+})();
+if(typeof module!=='undefined')module.exports=Fold;
+</script><script>const PLACES=[
+ {"id":"mora","name":"Mora","aliases":["South Quay"],"region":"Estuary","kind":"Village","note":"A wooden footbridge and a low-tide notice board."},
+ {"id":"moera","name":"Møra","aliases":["North Quay","Moera"],"region":"Estuary","kind":"Island","note":"A ferry bell and an island postbox."},
+ {"id":"moerasund","name":"Mørasund","aliases":["Moera Sund"],"region":"Estuary","kind":"Strait","note":"The narrow water between the two quays."},
+ {"id":"aerholm","name":"Ærholm","aliases":["Old Orchard"],"region":"Estuary","kind":"Hamlet","note":"A sheltered orchard beside the quay."},
+ {"id":"arholm","name":"Arholm","aliases":["West Orchard"],"region":"Estuary","kind":"Hamlet","note":"A different orchard inland, not the ferry stop."},
+ {"id":"roemer","name":"Rømer Bro","aliases":["Roemer Bridge"],"region":"Estuary","kind":"Bridge","note":"A long bridge across the inner channel."},
+ {"id":"roemer2","name":"Roemer Bro","aliases":["East Bridge"],"region":"Highlands","kind":"Bridge","note":"A stone arch in the hills, unrelated to Rømer Bro."},
+ {"id":"elara","name":"Élara","aliases":["Red Stair"],"region":"Highlands","kind":"Town","note":"A stepped market on a hillside."},
+ {"id":"elara2","name":"Elara","aliases":["White Stair"],"region":"Highlands","kind":"Hamlet","note":"A separate small settlement at the foot of the ridge."},
+ {"id":"nadir","name":"Naïr","aliases":["Mist Post"],"region":"Highlands","kind":"Station","note":"A sheltered station platform above the valley."},
+ {"id":"violet","name":"Violette","aliases":["Violet Garden"],"region":"Workshop","kind":"Garden","note":"Four paths outline a square pond."},
+ {"id":"coeur","name":"Cœur d’Or","aliases":["Golden Heart","Coeur d'Or"],"region":"Workshop","kind":"Square","note":"A clock tower with a brass heart on its dial."},
+ {"id":"flusse","name":"Flußweg","aliases":["River Walk"],"region":"Workshop","kind":"Path","note":"A brick path between the station and the river."},
+ {"id":"flusse2","name":"Flussweg","aliases":["Canal Walk"],"region":"Workshop","kind":"Path","note":"A separate path beside a narrow canal."},
+ {"id":"muelle","name":"Müller Tor","aliases":["Mill Gate"],"region":"Workshop","kind":"Gate","note":"A gate marked with a turning wheel."},
+ {"id":"muller","name":"Muller Tor","aliases":["Pine Gate"],"region":"Highlands","kind":"Gate","note":"A gate into a stand of pines."},
+ {"id":"goeland","name":"Goéland-sur-Rive","aliases":["Gull's Rest"],"region":"Estuary","kind":"Town","note":"A little harbor with a white gull emblem."},
+ {"id":"oe","name":"Œstre Lys","aliases":["East Light"],"region":"Estuary","kind":"Lighthouse","note":"A lantern on the east end of the jetty."}
+]
+;</script><script>(()=>{
+const F=Fold,el=x=>document.getElementById(x),mk=(tag,cls,t)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
+let wide=true;
+function render(){
+ let q=el('query').value,region=el('region').value;
+ const results=F.search(PLACES,q,wide,region),lit=F.literal(q);
+ el('literal').setAttribute('aria-pressed',String(!wide));el('wide').setAttribute('aria-pressed',String(wide));
+ el('keys').textContent='';
+ for(const [name,keys]of [['Literal key',[lit]],['Expanded keys',F.keys(q)]]){
+  let a=mk('article');a.append(mk('strong','',name),mk('p','quiet',keys.some(Boolean)?keys.join(' / '):'—'));el('keys').append(a)
+ }
+ el('summary').textContent=results.length+' '+(results.length===1?'result':'results')+' of '+PLACES.length+' places · '+(wide?'Expanded':'Literal')+' · '+region;
+ const equals=results.filter(x=>x.hit.match==='equal');
+ el('warning').hidden=equals.length<2;
+ el('warning').textContent=equals.length>=2?equals.length+' separate places match a complete spelling. Check the original name, region and description; no automatic selection.':'';
+ el('results').textContent='';
+ if(!results.length){el('results').append(mk('p','quiet','No matching places. Try Expanded spelling, a shorter query, or All regions.'));return}
+ for(const {row,hit}of results){
+  let a=mk('article','result'),head=mk('div');
+  head.append(mk('h3','',row.name),mk('p','meta',row.region+' · '+row.kind+' · '+row.id),mk('p','',row.note));
+  a.append(head,mk('span','badge',hit.mode+(hit.match==='all'?'':' · '+hit.match)));
+  const why=mk('div','why');
+  why.append(mk('p','meta','Aliases: '+row.aliases.join(' / ')));
+  if(hit.mode!=='browse')why.append(mk('p','','Matched '+hit.source+' using '+hit.matchedKey+'.'));
+  a.append(why);el('results').append(a);
+ }
+}
+for(const term of ['Mora','Moera','Arholm','Elara','Flussweg','Rømer','Muller Tor','Coeur']){let b=mk('button','',term);b.addEventListener('click',()=>{el('query').value=term;render();el('query').focus()});el('examples').append(b)}
+el('query').addEventListener('input',render);el('region').addEventListener('change',render);
+el('literal').addEventListener('click',()=>{wide=false;render()});el('wide').addEventListener('click',()=>{wide=true;render()});
+el('clear').addEventListener('click',()=>{wide=true;el('query').value='';el('region').value='All';render();el('query').focus()});render()
+})();
+</script>

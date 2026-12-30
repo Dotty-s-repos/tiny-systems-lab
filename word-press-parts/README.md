@@ -1,0 +1,5 @@
+# Words made in parts
+
+Follow-up to The Word Press. The exact six earlier splits and order-2/order-6 baseline summaries are in splits.json, extracted with prepare.py from the previous results.json (source hash pinned). This project can be reproduced standalone with that checked-in split file. Known three slots (3+1+3 characters) and inventory learned solely from the 216 training words. Four models and 1,000 samples per split; exact rational probabilities for every valid tuple, exact held mass, negative natural log probability normalized by eight symbols including end-of-word. Shared seed but not identical word-vs-character random draw trajectories. No invalid words possible by construction. No external corpus or claim of learning grammar without structural help.
+
+Run python experiment.py, python verify.py, python build.py, node test-ui.js from this folder. Open desk.html in a browser. The exact probability table supports comparing unseen root-tail combinations with seen ones, not just observed sample counts. Desktop browser test pending.

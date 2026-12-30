@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule Commit • the little rule workshop</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#171b25;color:#f2f1e9}
+*{box-sizing:border-box}body{max-width:1040px;margin:0 auto;padding:clamp(12px,3vw,24px)}h1{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:12px 0 5px}p{line-height:1.5;color:#c6cfdd;margin:8px 0}label{display:block;font-weight:700;margin:1em 0 .4em}
+input,button,select{font:inherit;padding:.6em;color:inherit;background:#253146;border:1px solid #697a92;border-radius:6px;min-height:44px}
+input,select{width:100%}button{cursor:pointer;font-weight:650}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f7d077;outline-offset:3px}
+header{border-bottom:1px solid #59667b;margin-bottom:16px;padding-bottom:12px}#layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:#222b3a;border:1px solid #4d5d74;border-radius:9px;padding:14px;margin-bottom:14px}
+#board{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed;margin:10px 0}#board caption{text-align:left;color:#bfcbd9;font-size:.9rem;padding:5px 0}
+#board th{font-size:.76rem;color:#e2e9eb;padding:0;width:20px}#board thead th{width:auto}
+#board td{height:clamp(32px,5.2vw,56px);padding:2px 1px;text-align:center;color:#171b25;background:#c8a67b;border:2px solid transparent;border-radius:4px;position:relative;font-size:clamp(.62rem,1.7vw,.9rem);font-weight:800}
+#board td.light{background:#ece2bf}#board td.org{background:#315f99;color:white}#board td.added{background:#a9daae;border:2px solid #276250}#board td.removed{background:#edb2aa;border:2px dashed #6c1d2b}#board td.kept,#board td.active{background:#e5d49d;border:2px solid #876627}#board td small{display:block;font-size:.7rem}
+.legend,.small{font-size:.86rem;color:#c4c8d2}.legend{display:flex;flex-wrap:wrap;gap:8px}.legend b{padding:3px 7px;border-radius:4px;color:#171b25}.lg-add{background:#a9daae}.lg-remove{background:#edb2aa}.lg-keep{background:#e5d49d}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.primary{background:#315f99;border-color:#7fa9cd}
+.status{border-left:4px solid #9ac8a9;padding:9px 12px;background:#182336;border-radius:5px;min-height:3em}.status.warn{border-color:#f2bf82}
+dl{margin:10px 0}dt{font-size:.78rem;color:#b7c5dd;font-weight:700;text-transform:uppercase;letter-spacing:.07em}dd{margin:2px 0 8px;overflow-wrap:anywhere;color:#f6f2e9}
+#diff{font-size:.92rem}#diff ul{padding-left:18px;margin:5px 0 12px}#diff li{margin:4px 0;overflow-wrap:anywhere}
+#config{padding-left:20px;margin:8px 0}#config li{margin:6px 0}#revision{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}@media(max-width:690px){#layout{grid-template-columns:1fr}#board td{height:clamp(33px,7vw,56px)}}
+</style>
+<header><h1>Rule Commit</h1><p>A small editor that shows which destinations change before applying a rule. It never claims to understand arbitrary prose.</p></header>
+<main id="layout">
+<section class="panel" aria-labelledby="board-title"><h2 id="board-title">Fixed geometry board</h2><label for="piece">Inspect piece</label><select id="piece"></select>
+<table id="board"><caption id="caption">Active geometry</caption><thead><tr><th scope="col">Rank</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th><th scope="col">e</th><th scope="col">f</th><th scope="col">g</th><th scope="col">h</th></tr></thead><tbody id="squares"></tbody></table>
+<p class="legend"><b class="lg-add">+ Added</b><b class="lg-remove">− Removed</b><b class="lg-keep">= Retained / active</b></p>
+<p class="small">Piece IDs are B (bishop), F (frog), R (rook), 1 white / 2 black. C marks a destination containing an enemy. The board is fixed: rules change reachable squares, not pieces.</p>
+<p id="shown" aria-live="polite"></p>
+<h2>Active rules</h2><p id="revision"></p><ul id="config"></ul>
+<div class="buttons"><button id="undo">Undo rule</button><button id="reset">Reset rules</button></div>
+</section>
+<section class="panel" aria-labelledby="edit-title"><h2 id="edit-title">Propose a rule</h2>
+<label for="rule">Movement rule</label><input id="rule" value="Bishops can only move exactly two squares diagonally" maxlength="512" autocomplete="off">
+<label for="mode">Unsupported input handling</label><select id="mode"><option value="strict">Strict: reject unsupported requests</option><option value="suggest">Suggest: offer a separate frog rule</option></select>
+<div class="buttons"><button class="primary" id="preview">Preview only</button><button id="frog">Try a supported frog leap</button><button id="invalid">Try unsupported prime ranks</button></div>
+<p class="status" id="status" role="status"></p>
+<div id="proposal" hidden><dl><dt>Requested sentence</dt><dd id="requested"></dd><dt>Effective sentence (exactly what Apply will do)</dt><dd id="effective"></dd><dt>Interpretation</dt><dd id="interpretation"></dd></dl><p id="fallback" class="small" hidden></p><div id="diff"></div></div>
+<div class="buttons"><button class="primary" id="apply" disabled>Apply this exact rule</button></div>
+<p class="small">Only “Bishops/Frogs/Rooks can only move/jump exactly [1–7] square(s) diagonally/orthogonally” is supported on this toy board. Moves require a clear path; jumps do not. No king safety or actual chess moves. Suggestions don't interpret unsupported prose; they offer a separately labeled fixed alternative. Edit the text or mode, undo or reset, and the previous preview is invalidated.</p>
+</section>
+</main>
+<script>/* Explicit, intentionally limited movement grammar for board-game prototypes.
+   Not a general natural-language compiler or an orthodox chess engine. */
+(function(root,factory){
+ if(typeof module==='object'&&module.exports)module.exports=factory();
+ else root.RulePreview=factory();
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ const classes=new Map([['pawns','pawn'],['knights','knight'],['bishops','bishop'],
+  ['rooks','rook'],['queens','queen'],['kings','king'],['frogs','frog']]);
+ const directions={
+   diagonally:[[1,1],[1,-1],[-1,1],[-1,-1]],
+   orthogonally:[[1,0],[-1,0],[0,1],[0,-1]]
+ };
+ const example='Bishops can only move exactly two squares diagonally';
+ const numbers=new Map([['one',1],['two',2],['three',3],['four',4],['five',5],['six',6],['seven',7]]);
+ function parse(input) {
+   const cleaned=typeof input==='string'?input.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.!]$/,''):'';
+   const m=/^(pawns|knights|bishops|rooks|queens|kings|frogs) can only (move|jump) exactly (one|two|three|four|five|six|seven|[1-7]) square(s)? (diagonally|orthogonally)$/.exec(cleaned);
+   if(!m)return {ok:false,reason:'Unsupported rule. Nothing changed.',example};
+   const distance=numbers.get(m[3])||Number(m[3]);
+   if((distance===1&&m[4])||(distance!==1&&!m[4]))return {ok:false,reason:'Distance and square(s) disagree. Nothing changed.',example};
+   const rule=Object.freeze({piece:classes.get(m[1]),mode:m[2],distance,direction:m[5]});
+   return {ok:true,rule,description:rule.piece+' replaces its ordinary geometry: exactly '+distance+' '+m[5]+
+     '; '+(rule.mode==='jump'?'intermediate squares may be occupied':'intermediate squares must be empty')+
+     '; cannot land on a friendly piece. No king-safety rules are applied by this geometry preview.'};
+ }
+ function moves(rule, x,y, side, board) {
+   if(!rule||!directions[rule.direction]||!['move','jump'].includes(rule.mode)||
+     !Number.isInteger(rule.distance)||rule.distance<1||rule.distance>7||
+     !Number.isInteger(x)||!Number.isInteger(y)||x<0||x>7||y<0||y>7)throw new TypeError('Invalid preview arguments');
+   if(!Array.isArray(board)||board.length!==64||!['white','black'].includes(side)||
+     board.some(c=>c!==null&&c!=='white'&&c!=='black')||board[y*8+x]!==side)
+     throw new TypeError('Board must have 64 cells and a matching source piece');
+   const result=[];
+   for(const [dx,dy] of directions[rule.direction]){
+     const ex=x+dx*rule.distance,ey=y+dy*rule.distance;
+     if(ex<0||ex>7||ey<0||ey>7||board[ey*8+ex]===side)continue;
+     let blocked=false;
+     if(rule.mode==='move')for(let i=1;i<rule.distance;i++)if(board[(y+dy*i)*8+x+dx*i]!==null){blocked=true;break}
+     if(!blocked)result.push({x:ex,y:ey,capture:board[ey*8+ex]!==null});
+   }
+   return result.sort((a,b)=>(a.y*8+a.x)-(b.y*8+b.x));
+ }
+ return {parse,moves,example};
+});
+</script>
+<script>(function(root,factory){
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./rule-preview.js'));
+ else root.RuleWorkshop=factory(root.RulePreview);
+})(globalThis,function(R){
+"use strict";
+const freeze=v=>{if(v&&typeof v==="object"&&!Object.isFrozen(v)){Object.values(v).forEach(freeze);Object.freeze(v)}return v};
+const clone=v=>JSON.parse(JSON.stringify(v));
+const pieces=freeze([
+ {id:"B1",type:"bishop",side:"white",x:1,y:5},
+ {id:"B2",type:"bishop",side:"black",x:4,y:2},
+ {id:"F1",type:"frog",side:"white",x:3,y:5},
+ {id:"F2",type:"frog",side:"black",x:2,y:2},
+ {id:"R1",type:"rook",side:"white",x:6,y:6},
+ {id:"R2",type:"rook",side:"black",x:6,y:3}
+]);
+const board=Array(64).fill(null);
+pieces.forEach(p=>board[p.y*8+p.x]=p.side);
+freeze(board);
+const initial=freeze({
+ bishop:R.parse("Bishops can only move exactly two squares diagonally").rule,
+ frog:R.parse("Frogs can only jump exactly two squares orthogonally").rule,
+ rook:R.parse("Rooks can only move exactly three squares orthogonally").rule
+});
+const alternate="Frogs can only jump exactly three squares orthogonally";
+const moveKey=m=>m.y*8+m.x;
+function diff(oldRule,newRule){
+ return pieces.filter(p=>p.type===newRule.piece).map(p=>{
+  const before=R.moves(oldRule,p.x,p.y,p.side,board),after=R.moves(newRule,p.x,p.y,p.side,board);
+  const oldKeys=new Set(before.map(moveKey)),newKeys=new Set(after.map(moveKey));
+  return {piece:p,before,after,added:after.filter(m=>!oldKeys.has(moveKey(m))),removed:before.filter(m=>!newKeys.has(moveKey(m))),unchanged:after.filter(m=>oldKeys.has(moveKey(m)))};
+ });
+}
+function create(){
+ let rules=clone(initial),revision=0,history=[],issued=new WeakSet();
+ const view=()=>freeze({revision,rules:clone(rules),historyCount:history.length,board:board.slice(),pieces:clone(pieces)});
+ function preview(text,mode="strict"){
+  if(typeof text!=="string"||text.length>512||!["strict","suggest"].includes(mode))return freeze({status:"rejected",reason:"Invalid request. Nothing changed."});
+  let parsed=R.parse(text),effective=text,fallback=false;
+  let reason=parsed.ok?"":parsed.reason;
+  if(parsed.ok&&!Object.hasOwn(rules,parsed.rule.piece)){reason="No pieces of this type are present. Nothing changed.";parsed={ok:false}}
+  if(!parsed.ok){
+   if(mode==="strict")return freeze({status:"rejected",reason,requested:text,revision});
+   parsed=R.parse(alternate);effective=alternate;fallback=true;
+  }
+  const kind=parsed.rule.piece,before=rules[kind],after=parsed.rule;
+  const noop=JSON.stringify(before)===JSON.stringify(after);
+  const receipt=freeze({status:noop?"unchanged":"ready",requested:text,effective,fallback,reason:fallback?reason:"",revision,
+   before:clone(before),after:clone(after),description:parsed.description,changes:diff(before,after)});
+  issued.add(receipt);return receipt;
+ }
+ function commit(receipt){
+  if(!receipt||typeof receipt!=="object"||!issued.has(receipt))return {ok:false,reason:"Preview this request in the current workshop first."};
+  if(receipt.revision!==revision)return {ok:false,reason:"Preview is stale. Preview again."};
+  if(receipt.status!=="ready")return {ok:false,reason:"No rule change to apply."};
+  history.push(clone(rules));rules[receipt.after.piece]=clone(receipt.after);revision++;
+  return {ok:true,view:view()};
+ }
+ function undo(){
+  if(!history.length)return {ok:false,reason:"Nothing to undo."};
+  rules=history.pop();revision++;return {ok:true,view:view()};
+ }
+ function reset(){rules=clone(initial);history=[];revision++;return view()}
+ return {view,preview,commit,undo,reset};
+}
+return {create,pieces,initial,alternate};
+});
+</script>
+<script>"use strict";
+const $=id=>document.getElementById(id), w=RuleWorkshop.create();
+let receipt=null, selected="B1", message="Ready. Preview a rule before applying it.", warning=false, proposedMode="";
+const name=(x,y)=>"abcdefgh"[x]+(8-y);
+const coord=p=>name(p.x,p.y);
+const list=ms=>ms.length?ms.map(m=>coord(m)+(m.capture?" (capture)":"")).join(", "):"None";
+const sentence=r=>r.piece[0].toUpperCase()+r.piece.slice(1)+" · "+r.mode+" "+r.distance+" "+r.direction;
+function say(m,wr=false){message=m;warning=wr;}
+function invalidate(m){receipt=null;say(m);render();}
+function preview(){
+ proposedMode=$("mode").value;
+ receipt=w.preview($("rule").value,proposedMode);
+ if(receipt.status==="rejected"){say(receipt.reason,true);render();return;}
+ selected=receipt.changes[0].piece.id;
+ $("piece").value=selected;
+ const prefix=receipt.fallback?"Unsupported as written. Separate alternative previewed, not applied. ":"Previewed, not applied. ";
+ say(prefix+(receipt.status==="unchanged"?"Already the active rule. No change to apply.":"Review the changes, then choose Apply."),receipt.fallback);
+ render();
+}
+function apply(){
+ if(!receipt||$("rule").value!==receipt.requested||$("mode").value!==proposedMode){invalidate("Preview invalidated. Preview the current input first.");return;}
+ const result=w.commit(receipt);
+ if(!result.ok){say(result.reason,true);receipt=null;render();return;}
+ const kind=receipt.fallback?"Applied the separate alternative (not the requested unsupported rule).":"Applied the previewed rule.";
+ receipt=null;say(kind);render();
+ // Apply disables itself after success; return to a stable action.
+ $("preview").focus();
+}
+function undo(){
+ const r=w.undo();if(!r.ok)return;
+ receipt=null;say("Undid the last rule change. Previous preview invalidated.");render();
+ if($("undo").disabled)$("preview").focus();
+}
+function reset(){w.reset();receipt=null;say("Default rules restored. Undo history and previous preview cleared.");render();}
+function renderBoard(s){
+ const p=s.pieces.find(q=>q.id===selected);
+ const actual=RulePreview.moves(s.rules[p.type],p.x,p.y,p.side,s.board);
+ const change=receipt?.changes?.find(c=>c.piece.id===selected);
+ const cells=new Map(s.pieces.map(q=>[q.y*8+q.x,q]));
+ const marks=new Map;
+ const mark=(arr,k)=>arr.forEach(m=>marks.set(m.y*8+m.x,{kind:k,capture:m.capture}));
+ if(change){mark(change.unchanged,"kept");mark(change.added,"added");mark(change.removed,"removed");}
+ else mark(actual,"active");
+ let html="";
+ for(let y=0;y<8;y++){
+  html+='<tr><th scope="row">'+(8-y)+'</th>';
+  for(let x=0;x<8;x++){
+   const k=y*8+x,q=cells.get(k),m=marks.get(k),origin=q?.id===selected;
+   const classes=[(x+y)%2?"light":"",origin?"org":m?.kind||""].filter(Boolean).join(" ");
+   const sym=m?.kind==="added"?"+":m?.kind==="removed"?"−":m?"=":"";
+   const description=[name(x,y),q?(q.side+" "+q.type+" "+q.id):"empty",origin?"selected piece":m?(m.kind==="kept"?"retained":m.kind)+ (m.capture?" capture":" destination"):""].filter(Boolean).join(", ");
+   html+='<td class="'+classes+'" aria-label="'+description+'">'+(q?q.id:"")+(sym?'<small>'+sym+(m.capture?"C":"")+'</small>':origin?'<small>●</small>':'')+'</td>';
+  }html+="</tr>";
+ }
+ $("squares").innerHTML=html;
+ $("caption").textContent=p.side+" "+p.type+" "+p.id+" on "+coord(p)+(change?" — proposed changes":" — active destinations");
+ $("shown").textContent=change?"Added: "+list(change.added)+". Removed: "+list(change.removed)+". Retained: "+list(change.unchanged)+".":"Active: "+list(actual)+".";
+}
+function render(){
+ const s=w.view(),ready=receipt?.status==="ready";
+ $("status").textContent=message;$("status").className="status"+(warning?" warn":"");
+ $("revision").textContent="Revision "+s.revision+" · "+s.historyCount+" undoable "+(s.historyCount===1?"edit":"edits");
+ $("config").innerHTML=Object.values(s.rules).map(r=>"<li>"+sentence(r)+"</li>").join("");
+ $("undo").disabled=!s.historyCount;$("apply").disabled=!ready;
+ $("proposal").hidden=!receipt?.changes;
+ if(receipt?.changes){
+  $("requested").textContent=receipt.requested;$("effective").textContent=receipt.effective;$("interpretation").textContent=receipt.description;
+  $("fallback").hidden=!receipt.fallback;$("fallback").textContent=receipt.fallback?receipt.reason+" This alternative is unrelated to the unsupported sentence.":"";
+  $("diff").innerHTML=receipt.changes.map(c=>'<h3>'+c.piece.side+" "+c.piece.type+" "+c.piece.id+" · "+coord(c.piece)+'</h3><ul><li>Added: '+list(c.added)+'</li><li>Removed: '+list(c.removed)+'</li><li>Retained: '+list(c.unchanged)+'</li></ul>').join("");
+ }else{
+  ["requested","effective","interpretation","fallback"].forEach(id=>$(id).textContent="");$("diff").innerHTML="";
+ }
+ renderBoard(s);
+}
+$("piece").innerHTML=w.view().pieces.map(p=>'<option value="'+p.id+'">'+p.side+" "+p.type+" "+p.id+" ("+coord(p)+')</option>').join("");
+$("piece").value=selected;
+$("piece").addEventListener("change",e=>{selected=e.target.value;renderBoard(w.view())});
+$("rule").addEventListener("input",()=>invalidate("Draft changed. Preview again before applying."));
+$("rule").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();preview();}});
+$("mode").addEventListener("change",()=>invalidate("Handling mode changed. Preview again before applying."));
+$("preview").addEventListener("click",preview);$("apply").addEventListener("click",apply);
+$("undo").addEventListener("click",undo);$("reset").addEventListener("click",reset);
+$("frog").addEventListener("click",()=>{$("rule").value=RuleWorkshop.alternate;preview();});
+$("invalid").addEventListener("click",()=>{$("rule").value="Bishops may only move to prime-numbered ranks";preview();});
+render();
+</script>
+</html>

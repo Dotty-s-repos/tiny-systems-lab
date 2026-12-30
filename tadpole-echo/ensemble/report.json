@@ -1,0 +1,950 @@
+{
+  "scope": "216 possible three-note motifs; 54 held motifs \u00d7 3 rules, fixed training partition; descriptive, not tuned",
+  "seeds": [
+    1204,
+    1205,
+    1206
+  ],
+  "parameters_per_model": 3222,
+  "ensemble_parameters": 9666,
+  "evaluated_examples": 162,
+  "individual": [
+    {
+      "seed": 1204,
+      "accepted": 162,
+      "exact": 160,
+      "notes": 484,
+      "selective": {
+        "0.5": {
+          "accepted": 162,
+          "exact": 160,
+          "notes": 484
+        },
+        "0.8": {
+          "accepted": 155,
+          "exact": 154,
+          "notes": 464
+        },
+        "0.9": {
+          "accepted": 152,
+          "exact": 151,
+          "notes": 455
+        },
+        "0.95": {
+          "accepted": 148,
+          "exact": 147,
+          "notes": 443
+        },
+        "0.99": {
+          "accepted": 126,
+          "exact": 126,
+          "notes": 378
+        }
+      }
+    },
+    {
+      "seed": 1205,
+      "accepted": 162,
+      "exact": 148,
+      "notes": 472,
+      "selective": {
+        "0.5": {
+          "accepted": 162,
+          "exact": 148,
+          "notes": 472
+        },
+        "0.8": {
+          "accepted": 152,
+          "exact": 145,
+          "notes": 449
+        },
+        "0.9": {
+          "accepted": 146,
+          "exact": 142,
+          "notes": 434
+        },
+        "0.95": {
+          "accepted": 137,
+          "exact": 134,
+          "notes": 408
+        },
+        "0.99": {
+          "accepted": 111,
+          "exact": 110,
+          "notes": 332
+        }
+      }
+    },
+    {
+      "seed": 1206,
+      "accepted": 162,
+      "exact": 161,
+      "notes": 485,
+      "selective": {
+        "0.5": {
+          "accepted": 160,
+          "exact": 159,
+          "notes": 479
+        },
+        "0.8": {
+          "accepted": 158,
+          "exact": 157,
+          "notes": 473
+        },
+        "0.9": {
+          "accepted": 153,
+          "exact": 152,
+          "notes": 458
+        },
+        "0.95": {
+          "accepted": 148,
+          "exact": 147,
+          "notes": 443
+        },
+        "0.99": {
+          "accepted": 124,
+          "exact": 124,
+          "notes": 372
+        }
+      }
+    }
+  ],
+  "mean_probability": {
+    "accepted": 162,
+    "exact": 161,
+    "notes": 485
+  },
+  "majority_vote": {
+    "accepted": 162,
+    "exact": 162,
+    "notes": 486
+  },
+  "unanimous": {
+    "accepted": 145,
+    "exact": 145,
+    "notes": 435
+  },
+  "disagreement": {
+    "accepted": 17,
+    "exact": 16,
+    "notes": 50
+  },
+  "min_note_confidence_cutoffs_mean": {
+    "0.5": {
+      "accepted": 162,
+      "exact": 161,
+      "notes": 485
+    },
+    "0.8": {
+      "accepted": 145,
+      "exact": 145,
+      "notes": 435
+    },
+    "0.9": {
+      "accepted": 140,
+      "exact": 140,
+      "notes": 420
+    },
+    "0.95": {
+      "accepted": 130,
+      "exact": 130,
+      "notes": 390
+    },
+    "0.99": {
+      "accepted": 100,
+      "exact": 100,
+      "notes": 300
+    }
+  },
+  "wrong_model_count_histogram": [
+    145,
+    17,
+    0,
+    0
+  ],
+  "three_way_note_vote_ties": 0,
+  "error_cases": [
+    {
+      "mode": "copy",
+      "motif": [
+        3,
+        4,
+        4
+      ],
+      "target": [
+        3,
+        4,
+        4
+      ],
+      "predictions": [
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          4
+        ]
+      ],
+      "confidence_min": [
+        0.99824773,
+        0.85377014,
+        0.99187598
+      ],
+      "mean_prediction": [
+        3,
+        4,
+        4
+      ],
+      "mean_min": 0.66495688,
+      "vote_prediction": [
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        4,
+        4,
+        1
+      ],
+      "target": [
+        4,
+        4,
+        1
+      ],
+      "predictions": [
+        [
+          4,
+          4,
+          1
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          1
+        ]
+      ],
+      "confidence_min": [
+        0.98179675,
+        0.77118709,
+        0.99993006
+      ],
+      "mean_prediction": [
+        4,
+        4,
+        1
+      ],
+      "mean_min": 0.71296149,
+      "vote_prediction": [
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "mode": "mirror",
+      "motif": [
+        4,
+        4,
+        1
+      ],
+      "target": [
+        1,
+        1,
+        4
+      ],
+      "predictions": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "confidence_min": [
+        0.99970536,
+        0.93382597,
+        0.95705777
+      ],
+      "mean_prediction": [
+        1,
+        1,
+        4
+      ],
+      "mean_min": 0.6576921,
+      "vote_prediction": [
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        3,
+        1,
+        3
+      ],
+      "target": [
+        3,
+        1,
+        3
+      ],
+      "predictions": [
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          3
+        ]
+      ],
+      "confidence_min": [
+        0.98930222,
+        0.52140733,
+        0.99668019
+      ],
+      "mean_prediction": [
+        3,
+        1,
+        3
+      ],
+      "mean_min": 0.82505941,
+      "vote_prediction": [
+        3,
+        1,
+        3
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        3,
+        5,
+        4
+      ],
+      "target": [
+        3,
+        5,
+        4
+      ],
+      "predictions": [
+        [
+          3,
+          5,
+          4
+        ],
+        [
+          3,
+          5,
+          1
+        ],
+        [
+          3,
+          5,
+          4
+        ]
+      ],
+      "confidence_min": [
+        0.99722208,
+        0.54083453,
+        0.82138271
+      ],
+      "mean_prediction": [
+        3,
+        5,
+        4
+      ],
+      "mean_min": 0.62618071,
+      "vote_prediction": [
+        3,
+        5,
+        4
+      ]
+    },
+    {
+      "mode": "mirror",
+      "motif": [
+        5,
+        2,
+        5
+      ],
+      "target": [
+        0,
+        3,
+        0
+      ],
+      "predictions": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ],
+      "confidence_min": [
+        0.99795999,
+        0.96196939,
+        0.99958081
+      ],
+      "mean_prediction": [
+        0,
+        3,
+        0
+      ],
+      "mean_min": 0.67888652,
+      "vote_prediction": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "mirror",
+      "motif": [
+        0,
+        1,
+        0
+      ],
+      "target": [
+        5,
+        4,
+        5
+      ],
+      "predictions": [
+        [
+          5,
+          4,
+          5
+        ],
+        [
+          5,
+          4,
+          0
+        ],
+        [
+          5,
+          4,
+          5
+        ]
+      ],
+      "confidence_min": [
+        0.9994618,
+        0.87774575,
+        0.99621723
+      ],
+      "mean_prediction": [
+        5,
+        4,
+        5
+      ],
+      "mean_min": 0.70486624,
+      "vote_prediction": [
+        5,
+        4,
+        5
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        2,
+        4,
+        2
+      ],
+      "target": [
+        2,
+        4,
+        2
+      ],
+      "predictions": [
+        [
+          2,
+          4,
+          3
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          2,
+          4,
+          2
+        ]
+      ],
+      "confidence_min": [
+        0.68057967,
+        0.99991455,
+        0.9977944
+      ],
+      "mean_prediction": [
+        2,
+        4,
+        2
+      ],
+      "mean_min": 0.77257504,
+      "vote_prediction": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "mode": "mirror",
+      "motif": [
+        1,
+        1,
+        2
+      ],
+      "target": [
+        4,
+        4,
+        3
+      ],
+      "predictions": [
+        [
+          4,
+          4,
+          3
+        ],
+        [
+          4,
+          4,
+          1
+        ],
+        [
+          4,
+          4,
+          3
+        ]
+      ],
+      "confidence_min": [
+        0.99893778,
+        0.76662242,
+        0.9991347
+      ],
+      "mean_prediction": [
+        4,
+        4,
+        3
+      ],
+      "mean_min": 0.74408756,
+      "vote_prediction": [
+        4,
+        4,
+        3
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        5,
+        2,
+        2
+      ],
+      "target": [
+        5,
+        2,
+        2
+      ],
+      "predictions": [
+        [
+          5,
+          2,
+          2
+        ],
+        [
+          5,
+          2,
+          3
+        ],
+        [
+          5,
+          2,
+          2
+        ]
+      ],
+      "confidence_min": [
+        0.99989281,
+        0.80483499,
+        0.99823008
+      ],
+      "mean_prediction": [
+        5,
+        2,
+        2
+      ],
+      "mean_min": 0.73040344,
+      "vote_prediction": [
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "reverse",
+      "motif": [
+        3,
+        4,
+        5
+      ],
+      "target": [
+        5,
+        4,
+        3
+      ],
+      "predictions": [
+        [
+          5,
+          4,
+          3
+        ],
+        [
+          5,
+          4,
+          2
+        ],
+        [
+          5,
+          4,
+          3
+        ]
+      ],
+      "confidence_min": [
+        0.99798895,
+        0.75355964,
+        0.99744156
+      ],
+      "mean_prediction": [
+        5,
+        4,
+        3
+      ],
+      "mean_min": 0.74769109,
+      "vote_prediction": [
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        3,
+        2,
+        4
+      ],
+      "target": [
+        3,
+        2,
+        4
+      ],
+      "predictions": [
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          4
+        ]
+      ],
+      "confidence_min": [
+        0.95710565,
+        0.99494242,
+        0.90494643
+      ],
+      "mean_prediction": [
+        3,
+        2,
+        4
+      ],
+      "mean_min": 0.621926,
+      "vote_prediction": [
+        3,
+        2,
+        4
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        2,
+        3,
+        3
+      ],
+      "target": [
+        2,
+        3,
+        3
+      ],
+      "predictions": [
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      "confidence_min": [
+        0.95709774,
+        0.99109889,
+        0.99966785
+      ],
+      "mean_prediction": [
+        2,
+        3,
+        3
+      ],
+      "mean_min": 0.67787838,
+      "vote_prediction": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        4,
+        2,
+        1
+      ],
+      "target": [
+        4,
+        2,
+        1
+      ],
+      "predictions": [
+        [
+          4,
+          2,
+          1
+        ],
+        [
+          4,
+          2,
+          4
+        ],
+        [
+          4,
+          2,
+          1
+        ]
+      ],
+      "confidence_min": [
+        0.99494591,
+        0.91802787,
+        0.99989743
+      ],
+      "mean_prediction": [
+        4,
+        2,
+        1
+      ],
+      "mean_min": 0.69067796,
+      "vote_prediction": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        4,
+        5,
+        1
+      ],
+      "target": [
+        4,
+        5,
+        1
+      ],
+      "predictions": [
+        [
+          4,
+          5,
+          1
+        ],
+        [
+          4,
+          5,
+          4
+        ],
+        [
+          4,
+          5,
+          1
+        ]
+      ],
+      "confidence_min": [
+        0.99974935,
+        0.57452071,
+        0.99889197
+      ],
+      "mean_prediction": [
+        4,
+        5,
+        1
+      ],
+      "mean_min": 0.77796913,
+      "vote_prediction": [
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "mode": "copy",
+      "motif": [
+        3,
+        0,
+        4
+      ],
+      "target": [
+        3,
+        0,
+        4
+      ],
+      "predictions": [
+        [
+          3,
+          0,
+          4
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          4
+        ]
+      ],
+      "confidence_min": [
+        0.70540092,
+        0.96879088,
+        0.40561994
+      ],
+      "mean_prediction": [
+        3,
+        0,
+        1
+      ],
+      "mean_min": 0.52357278,
+      "vote_prediction": [
+        3,
+        0,
+        4
+      ]
+    },
+    {
+      "mode": "mirror",
+      "motif": [
+        1,
+        4,
+        2
+      ],
+      "target": [
+        4,
+        1,
+        3
+      ],
+      "predictions": [
+        [
+          4,
+          1,
+          3
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          4,
+          1,
+          3
+        ]
+      ],
+      "confidence_min": [
+        0.72448501,
+        0.51961535,
+        0.99858989
+      ],
+      "mean_prediction": [
+        4,
+        1,
+        3
+      ],
+      "mean_min": 0.73424479,
+      "vote_prediction": [
+        4,
+        1,
+        3
+      ]
+    }
+  ]
+}

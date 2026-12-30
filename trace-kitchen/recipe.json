@@ -1,0 +1,21 @@
+[
+  {
+    "op": "checkpoint",
+    "name": "arrival"
+  },
+  {
+    "op": "rotate",
+    "by": 1
+  },
+  {
+    "op": "shift",
+    "by": 2
+  },
+  {
+    "op": "checkpoint",
+    "name": "after_shift"
+  },
+  {
+    "op": "differences"
+  }
+]

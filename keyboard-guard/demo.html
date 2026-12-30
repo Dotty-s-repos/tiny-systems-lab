@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Who owns Space?</title>
+<style>:root{color-scheme:dark}body{background:#11212a;color:#f4eedb;font:1.05rem/1.6 system-ui;margin:0}main{max-width:43rem;padding:1.5rem;margin:auto}button,input{font:inherit;padding:.65rem;border-radius:.4rem;border:1px solid #8ea8b2;background:#223b49;color:inherit;margin:.3rem}button:focus-visible,input:focus-visible,#field:focus-visible{outline:3px solid #ffcf7c;outline-offset:4px}#field{height:10rem;position:relative;overflow:hidden;border:2px solid #728e99;border-radius:.9rem;background:#162b36;display:grid;place-items:center}#sled{position:absolute;bottom:1.4rem;width:2.4rem;height:1.3rem;border-radius:1rem;background:#ffcb74;left:calc((100% - 2.4rem) * var(--pos,.5));}#field span{pointer-events:none}label{display:block}output{display:block;padding:.6rem;color:#bcdfce}</style>
+<main><h1>Who owns Space?</h1><p>Focus the game field to ride, then focus Undo or type in the note box. Each should get its own keys.</p><button id="start">Start / focus course</button><button id="undo">Undo move</button><button id="reset">Reset</button>
+<div id="field" tabindex="0" aria-label="Practice course. Space toggles ride. Left and right move sled."><span>Space: ride or pause · Left / Right: move</span><div id="sled" aria-hidden="true"></div></div>
+<label>Notes (Space and shortcut letters should type normally)<input id="notes" type="text"></label>
+<output id="status" aria-live="polite">Ready.</output><p>Try Tab and Shift+Tab. On Undo, Space and Enter should do the same thing. On the field, Space should toggle once per separate press. The counters report what actually ran.</p></main>
+<script>/* Focus-scoped keyboard routing for canvas games; dependency-free.
+ * Intentionally not a global keyboard listener. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.GameKeys = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const roles = new Set(['button','checkbox','radio','switch','textbox','searchbox','combobox',
+    'slider','spinbutton','link','listbox','option','menuitem','menuitemcheckbox','menuitemradio',
+    'tab','treeitem','gridcell','scrollbar','separator']);
+  const native = new Set(['BUTTON','INPUT','TEXTAREA','SELECT','OPTION','A','SUMMARY']);
+  const normalize = key => key === 'Spacebar' || key === ' ' ? 'Space' :
+    typeof key === 'string' && /^[a-zA-Z]$/.test(key) ? key.toLowerCase() : key;
+  const isControl = el => {
+    if (!el || typeof el.tagName !== 'string') return true;
+    if (el.isContentEditable || native.has(el.tagName.toUpperCase())) return true;
+    const role = typeof el.getAttribute === 'function' ? el.getAttribute('role') : null;
+    return !!(role && role.toLowerCase().split(/\s+/).some(r => roles.has(r)));
+  };
+  // The original event target must be the designated surface, not a child,
+  // even if that child bubbles an event or the browser retargets from shadow DOM.
+  function route(event, surface, bindings) {
+    if (!event || !surface || !bindings || event.defaultPrevented || event.isComposing ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+        event.key === 'Process' || event.keyCode === 229 || isControl(surface)) return null;
+    const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+    const origin = path.length ? path[0] : event.target;
+    if (origin !== surface) return null;
+    const key = normalize(event.key);
+    // Map prevents prototype-name collisions and makes allowed keys explicit.
+    if (!bindings.has(key)) return null;
+    const spec = bindings.get(key);
+    if (!spec || typeof spec.run !== 'function') return null;
+    return {key, run: !event.repeat || spec.repeat === true ? spec.run : null};
+  }
+  function install(surface, definitions) {
+    if (!surface || typeof surface.addEventListener !== 'function' ||
+        typeof surface.removeEventListener !== 'function' || isControl(surface))
+      throw new TypeError('Use a dedicated, non-interactive focusable game surface.');
+    const bindings = new Map();
+    for (const [raw, spec] of Object.entries(definitions)) {
+      const key = normalize(raw);
+      if (!spec || typeof spec.run !== 'function' || bindings.has(key)) throw new TypeError('Invalid or duplicate game key: '+raw);
+      // Reserve navigation and escape keys for ordinary browser/actual dialog behavior.
+      if (!/^(Space|ArrowUp|ArrowDown|ArrowLeft|ArrowRight|[a-z0-9])$/.test(key))
+        throw new TypeError('Unsupported game shortcut: '+raw);
+      bindings.set(key,{run:spec.run,repeat:spec.repeat===true});
+    }
+    function handle(e) {
+      const decision = route(e,surface,bindings);
+      if (!decision) return;
+      if (e.cancelable === false) return; // do not run alongside non-cancelable defaults
+      e.preventDefault();
+      if (decision.run) decision.run(e);
+    }
+    surface.addEventListener('keydown',handle);
+    return () => surface.removeEventListener('keydown',handle);
+  }
+  return {normalize,isControl,route,install};
+});
+</script><script>
+const el=id=>document.getElementById(id), field=el('field');
+let riding=false, pos=5, history=[], toggles=0, undos=0;
+const show=message=>{field.style.setProperty('--pos',pos/10);el('status').textContent=message+' · '+(riding?'Riding':'Paused')+' · Position '+pos+' · Toggles '+toggles+' · Undos '+undos};
+const toggle=()=>{riding=!riding;toggles++;show('Game shortcut')};
+const move=delta=>{history.push(pos);pos=Math.min(10,Math.max(0,pos+delta));show('Game moved')};
+el('start').addEventListener('click',()=>{field.focus();if(!riding)toggle();else show('Game focused')});
+el('undo').addEventListener('click',()=>{if(history.length)pos=history.pop();undos++;show('Undo pressed')});
+el('reset').addEventListener('click',()=>{riding=false;pos=5;history=[];toggles=undos=0;show('Reset')});
+field.addEventListener('click',()=>field.focus());
+GameKeys.install(field,{Space:{run:toggle},ArrowLeft:{run:()=>move(-1),repeat:true},ArrowRight:{run:()=>move(1),repeat:true}});
+show('Ready');
+</script></html>

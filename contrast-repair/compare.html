@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One color, three surfaces</title><style>
+:root{color-scheme:dark;--page:#122b36;--paper:#f1eee7;--muted:#bbcfd1;--panel:#1b3740;--line:#7c9b9f;--accent:#f5d48b}[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--paper);font:16px/1.55 system-ui,sans-serif;padding:clamp(12px,4vw,36px)}main{max-width:1000px;margin:auto}h1{font:clamp(2.8rem,7vw,5rem)/1 Georgia,serif;margin:.28em 0 .15em;letter-spacing:-.04em}h2{font:1.7rem Georgia,serif;margin:.2em 0}p{max-width:72ch;color:var(--muted)}.kicker{letter-spacing:.16em;font-size:.77rem;text-transform:uppercase;color:var(--accent)}.panel{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:clamp(12px,3vw,22px);margin:16px 0}button,select,input,textarea{font:inherit;color:var(--paper);background:#183640;border:1px solid var(--line);padding:9px;border-radius:8px;min-height:42px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:grid;gap:3px;color:var(--muted)}input{width:100%}fieldset{min-width:0;border:0;padding:0;margin:12px 0}legend{font-weight:700;margin-bottom:6px}.result{display:grid;gap:8px;margin:10px 0}.surface{border:1px solid var(--line);border-radius:12px;overflow:hidden}.surface-head{background:#15313a;padding:8px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px}.samples{display:grid;grid-template-columns:1fr 1fr}.sample{min-height:126px;padding:14px;display:grid;align-content:center;gap:8px;overflow-wrap:anywhere}.sample strong{font-size:1.05em;display:block}.label{font-weight:700;font-size:.86rem;color:var(--muted)}.tag{background:#2c4146;color:var(--paper);padding:2px 7px;border-radius:5px}.yes{color:#b8e0ae}.no{color:#ffc5b0}.result-summary{border-left:4px solid var(--accent);padding:8px 12px;background:#15313a;min-height:2em}.receipt{width:100%;min-height:125px;resize:vertical}a{color:var(--accent)}small{color:var(--muted)}.sample span{font-size:var(--sample-size,16px);line-height:1.5}.sample em{font-size:var(--sample-size,16px);font-style:normal;font-weight:600} @media(max-width:520px){.samples{grid-template-columns:1fr}.inputs{grid-template-columns:1fr 1fr}.surface-head{display:block}.surface-head>div{margin-top:3px}}
+</style></head><body><main><header><div class="kicker">A color repair bench</div><h1>One color, three surfaces</h1><p>A menu label can look fine on the panel and disappear over a highlighted row. Try one foreground color against every surface, then compare the nearest passing sRGB code with the nearest passing shade on black or white ramps.</p></header>
+<section class="panel" aria-labelledby="settingsTitle"><h2 id="settingsTitle">Set the colors</h2><div class="row" id="presets"><button data-preset="chat">Warm dark chat</button><button data-preset="muted">Muted menu</button><button data-preset="mixed">Mixed backgrounds</button><button data-preset="edge">Rounding trap</button><button data-preset="narrow">Narrow corridor</button></div><fieldset><legend>Foreground and backgrounds</legend><div class="inputs"><label>Text color<input id="fg" value="#ecebe6" spellcheck="false" maxlength="7"></label><label>Panel<input id="bg0" value="#201f1c" spellcheck="false" maxlength="7"></label><label>Hover surface<input id="bg1" value="#393733" spellcheck="false" maxlength="7"></label><label>Selected surface<input id="bg2" value="#4c493f" spellcheck="false" maxlength="7"></label></div></fieldset><div class="inputs"><label>Surfaces to compare<select id="count"><option value="1">One</option><option value="2">Two</option><option value="3" selected>Three</option></select></label><label>Contrast target<select id="goal"><option value="3">3:1</option><option value="4.5" selected>4.5:1</option><option value="7">7:1</option></select></label><label>Sample text size<select id="sampleSize"><option value="12">12 px</option><option value="16" selected>16 px</option><option value="20">20 px</option><option value="24">24 px</option><option value="32">32 px</option></select></label></div></section>
+<section class="panel" aria-labelledby="resultsTitle"><h2 id="resultsTitle">Compare the surfaces</h2><p id="finding" class="result-summary" role="status"></p><div class="row"><button id="apply" disabled>Use suggested color</button><button id="reset">Undo applied suggestion</button></div><div id="results" class="result" aria-label="Surface contrast comparisons"></div><p id="alternatives"></p><p>Pass/fail uses the unrounded ratio. Exact search minimizes squared RGB code change across all 16,777,216 opaque sRGB colors by grouping blue values into passing intervals. Ramp search moves toward black or white; neither metric measures perceptual distance. Mixed light/dark surfaces may need distinct text colors.</p></section><section class="panel"><h2>Keep the receipt</h2><p><label for="receipt">Plain-text result, ready to select and copy. No network, no clipboard permission needed.</label></p><textarea id="receipt" class="receipt" readonly></textarea><p><small>Opaque solid sRGB colors only. Font size, line spacing, glare, visual acuity, gradients and overlays can all affect readability. This is one numeric check, not a guarantee of accessibility or a full WCAG assessment. Formula: <a href="https://www.w3.org/TR/WCAG22/relative-luminance.html">W3C relative luminance</a>; see also <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">minimum contrast guidance</a>.</small></p></section>
+</main><script>"use strict";
+const ContrastBench=(()=>{
+ const parse=s=>{if(typeof s!=="string"||!/^#[\da-f]{6}$/i.test(s))throw Error("Use a six-digit hex color, e.g. #204060.");return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16))};
+ const hex=a=>"#"+a.map(n=>n.toString(16).padStart(2,"0")).join("");
+ const channel=n=>{const x=n/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4};
+ const luminance=a=>.2126*channel(a[0])+.7152*channel(a[1])+.0722*channel(a[2]);
+ const ratio=(a,b)=>{let x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const dist=(a,b)=>a.reduce((s,x,i)=>s+(x-b[i])**2,0);
+ const blend=(a,goal,n)=>a.map(x=>Math.round((x*(255-n)+goal*n)/255));
+ function measure(fg,bgs,goal){
+  if(!Array.isArray(bgs)||!bgs.length||bgs.length>8||!Number.isFinite(goal)||goal<1||goal>21)throw Error("Choose 1–8 backgrounds and a ratio from 1 to 21.");
+  let f=parse(fg),bs=bgs.map(parse),ratios=bs.map(b=>ratio(f,b));
+  return {fg:hex(f),bgs:bs.map(hex),goal,ratios,worst:Math.min(...ratios),passes:ratios.every(x=>x>=goal)}
+ }
+ function search(fg,bgs,goal){
+  const original=measure(fg,bgs,goal),f=parse(fg),bs=bgs.map(parse);
+  const candidate=(end)=>{for(let n=0;n<=255;n++){let a=blend(f,end,n),values=bs.map(b=>ratio(a,b));if(values.every(r=>r>=goal))return {color:hex(a),ratios:values,worst:Math.min(...values),steps:n,distance2:dist(f,a),direction:end?"lighten":"darken"};}return null};
+  const dark=candidate(0),light=candidate(255);
+  const best=[dark,light].filter(Boolean).sort((a,b)=>a.distance2-b.distance2||a.steps-b.steps||a.direction.localeCompare(b.direction))[0]||null;
+  return {original,dark,light,best};
+ }
+ // For fixed R,G, luminance is strictly increasing with B.
+ // Passing blues for any surface are a union of a lower and an upper interval.
+ // Intersect these intervals, then choose the integer closest to the original B.
+ // Compare across all R,G pairs; squared R,G distance bounds any remaining candidate.
+ const table=Array.from({length:256},(_,i)=>channel(i));
+ const rTerm=table.map(v=>.2126*v),gTerm=table.map(v=>.7152*v),bTerm=table.map(v=>.0722*v);
+ function exactSearch(fg,bgs,goal){
+  const result=search(fg,bgs,goal),{original}=result,f=parse(fg),bgL=bgs.map(c=>luminance(parse(c)));
+  if(original.passes)return {...result,rampBest:result.best,best:{...result.best,direction:"unchanged"}};
+  let winner=result.best?parse(result.best.color):null, bound=result.best?.distance2??Infinity;
+  let pairs=0;
+  for(let r=0;r<256;r++){
+   let rd=(r-f[0])**2;if(rd>bound)continue;
+   for(let g=0;g<256;g++){
+    let base=rd+(g-f[1])**2;if(base>bound)continue;
+    pairs++;
+    const rg=rTerm[r]+gTerm[g],l=b=>rg+bTerm[b];
+    let intervals=[[0,255]];
+    for(const bg of bgL){
+     // Binary search on the direct unrounded comparison rather than a rounded ratio
+     // or a transformed threshold that could change a boundary in floating point.
+     const dark=b=>l(b)<=bg&&(bg+.05)/(l(b)+.05)>=goal;
+     const light=b=>l(b)>=bg&&(l(b)+.05)/(bg+.05)>=goal;
+     let lo=-1,hi=256;
+     while(hi-lo>1){let m=(lo+hi)>>1;if(dark(m))lo=m;else hi=m}
+     const lastDark=lo;
+     lo=-1;hi=256;
+     while(hi-lo>1){let m=(lo+hi)>>1;if(light(m))hi=m;else lo=m}
+     const firstLight=hi;
+     const next=[];
+     for(const [a,b] of intervals){
+      if(a<=Math.min(b,lastDark))next.push([a,Math.min(b,lastDark)]);
+      if(Math.max(a,firstLight)<=b)next.push([Math.max(a,firstLight),b]);
+     }
+     intervals=next;
+     if(!intervals.length)break;
+    }
+    for(const [a,b] of intervals){
+     let blue=Math.min(b,Math.max(a,f[2])),d=base+(blue-f[2])**2;
+     const x=[r,g,blue];
+     if(d<bound||d===bound&&(!winner||r<winner[0]||r===winner[0]&&(g<winner[1]||g===winner[1]&&blue<winner[2]))){
+      winner=x;bound=d;
+     }
+    }
+   }
+  }
+  let best=null;
+  if(winner){const m=measure(hex(winner),bgs,goal);if(!m.passes)throw Error("Exact candidate failed recheck.");
+   best={color:m.fg,ratios:m.ratios,worst:m.worst,distance2:bound,direction:"closest RGB code"};}
+  return {...result,rampBest:result.best,best,pairs};
+ }
+ return {parse,hex,channel,luminance,ratio,dist,blend,measure,search,exactSearch};
+})();
+if(typeof module!=="undefined")module.exports=ContrastBench;
+</script><script>"use strict";
+const $=id=>document.getElementById(id),C=ContrastBench,labels=["Panel","Hover","Selected"];
+const presets={chat:["#ecebe6",["#201f1c","#393733","#4c493f"],4.5],muted:["#647d87",["#18343e","#254956","#335765"],4.5],mixed:["#707675",["#151f21","#f4efdf","#63675d"],7],edge:["#777777",["#ffffff"],4.5],narrow:["#8ecf8e",["#000000","#fbfbfb"],4.5]};
+let previous=[],last=null;
+function make(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function resultLabel(r,g){return r.toFixed(3)+":1 · "+(r>=g?"meets target":"below target")}
+function sample(hex,bg,label){const e=make("div",undefined,"sample");e.style.color=hex;e.style.backgroundColor=bg;e.append(make("strong",label+" "+hex),make("span","The library closes at dusk."),make("em","Find the missing note →"));return e}
+function render(){
+ const count=Number($("count").value),g=Number($("goal").value),fg=$("fg").value,bgs=Array.from({length:count},(_,i)=>$("bg"+i).value);
+ for(let i=0;i<3;i++)$("bg"+i).closest("label").hidden=i>=count;
+ $("results").style.setProperty("--sample-size",$("sampleSize").value+"px");
+ $("reset").disabled=!previous.length;
+ let a;try{a=C.exactSearch(fg,bgs,g)}catch(e){last=null;$("finding").textContent=e.message;$("apply").disabled=true;$("alternatives").textContent="";$("results").replaceChildren();$("receipt").value="";return}
+ last=a;const {original,best,dark,light,rampBest}=a;
+ let summary=original.passes?"All "+count+" surface"+(count===1?"":"s")+" already meet "+g+":1.":best?"Try "+best.color+" (closest RGB code, squared change "+best.distance2+"); every surface meets "+g+":1.":"No opaque sRGB color reaches "+g+":1 on every surface. See individual repairs below; some surfaces may need a different background.";
+ $("finding").textContent=summary;$("apply").disabled=!best||original.passes;
+ $("alternatives").textContent="Dark ramp: "+(dark?dark.color+" · worst "+dark.worst.toFixed(3)+":1":"no solution")+"; light ramp: "+(light?light.color+" · worst "+light.worst.toFixed(3)+":1":"no solution")+". Best ramp: "+(rampBest?rampBest.color+" · squared change "+rampBest.distance2:"none") +".";
+ const receipt=["COLOR CONTRAST RECEIPT","Target: "+g+":1, unrounded", "Original foreground: "+original.fg,"Suggested foreground: "+(best?best.color:"no opaque sRGB code")];
+ const rows=bgs.map((bg,i)=>{
+  const row=make("article",undefined,"surface"),head=make("div",undefined,"surface-head"),name=make("strong",labels[i]+" "+original.bgs[i]),data=make("div");
+  let r=original.ratios[i],individual=best?null:C.exactSearch(original.fg,[original.bgs[i]],g).best,s=best?.ratios[i]??individual?.ratios[0];
+  const a=make("span","Original "+resultLabel(r,g),r>=g?"yes":"no");data.append(a);if(typeof s==="number")data.append(make("span"," · "+(best?"Suggested":"Individual")+" "+resultLabel(s,g),s>=g?"yes":"no"));head.append(name,data);
+  let samples=make("div",undefined,"samples");samples.append(sample(original.fg,original.bgs[i],"Original"));
+  if(best)samples.append(sample(best.color,original.bgs[i],"Suggested"));else if(individual)samples.append(sample(individual.color,original.bgs[i],"Individual repair"));else samples.append(make("p","No opaque sRGB foreground can meet this target on this surface.","sample"));
+  row.append(head,samples);receipt.push(labels[i]+" "+original.bgs[i]+": original "+resultLabel(r,g)+(typeof s==="number"?"; "+(best?"suggested "+best.color:"individual "+individual.color)+" "+resultLabel(s,g):""));return row
+ });
+ $("results").replaceChildren(...rows);receipt.push("Method: full opaque sRGB search, minimizing squared RGB code distance; not a perceptual metric. Ramp comparisons: 256 rounded steps toward black and white.","Opaque solid colors only; not a whole-page accessibility assessment.");$("receipt").value=receipt.join("\n")
+}
+function preset(k){const [f,b,g]=presets[k];previous=[];$("fg").value=f;b.forEach((v,i)=>$("bg"+i).value=v);$("count").value=String(b.length);$("goal").value=String(g);render()}
+for(const b of document.querySelectorAll("[data-preset]"))b.onclick=()=>preset(b.dataset.preset);
+for(const id of ["fg","bg0","bg1","bg2","count","goal","sampleSize"])$(id).addEventListener("input",()=>{if(id!=="sampleSize")previous=[];render()});
+$("apply").onclick=()=>{if(!last?.best||last.original.passes)return;previous.push($("fg").value);$("fg").value=last.best.color;render();$("reset").focus()};
+$("reset").onclick=()=>{if(previous.length){$("fg").value=previous.pop();render();$("apply").focus()}};
+render();
+</script></body></html>

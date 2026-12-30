@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ink on the Button</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0eee1;color:#28372e;font:16px/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:clamp(12px,4vw,28px)}header{background:#34574b;color:#fff8e9;padding:22px;border-bottom:5px solid #e1bd7b;border-radius:12px}h1,h2{font-family:Georgia,serif;margin:0 0 10px}h1{font-size:clamp(2rem,6vw,3rem)}section{background:#fff9e9;border:1px solid #bebda4;border-radius:12px;padding:16px;margin:14px 0}button,select,textarea{font:inherit;color:#20392d;max-width:100%}button{background:#dbdfcc;border:1px solid #6a826a;border-radius:8px;padding:9px 13px;margin:4px}button:disabled{opacity:.65}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #005bb2;outline-offset:3px}textarea{width:100%;background:#fffefa;border:1px solid #8b9b85;border-radius:6px;font:14px/1.4 ui-monospace,monospace;padding:10px;min-height:210px}label{display:block;font-weight:650}#summary{font-weight:700}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px;border:1px solid #d1c8ad;margin:7px 0;padding:9px;border-radius:8px}.sample{padding:12px;border-radius:6px;text-align:center;font-size:14px}.facts{font-size:.95rem}.facts strong{display:block}.bad{color:#903317;font-weight:700}.good{color:#205e3e;font-weight:700}.role{border-bottom:1px solid #d1c8ad;padding:8px 0;overflow-wrap:anywhere}.note{font-size:.9rem;color:#46604e}details{margin:12px 0}
+</style><main><header><h1>Ink on the Button</h1><p>A palette can pass its token audit and still have unreadable controls. Check the actual pairs, then repair the ink roles without moving the backgrounds.</p></header><section><h2>1. Choose a counter</h2><div id="presets"></div><p id="intro"></p><details><summary>Edit or import a custom theme (JSON)</summary><label for="input">Palette, role assignments and component checks</label><textarea id="input" spellcheck="false"></textarea><button id="load">Analyze JSON</button><p class="note">2–16 palette colors, up to 12 ink roles and 60 checks. Each check uses an ink role, a fixed background palette key, and goal 3, 4.5 or 7. Only six-digit opaque sRGB hex colors. A role can appear in multiple checks.</p></details></section><section><h2>2. Actual component pairs</h2><p id="summary" role="status"></p><div id="rows"></div></section><section><h2>3. Repair roles, not swatches</h2><p id="solution" role="status"></p><div id="roles"></div><button id="apply">Apply recommendation</button><button id="undo">Undo apply</button><label for="output">Current theme JSON (copy manually)</label><textarea id="output" readonly></textarea><p class="note">Finite-palette solver. It never invents a color or changes a background. It minimizes changed role assignments, then maximizes the worst ratio divided by its required goal, then uses lexicographic palette names for ties. Counts include palette names even if their colors are identical. This is a contrast exercise, not a full accessibility or perception audit.</p></section></main><script>'use strict';
+const HEX=/^#[0-9a-f]{6}$/i, ID=/^[a-z][a-z0-9-]{0,23}$/;
+function ratio(a,b){
+ const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
+ let x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+}
+const own=(a,k)=>Object.prototype.hasOwnProperty.call(a,k);
+function validate(d){
+ if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Expected theme object.');
+ if(!d.palette||typeof d.palette!=='object'||Array.isArray(d.palette))throw Error('Palette must be an object.');
+ let keys=Object.keys(d.palette);if(keys.length<2||keys.length>16||keys.some(k=>!ID.test(k)||typeof d.palette[k]!=='string'||!HEX.test(d.palette[k])))throw Error('Use 2–16 named six-digit hex colors.');
+ if(!d.roles||typeof d.roles!=='object'||Array.isArray(d.roles))throw Error('Roles must be an object.');
+ let roles=Object.keys(d.roles);if(roles.length<1||roles.length>12||roles.some(k=>!ID.test(k)||typeof d.roles[k]!=='string'||!own(d.palette,d.roles[k])))throw Error('Use 1–12 named roles assigned to palette names.');
+ if(!Array.isArray(d.checks)||!d.checks.length||d.checks.length>60)throw Error('Use 1–60 checks.');
+ let used=new Set;
+ for(let c of d.checks){if(!c||typeof c.label!=='string'||!c.label.trim()||c.label.length>100||typeof c.role!=='string'||typeof c.bg!=='string'||!own(d.roles,c.role)||!own(d.palette,c.bg)||![3,4.5,7].includes(c.goal))throw Error('Each check needs a label, role, background palette name and goal (3, 4.5 or 7).');used.add(c.role)}
+ if(used.size!==roles.length)throw Error('Every role needs at least one check.');
+ return d;
+}
+function analyze(d){
+ validate(d);
+ let rows=d.checks.map(c=>({...c,ink:d.roles[c.role],ratio:ratio(d.palette[d.roles[c.role]],d.palette[c.bg])})).map(c=>({...c,pass:c.ratio>=c.goal}));
+ let roles=Object.keys(d.roles).map(role=>{
+  let tests=d.checks.filter(c=>c.role===role), choices=Object.keys(d.palette).sort().map(ink=>{
+   let scores=tests.map(c=>ratio(d.palette[ink],d.palette[c.bg]));
+   return{ink,pass:scores.every((r,i)=>r>=tests[i].goal),margin:Math.min(...scores.map((r,i)=>r/tests[i].goal)),change:ink===d.roles[role]?0:1};
+  }).filter(c=>c.pass);
+  let min=choices.length?Math.min(...choices.map(c=>c.change)):null;
+  let optimal=choices.filter(c=>c.change===min),best=optimal.reduce((a,c)=>!a||c.margin>a.margin?c:a,null);
+  return{role,current:d.roles[role],choices,min,optimal,best};
+ });
+ let feasible=roles.every(r=>r.choices.length>0);
+ const count=opts=>roles.reduce((acc,r)=>acc*BigInt(r[opts].length),1n).toString();
+ const minChanges=feasible?roles.reduce((s,r)=>s+r.min,0):null;
+ const bestMargin=feasible?Math.min(...roles.map(r=>r.best.margin)):null;
+ // Among minimum-change sets, maximize the worst ratio/goal; then choose lexicographically
+ // first feasible candidate with at least that global worst margin independently for each role.
+ let repair=feasible?Object.fromEntries(roles.map(r=>[r.role,r.optimal.find(c=>c.margin>=bestMargin).ink])):null;
+ return {rows,roles,feasible,count:count('choices'),minimumCount:feasible?count('optimal'):'0',minChanges,bestMargin,repair};
+}
+if(typeof module==='object')module.exports={ratio,validate,analyze};
+
+const presets=[
+ {"name":"The button at the counter","description":"A small white label on a sage button. The same sage used as text on a dark card passes, but reversing foreground and background does not.",
+ "theme":{"palette":{"canvas":"#161618","card":"#1f1f22","white":"#ffffff","paper":"#f5f3ee","sage":"#689d6a","ink":"#e6e4df","blue":"#8ab4f8"},"roles":{"body":"ink","status":"sage","button":"white","link":"blue"},"checks":[{"label":"Body on card","role":"body","bg":"card","goal":4.5},{"label":"Status on card","role":"status","bg":"card","goal":4.5},{"label":"Primary button","role":"button","bg":"sage","goal":4.5},{"label":"Copy button","role":"button","bg":"sage","goal":4.5},{"label":"Link on card","role":"link","bg":"card","goal":4.5}]}},
+ {"name":"Two counters, one ink","description":"Black and white are the only palette colors. A single role shared across both surfaces cannot meet ordinary text contrast without changing the palette or splitting the role.",
+ "theme":{"palette":{"chalk":"#ffffff","coal":"#000000"},"roles":{"notice":"chalk"},"checks":[{"label":"Night sign","role":"notice","bg":"coal","goal":4.5},{"label":"Day sign","role":"notice","bg":"chalk","goal":4.5}]}},
+ {"name":"Split the notice","description":"Same two colors and two surfaces, but distinct roles allow one override. The backgrounds never change.",
+ "theme":{"palette":{"chalk":"#ffffff","coal":"#000000"},"roles":{"night":"chalk","day":"chalk"},"checks":[{"label":"Night sign","role":"night","bg":"coal","goal":4.5},{"label":"Day sign","role":"day","bg":"chalk","goal":4.5}]}},
+ {"name":"One ink for both, expanded palette","description":"A middle-gray candidate narrowly passes ordinary text on both black and white. Displayed 4.50 is not a substitute for the unrounded threshold.",
+ "theme":{"palette":{"chalk":"#ffffff","coal":"#000000","middle":"#767676","almost":"#777777"},"roles":{"notice":"chalk"},"checks":[{"label":"Night sign","role":"notice","bg":"coal","goal":4.5},{"label":"Day sign","role":"notice","bg":"chalk","goal":4.5}]}}
+]
+;
+const $=id=>document.getElementById(id);
+function element(tag,text,cls){let e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+let theme=null,result=null,previous=null;
+function render(){
+ result=analyze(theme);
+ $('summary').textContent=result.rows.filter(r=>r.pass).length+' / '+result.rows.length+' checks meet their specified goal.';
+ $('rows').replaceChildren();
+ for(let r of result.rows){
+  let row=element('article','','row'),left=element('div','','facts');
+  left.append(element('strong',r.label),element('span',r.role+' → '+r.ink+' on '+r.bg));
+  let sample=element('div','Sample button label','sample');sample.style.color=theme.palette[r.ink];sample.style.backgroundColor=theme.palette[r.bg];
+  let pass=element('div',(r.pass?'Pass':'Fail')+' · '+r.ratio.toFixed(3)+':1 (goal '+r.goal+':1)',r.pass?'good':'bad');
+  row.append(left,sample,pass);$('rows').append(row)
+ }
+ $('solution').textContent=result.feasible?result.count+' passing palette assignments; '+result.minimumCount+' use the minimum '+result.minChanges+' changed role(s). Recommended worst ratio/goal: '+result.bestMargin.toFixed(4)+'.':'No passing assignment using this fixed palette and these shared roles. Expand the palette or split the conflicting role; no change has been made.';
+ $('roles').replaceChildren();
+ result.roles.forEach(r=>{
+  let t=element('div','','role');t.append(element('strong',r.role+': '),element('span','current '+r.current+'; passing '+(r.choices.map(c=>c.ink).join(', ')||'none')+(result.feasible?'; recommended '+result.repair[r.role]:'')));$('roles').append(t)
+ });
+ $('apply').disabled=!result.feasible||!result.minChanges;
+ $('undo').disabled=!previous;
+ $('input').value=JSON.stringify(theme,null,2);$('output').value=$('input').value;
+}
+function loadTheme(d,description){validate(d);theme=JSON.parse(JSON.stringify(d));previous=null;$('intro').textContent=description;render()}
+presets.forEach(p=>{let b=element('button',p.name);b.type='button';b.addEventListener('click',()=>loadTheme(p.theme,p.description));$('presets').append(b)});
+$('load').addEventListener('click',()=>{try{loadTheme(JSON.parse($('input').value),'Custom theme.');}catch(e){$('summary').textContent='Invalid theme: '+e.message+' Previous valid theme is unchanged.'}});
+$('apply').addEventListener('click',()=>{if(!result.feasible||!result.minChanges)return;previous=JSON.parse(JSON.stringify(theme));theme.roles={...result.repair};render();$('undo').focus()});
+$('undo').addEventListener('click',()=>{if(!previous)return;theme=previous;previous=null;render();$('apply').focus()});
+loadTheme(presets[0].theme,presets[0].description);
+</script></html>

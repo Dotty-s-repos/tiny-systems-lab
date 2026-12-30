@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Blank Is Not Zero</title>
+<style>:root{color-scheme:light dark;--paper:#f9f2e1;--ink:#30423e;--card:#fffdf7;--accent:#416757;--line:#b4b7a3}*{box-sizing:border-box}body{max-width:970px;margin:auto;padding:18px;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui}header h1{font:700 clamp(2rem,6vw,3.5rem) Georgia;color:var(--accent);margin:0}small{letter-spacing:.12em}section{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:10px;margin:15px 0}p{max-width:75ch}button,select,input{font:inherit}button,select{padding:6px 9px;border:1px solid var(--line);border-radius:7px;margin:3px}button[aria-current=true]{background:var(--accent);color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a77b32;outline-offset:3px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:.45em;text-align:left;white-space:nowrap}.rowcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.rowcards article{border:1px solid var(--line);padding:10px;border-radius:8px}.rowcards strong{font-size:1.5em;display:block;color:var(--accent)}fieldset{display:grid;gap:8px;border:1px solid var(--line);border-radius:7px}label{display:block}#feedback{min-height:3em}#warning{font-weight:bold;color:var(--accent)}@media(prefers-color-scheme:dark){:root{--paper:#182821;--ink:#e9eddf;--card:#263832;--accent:#9bd3b1;--line:#627e6b}button[aria-current=true]{color:#162921}}</style>
+<header><small>FICTIONAL MUSEUM DATA · A RECORD-KEEPER’S DESK</small><h1>The Blank Is Not Zero</h1><p>Two days of counts. Some objects were not tallied, some values were withheld, and some rows did not apply. Learn what can be said without filling gaps with guesses.</p></header>
+<section><h2>Choose a record</h2><div id="presets"></div><p id="scope"></p><div class="scroll" tabindex="0" aria-label="Inventory records"><table><thead><tr><th>Object</th><th>Day one</th><th>Day two</th></tr></thead><tbody id="ledger"></tbody></table></div><button id="reset">Reset example</button></section>
+<section><h2>What the record supports</h2><div class="rowcards"><article><h3>Day one</h3><strong id="left-total"></strong><p id="left-info"></p></article><article><h3>Day two</h3><strong id="right-total"></strong><p id="right-info"></p></article><article><h3>Like for like</h3><strong id="paired"></strong><p id="paired-info"></p></article></div><p id="warning" aria-live="polite"></p><details><summary>See the tempting but wrong shortcut</summary><p id="wrong"></p></details></section>
+<section><h2>Clerk’s question</h2><p id="question"></p><fieldset id="answers"><legend>Choose a conclusion</legend></fieldset><button id="check">Check</button><p id="feedback" aria-live="polite"></p><p class="note">Questions apply only to the original preset, so edits disable the check until you reset.</p></section>
+<section><h2>Meaning of the four cell types</h2><p><strong>Recorded 0</strong> is a measured count. <strong>Pending</strong> hasn't been counted. <strong>Withheld</strong> deliberately contains no value; there is no hidden value in this app. <strong>Not applicable</strong> belongs outside the day's scope. A subtotal adds recorded cells only. Like-for-like change uses only rows with observed counts on both days. It says nothing about unreported rows.</p><p>No raw or identity data, no reconstruction of withheld values, no external requests or storage. All example rows are invented objects.</p></section>
+<script type="application/json" id="preset-data">[
+ {"title":"The morning register","rows":["Blue tiles","Brass hooks","Paper stars","Wax seals","Small shells","Spare labels"],"a":[2,0,4,"pending","withheld","na"],"b":[1,0,3,4,"withheld","na"],"question":"The recorded subtotal increased. Can we say the full inventory increased?","choices":["Yes, because the later number is higher.","No, both records omit information.","Yes, a withheld entry is zero."],"correct":1,"explain":"A recorded subtotal is not a complete total. Among items recorded on both days (tiles, hooks and stars), the total actually decreased from six to four."},
+ {"title":"The closed cupboard","rows":["Blue tiles","Brass hooks","Paper stars","Wax seals","Small shells","Spare labels"],"a":[0,2,1,"na",4,0],"b":[0,1,2,"na",5,0],"question":"Which comparison is supported here?","choices":["The comparable complete total increased by one.","We cannot compare because zero means unknown.","The cupboard marked not applicable should be counted as one item."],"correct":0,"explain":"All applicable rows have observed values and both days cover the same items. An observed zero is a real count; not applicable is explicitly outside the scope."},
+ {"title":"The changed display","rows":["Blue tiles","Brass hooks","Paper stars","Wax seals","Small shells","Spare labels"],"a":[4,0,1,"na",2,0],"b":[4,0,"na",5,1,0],"question":"Both days are complete, but did the like-for-like inventory increase?","choices":["Yes, because 10 is greater than 7.","No, the complete totals describe different sets; compare shared observed rows separately.","Yes, absent items must be zero."],"correct":1,"explain":"The total changed from seven to ten but paper stars left scope and wax seals entered. On the four shared rows the recorded count dropped from six to five."}
+]
+</script><script>'use strict';
+const states=['pending','withheld','na'];
+function valid(value){return (Number.isSafeInteger(value)&&value>=0&&value<=5)||states.includes(value)}
+function numeric(v){return Number.isSafeInteger(v)}
+function summarize(values){
+ if(!Array.isArray(values)||!values.length||values.some(v=>!valid(v)))throw Error('Invalid cell');
+ let recorded=0,known=0,zero=0,pending=0,withheld=0,na=0;
+ for(const v of values)if(numeric(v)){known++;recorded+=v;if(v===0)zero++}else if(v==='pending')pending++;else if(v==='withheld')withheld++;else na++;
+ const applicable=values.length-na,complete=pending+withheld===0;
+ return {recorded,known,zero,pending,withheld,na,applicable,complete,total:complete?recorded:null};
+}
+function compare(a,b){
+ if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)throw Error('Different rows');
+ const left=summarize(a),right=summarize(b);let shared=0,first=0,second=0;
+ const sameScope=a.every((v,i)=>(v==='na')===(b[i]==='na'));
+ for(let i=0;i<a.length;i++)if(numeric(a[i])&&numeric(b[i])){shared++;first+=a[i];second+=b[i]}
+ return {left,right,sameScope,paired:{rows:shared,first,second,change:shared?second-first:null},allChange:sameScope&&left.complete&&right.complete?right.total-left.total:null};
+}
+if(typeof module!=='undefined')module.exports={valid,summarize,compare};
+</script><script>'use strict';
+const $=id=>document.getElementById(id),presets=JSON.parse($('preset-data').textContent);
+let ix=0,aa,bb,choice=-1;
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function load(i){ix=i;aa=presets[ix].a.slice();bb=presets[ix].b.slice();choice=-1;$('feedback').textContent='';render()}
+function label(v){return v==='pending'?'Pending':v==='withheld'?'Withheld':v==='na'?'Not applicable':String(v)}
+function render(){
+ const p=presets[ix],r=compare(aa,bb),changed=aa.some((v,i)=>v!==p.a[i])||bb.some((v,i)=>v!==p.b[i]);
+ $('presets').replaceChildren();presets.forEach((x,i)=>{const b=el('button',x.title);b.setAttribute('aria-current',String(i===ix));b.addEventListener('click',()=>{load(i);$('presets').children[i].focus()});$('presets').append(b)});
+ $('scope').textContent=changed?'Edited example; original question disabled.':'Original example. Try editing any cell to see what changes.';
+ $('ledger').replaceChildren();p.rows.forEach((name,i)=>{const tr=el('tr',''),th=el('th',name);th.setAttribute('scope','row');tr.append(th);[aa,bb].forEach((arr,j)=>{const td=el('td',''),sel=el('select','');sel.setAttribute('aria-label',name+' day '+(j+1));for(const v of [0,1,2,3,4,5,'pending','withheld','na']){const opt=el('option',label(v));opt.value=String(v);sel.append(opt)}
+ sel.value=String(arr[i]);sel.addEventListener('change',()=>{arr[i]=/^\d$/.test(sel.value)?Number(sel.value):sel.value;choice=-1;$('feedback').textContent='';render();$('ledger').children[i].children[j+1].children[0].focus()});td.append(sel);tr.append(td)});$('ledger').append(tr)});
+ for(const [tag,d] of [['left',r.left],['right',r.right]]){
+  $(tag+'-total').textContent=(d.complete?'Complete total: ':'Recorded subtotal: ')+d.recorded;
+  $(tag+'-info').textContent=d.known+'/'+d.applicable+' applicable recorded · '+d.zero+' measured zero · '+d.pending+' pending · '+d.withheld+' withheld · '+d.na+' N/A.';
+ }
+ $('paired').textContent=r.paired.rows?r.paired.first+' → '+r.paired.second:'No shared observed rows';
+ $('paired-info').textContent=r.paired.rows+' rows with measured values on both days.'+(r.paired.change===null?' No paired comparison.':' Recorded change: '+(r.paired.change>0?'+':'')+r.paired.change+'.');
+ $('warning').textContent=r.allChange!==null?'Complete same-scope change: '+(r.allChange>0?'+':'')+r.allChange+'.':!r.sameScope?'Different applicable rows; no full like-for-like change.':'Incomplete totals; no full change can be stated.';
+ $('wrong').textContent='Treating all missing cells as zero would show '+r.left.recorded+' → '+r.right.recorded+' with apparent change '+(r.right.recorded-r.left.recorded)+'. '+(r.allChange===null?'This comparison is not justified as a full like-for-like change.':'Here both records genuinely are complete on the same scope, so that arithmetic is supported.');
+ $('question').textContent=p.question;$('answers').replaceChildren(el('legend','Choose a conclusion'));
+ p.choices.forEach((s,i)=>{const label=el('label',''),input=el('input','');input.type='radio';input.name='answer';input.value=String(i);input.disabled=changed;input.checked=choice===i;input.addEventListener('change',()=>{choice=i;$('feedback').textContent=''});label.append(input);label.append(el('span',' '+s));$('answers').append(label)});
+ $('check').disabled=changed;
+}
+$('check').addEventListener('click',()=>{if(choice<0){$('feedback').textContent='Choose a conclusion first.';return}const p=presets[ix];$('feedback').textContent=choice===p.correct?'Correct. '+p.explain:'Not quite. '+p.explain});
+$('reset').addEventListener('click',()=>load(ix));load(0);
+</script></html>

@@ -1,0 +1,2389 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "date": "2026-12-22",
+      "archive": "workshop-dec22-offline.zip",
+      "bytes": 73410,
+      "sha256": "19652f2b9a09a70f3dad0666d52062e1051b3eba24feecb5138f9422bcdc6569",
+      "prior_archive_digest": false,
+      "members": 5,
+      "project_files": 3
+    },
+    {
+      "date": "2026-12-23",
+      "archive": "winter-workshop.zip",
+      "bytes": 7226255,
+      "sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "prior_archive_digest": true,
+      "members": 181,
+      "project_files": 178
+    },
+    {
+      "date": "2026-12-24",
+      "archive": "christmas-eve-workshop.zip",
+      "bytes": 1330542,
+      "sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "prior_archive_digest": true,
+      "members": 247,
+      "project_files": 244
+    },
+    {
+      "date": "2026-12-25",
+      "archive": "christmas-day-workshop.zip",
+      "bytes": 1928269,
+      "sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "prior_archive_digest": true,
+      "members": 277,
+      "project_files": 274
+    },
+    {
+      "date": "2026-12-26",
+      "archive": "pond-post-workshop.zip",
+      "bytes": 5875851,
+      "sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "prior_archive_digest": true,
+      "members": 299,
+      "project_files": 296
+    },
+    {
+      "date": "2026-12-27",
+      "archive": "winter-garden-workshop.zip",
+      "bytes": 17169439,
+      "sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "prior_archive_digest": true,
+      "members": 272,
+      "project_files": 269
+    },
+    {
+      "date": "2026-12-28",
+      "archive": "pond-district-workshop.zip",
+      "bytes": 12264083,
+      "sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "prior_archive_digest": true,
+      "members": 272,
+      "project_files": 269
+    }
+  ],
+  "projects": [
+    {
+      "id": "2026-12-22/contrast-repair",
+      "date": "2026-12-22",
+      "project": "contrast-repair",
+      "title": "Compare",
+      "entries": [
+        {
+          "path": "contrast-repair/compare.html",
+          "title": "Compare"
+        }
+      ],
+      "files": 1,
+      "bytes": 14712,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "workshop-dec22-offline.zip",
+      "archive_sha256": "19652f2b9a09a70f3dad0666d52062e1051b3eba24feecb5138f9422bcdc6569",
+      "checks": "member Git/SHA hashes; no prior archive digest"
+    },
+    {
+      "id": "2026-12-22/tadpole-echo",
+      "date": "2026-12-22",
+      "project": "tadpole-echo",
+      "title": "Listen",
+      "entries": [
+        {
+          "path": "tadpole-echo/listen.html",
+          "title": "Listen"
+        }
+      ],
+      "files": 2,
+      "bytes": 148836,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "workshop-dec22-offline.zip",
+      "archive_sha256": "19652f2b9a09a70f3dad0666d52062e1051b3eba24feecb5138f9422bcdc6569",
+      "checks": "member Git/SHA hashes; no prior archive digest"
+    },
+    {
+      "id": "2026-12-23/bell-repair",
+      "date": "2026-12-23",
+      "project": "bell-repair",
+      "title": "A Bell for the Last Ferry",
+      "entries": [
+        {
+          "path": "bell-repair/read.html",
+          "title": "A Bell for the Last Ferry"
+        }
+      ],
+      "files": 5,
+      "bytes": 61608,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/contrast-repair",
+      "date": "2026-12-23",
+      "project": "contrast-repair",
+      "title": "Contrast repair",
+      "entries": [
+        {
+          "path": "contrast-repair/compare.html",
+          "title": "Contrast repair"
+        }
+      ],
+      "files": 8,
+      "bytes": 37467,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/counter-relay",
+      "date": "2026-12-23",
+      "project": "counter-relay",
+      "title": "Counter Relay",
+      "entries": [
+        {
+          "path": "counter-relay/play.html",
+          "title": "Counter Relay"
+        },
+        {
+          "path": "counter-relay/custom.html",
+          "title": "Custom recipe cards"
+        },
+        {
+          "path": "counter-relay/anchor-replay.html",
+          "title": "Animated two-anchor proof"
+        }
+      ],
+      "files": 35,
+      "bytes": 274986,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/held-keys",
+      "date": "2026-12-23",
+      "project": "held-keys",
+      "title": "Held Keys",
+      "entries": [
+        {
+          "path": "held-keys/README.md",
+          "title": "Held Keys"
+        }
+      ],
+      "files": 4,
+      "bytes": 13960,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/keyboard-guard",
+      "date": "2026-12-23",
+      "project": "keyboard-guard",
+      "title": "Keyboard focus demo",
+      "entries": [
+        {
+          "path": "keyboard-guard/demo.html",
+          "title": "Keyboard focus demo"
+        }
+      ],
+      "files": 5,
+      "bytes": 19081,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/pop-change",
+      "date": "2026-12-23",
+      "project": "pop-change",
+      "title": "Growth Is Not Motion",
+      "entries": [
+        {
+          "path": "pop-change/README.md",
+          "title": "Growth Is Not Motion"
+        }
+      ],
+      "files": 6,
+      "bytes": 45253,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/rule-preview",
+      "date": "2026-12-23",
+      "project": "rule-preview",
+      "title": "Chess movement rules",
+      "entries": [
+        {
+          "path": "rule-preview/preview.html",
+          "title": "Chess movement rules"
+        }
+      ],
+      "files": 7,
+      "bytes": 22836,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/seven-lily-pads",
+      "date": "2026-12-23",
+      "project": "seven-lily-pads",
+      "title": "Seven Lily Pads (FLAC)",
+      "entries": [
+        {
+          "path": "seven-lily-pads/seven-lily-pads.flac",
+          "title": "Seven Lily Pads (FLAC)"
+        },
+        {
+          "path": "seven-lily-pads/cover.png",
+          "title": "Seven Lily Pads cover"
+        }
+      ],
+      "files": 16,
+      "bytes": 2520147,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/stocking-shuffle",
+      "date": "2026-12-23",
+      "project": "stocking-shuffle",
+      "title": "Stocking Shuffle (video)",
+      "entries": [
+        {
+          "path": "stocking-shuffle/stocking-shuffle.mp4",
+          "title": "Stocking Shuffle (video)"
+        }
+      ],
+      "files": 27,
+      "bytes": 2603716,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/tadpole-echo",
+      "date": "2026-12-23",
+      "project": "tadpole-echo",
+      "title": "Tadpole Echo",
+      "entries": [
+        {
+          "path": "tadpole-echo/listen.html",
+          "title": "Tadpole Echo"
+        },
+        {
+          "path": "tadpole-echo/recursion/README.md",
+          "title": "Self-training test"
+        }
+      ],
+      "files": 28,
+      "bytes": 747640,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/toll-bridge",
+      "date": "2026-12-23",
+      "project": "toll-bridge",
+      "title": "Toll Bridge Quartet",
+      "entries": [
+        {
+          "path": "toll-bridge/listen.html",
+          "title": "Toll Bridge Quartet"
+        }
+      ],
+      "files": 15,
+      "bytes": 1440409,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/turn-order",
+      "date": "2026-12-23",
+      "project": "turn-order",
+      "title": "Chess fixture audit",
+      "entries": [
+        {
+          "path": "turn-order/README.md",
+          "title": "Chess fixture audit"
+        }
+      ],
+      "files": 7,
+      "bytes": 96440,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-23/wormhole-waltz",
+      "date": "2026-12-23",
+      "project": "wormhole-waltz",
+      "title": "Wormhole Waltz",
+      "entries": [
+        {
+          "path": "wormhole-waltz/listen.html",
+          "title": "Wormhole Waltz"
+        }
+      ],
+      "files": 15,
+      "bytes": 1521717,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-workshop.zip",
+      "archive_sha256": "966b0ade0075c02efcdf63774e8294fe9bbb01f3819be1513927c1dde1d7c707",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/atlas",
+      "date": "2026-12-24",
+      "project": "atlas",
+      "title": "Two questions about one wedding",
+      "entries": [
+        {
+          "path": "atlas/creative-charter.md",
+          "title": "Two questions about one wedding"
+        }
+      ],
+      "files": 1,
+      "bytes": 3685,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/color-shortcut",
+      "date": "2026-12-24",
+      "project": "color-shortcut",
+      "title": "Color Shortcut",
+      "entries": [
+        {
+          "path": "color-shortcut/compare.html",
+          "title": "Color Shortcut"
+        }
+      ],
+      "files": 14,
+      "bytes": 515184,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/four-axis-depot",
+      "date": "2026-12-24",
+      "project": "four-axis-depot",
+      "title": "Four-Axis Depot",
+      "entries": [
+        {
+          "path": "four-axis-depot/inspect.html",
+          "title": "Four-Axis Depot"
+        }
+      ],
+      "files": 14,
+      "bytes": 210011,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/frog-courier",
+      "date": "2026-12-24",
+      "project": "frog-courier",
+      "title": "Frog Courier",
+      "entries": [
+        {
+          "path": "frog-courier/play.html",
+          "title": "Frog Courier"
+        }
+      ],
+      "files": 12,
+      "bytes": 189877,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/frog-courier-stamps",
+      "date": "2026-12-24",
+      "project": "frog-courier-stamps",
+      "title": "Pond Post stamps",
+      "entries": [
+        {
+          "path": "frog-courier-stamps/play-stamps.html",
+          "title": "Pond Post stamps"
+        }
+      ],
+      "files": 14,
+      "bytes": 183749,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/hanoi-detour",
+      "date": "2026-12-24",
+      "project": "hanoi-detour",
+      "title": "The Ruler After the Wrong Turn",
+      "entries": [
+        {
+          "path": "hanoi-detour/inspect.html",
+          "title": "The Ruler After the Wrong Turn"
+        },
+        {
+          "path": "hanoi-detour/pairs.html",
+          "title": "The Long Way Is Shorter"
+        }
+      ],
+      "files": 18,
+      "bytes": 53019,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/one-edit",
+      "date": "2026-12-24",
+      "project": "one-edit",
+      "title": "Tadpole Tailor",
+      "entries": [
+        {
+          "path": "one-edit/bench.html",
+          "title": "Tadpole Tailor"
+        }
+      ],
+      "files": 10,
+      "bytes": 42949,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/open-frame",
+      "date": "2026-12-24",
+      "project": "open-frame",
+      "title": "Open Frame",
+      "entries": [
+        {
+          "path": "open-frame/inspect.html",
+          "title": "Open Frame"
+        }
+      ],
+      "files": 11,
+      "bytes": 214601,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/parked-gate",
+      "date": "2026-12-24",
+      "project": "parked-gate",
+      "title": "Parked at the Gate",
+      "entries": [
+        {
+          "path": "parked-gate/desk.html",
+          "title": "Parked at the Gate"
+        }
+      ],
+      "files": 12,
+      "bytes": 99845,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/pocket-snow",
+      "date": "2026-12-24",
+      "project": "pocket-snow",
+      "title": "Pocket Snow",
+      "entries": [
+        {
+          "path": "pocket-snow/shake.html",
+          "title": "Pocket Snow"
+        }
+      ],
+      "files": 19,
+      "bytes": 586219,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/rule-commit",
+      "date": "2026-12-24",
+      "project": "rule-commit",
+      "title": "Rule Commit",
+      "entries": [
+        {
+          "path": "rule-commit/desk.html",
+          "title": "Rule Commit"
+        }
+      ],
+      "files": 10,
+      "bytes": 51440,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/second-address",
+      "date": "2026-12-24",
+      "project": "second-address",
+      "title": "The Second Address",
+      "entries": [
+        {
+          "path": "second-address/desk.html",
+          "title": "The Second Address"
+        }
+      ],
+      "files": 12,
+      "bytes": 180505,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/signal-glass",
+      "date": "2026-12-24",
+      "project": "signal-glass",
+      "title": "Signal Glass",
+      "entries": [
+        {
+          "path": "signal-glass/inspect.html",
+          "title": "Signal Glass"
+        }
+      ],
+      "files": 11,
+      "bytes": 33262,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/three-places",
+      "date": "2026-12-24",
+      "project": "three-places",
+      "title": "Three Places in the Rain",
+      "entries": [
+        {
+          "path": "three-places/nook.html",
+          "title": "Three Places in the Rain"
+        }
+      ],
+      "files": 12,
+      "bytes": 126507,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/tin-quay",
+      "date": "2026-12-24",
+      "project": "tin-quay",
+      "title": "Tin Quay",
+      "entries": [
+        {
+          "path": "tin-quay/play.html",
+          "title": "Tin Quay"
+        }
+      ],
+      "files": 13,
+      "bytes": 49229,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/two-clocks",
+      "date": "2026-12-24",
+      "project": "two-clocks",
+      "title": "Two Clocks at Camp",
+      "entries": [
+        {
+          "path": "two-clocks/play.html",
+          "title": "Two Clocks at Camp"
+        },
+        {
+          "path": "two-clocks/replay.html",
+          "title": "Two Clocks replay"
+        }
+      ],
+      "files": 20,
+      "bytes": 77837,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/unsent-postcard",
+      "date": "2026-12-24",
+      "project": "unsent-postcard",
+      "title": "The Unsent Postcard",
+      "entries": [
+        {
+          "path": "unsent-postcard/read.html",
+          "title": "The Unsent Postcard"
+        }
+      ],
+      "files": 18,
+      "bytes": 249930,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-24/wick-turntable",
+      "date": "2026-12-24",
+      "project": "wick-turntable",
+      "title": "Wick’s turntable",
+      "entries": [
+        {
+          "path": "wick-turntable/view.html",
+          "title": "Wick’s turntable"
+        },
+        {
+          "path": "wick-turntable/shadow.html",
+          "title": "The Turned Photograph"
+        }
+      ],
+      "files": 23,
+      "bytes": 224482,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-eve-workshop.zip",
+      "archive_sha256": "ae2e5bd74de119f524d8b4ac764e90c7e35cce28304397270614c1fa33c2f61b",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/anchored-reader",
+      "date": "2026-12-25",
+      "project": "anchored-reader",
+      "title": "The Ticket Under the Cup",
+      "entries": [
+        {
+          "path": "anchored-reader/read.html",
+          "title": "The Ticket Under the Cup"
+        }
+      ],
+      "files": 8,
+      "bytes": 40110,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/corner-cost",
+      "date": "2026-12-25",
+      "project": "corner-cost",
+      "title": "The Corner That Costs You",
+      "entries": [
+        {
+          "path": "corner-cost/play.html",
+          "title": "The Corner That Costs You"
+        }
+      ],
+      "files": 9,
+      "bytes": 36181,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/falling-order",
+      "date": "2026-12-25",
+      "project": "falling-order",
+      "title": "Three Ways to Fall",
+      "entries": [
+        {
+          "path": "falling-order/desk.html",
+          "title": "Three Ways to Fall"
+        }
+      ],
+      "files": 10,
+      "bytes": 30031,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/ferry-clock",
+      "date": "2026-12-25",
+      "project": "ferry-clock",
+      "title": "The Ferry Doesn't Count Frames",
+      "entries": [
+        {
+          "path": "ferry-clock/desk.html",
+          "title": "The Ferry Doesn't Count Frames"
+        }
+      ],
+      "files": 8,
+      "bytes": 30177,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/float-seam",
+      "date": "2026-12-25",
+      "project": "float-seam",
+      "title": "The Float at the Seam",
+      "entries": [
+        {
+          "path": "float-seam/bench.html",
+          "title": "The Float at the Seam"
+        }
+      ],
+      "files": 10,
+      "bytes": 26996,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/frog-focus",
+      "date": "2026-12-25",
+      "project": "frog-focus",
+      "title": "Frog Badge / Pond Courier",
+      "entries": [
+        {
+          "path": "frog-focus/play.html",
+          "title": "Frog Badge / Pond Courier"
+        }
+      ],
+      "files": 8,
+      "bytes": 29631,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/hat-ferry",
+      "date": "2026-12-25",
+      "project": "hat-ferry",
+      "title": "A Hat With a Passenger",
+      "entries": [
+        {
+          "path": "hat-ferry/watch.html",
+          "title": "A Hat With a Passenger"
+        }
+      ],
+      "files": 24,
+      "bytes": 445064,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/lantern-glass",
+      "date": "2026-12-25",
+      "project": "lantern-glass",
+      "title": "Glass at the Lantern Bench",
+      "entries": [
+        {
+          "path": "lantern-glass/bench.html",
+          "title": "Glass at the Lantern Bench"
+        },
+        {
+          "path": "lantern-glass/repair.html",
+          "title": "The Window That Could Be Repaired Two Ways"
+        }
+      ],
+      "files": 19,
+      "bytes": 67665,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/marble-percentile",
+      "date": "2026-12-25",
+      "project": "marble-percentile",
+      "title": "Two Cabinets, One Score",
+      "entries": [
+        {
+          "path": "marble-percentile/desk.html",
+          "title": "Two Cabinets, One Score"
+        }
+      ],
+      "files": 9,
+      "bytes": 30912,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/moon-barge",
+      "date": "2026-12-25",
+      "project": "moon-barge",
+      "title": "Moon Barge Post",
+      "entries": [
+        {
+          "path": "moon-barge/play.html",
+          "title": "Moon Barge Post"
+        }
+      ],
+      "files": 10,
+      "bytes": 93094,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/name-fold",
+      "date": "2026-12-25",
+      "project": "name-fold",
+      "title": "Names on the Fold",
+      "entries": [
+        {
+          "path": "name-fold/desk.html",
+          "title": "Names on the Fold"
+        }
+      ],
+      "files": 9,
+      "bytes": 30918,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/orchard-ambassador",
+      "date": "2026-12-25",
+      "project": "orchard-ambassador",
+      "title": "Orchard Ambassador",
+      "entries": [
+        {
+          "path": "orchard-ambassador/play.html",
+          "title": "Orchard Ambassador"
+        }
+      ],
+      "files": 10,
+      "bytes": 46393,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/orchard-coach",
+      "date": "2026-12-25",
+      "project": "orchard-coach",
+      "title": "The Greedy Hoot",
+      "entries": [
+        {
+          "path": "orchard-coach/desk.html",
+          "title": "The Greedy Hoot"
+        }
+      ],
+      "files": 12,
+      "bytes": 137293,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/pebble-nursery",
+      "date": "2026-12-25",
+      "project": "pebble-nursery",
+      "title": "The Pebble Nursery",
+      "entries": [
+        {
+          "path": "pebble-nursery/play.html",
+          "title": "The Pebble Nursery"
+        }
+      ],
+      "files": 13,
+      "bytes": 151024,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/pocket-frog-lantern",
+      "date": "2026-12-25",
+      "project": "pocket-frog-lantern",
+      "title": "Pocket Frog Lantern",
+      "entries": [
+        {
+          "path": "pocket-frog-lantern/bench.html",
+          "title": "Pocket Frog Lantern"
+        }
+      ],
+      "files": 10,
+      "bytes": 243640,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/postbox-snow",
+      "date": "2026-12-25",
+      "project": "postbox-snow",
+      "title": "The Postbox That Snowed",
+      "entries": [
+        {
+          "path": "postbox-snow/watch.html",
+          "title": "The Postbox That Snowed"
+        }
+      ],
+      "files": 24,
+      "bytes": 517782,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/same-span",
+      "date": "2026-12-25",
+      "project": "same-span",
+      "title": "Two Shafts, Same Span",
+      "entries": [
+        {
+          "path": "same-span/desk.html",
+          "title": "Two Shafts, Same Span"
+        }
+      ],
+      "files": 14,
+      "bytes": 238258,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/seam-circles",
+      "date": "2026-12-25",
+      "project": "seam-circles",
+      "title": "The Seam Circle",
+      "entries": [
+        {
+          "path": "seam-circles/circle.html",
+          "title": "The Seam Circle"
+        }
+      ],
+      "files": 8,
+      "bytes": 24908,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/stamp-transfer",
+      "date": "2026-12-25",
+      "project": "stamp-transfer",
+      "title": "Stamped Once",
+      "entries": [
+        {
+          "path": "stamp-transfer/play.html",
+          "title": "Stamped Once"
+        }
+      ],
+      "files": 9,
+      "bytes": 30195,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/station-star",
+      "date": "2026-12-25",
+      "project": "station-star",
+      "title": "The Star for the Unscheduled Train",
+      "entries": [
+        {
+          "path": "station-star/read.html",
+          "title": "The Star for the Unscheduled Train"
+        }
+      ],
+      "files": 13,
+      "bytes": 273532,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/two-lamp-shifts",
+      "date": "2026-12-25",
+      "project": "two-lamp-shifts",
+      "title": "Two Lamps, One Night",
+      "entries": [
+        {
+          "path": "two-lamp-shifts/desk.html",
+          "title": "Two Lamps, One Night"
+        }
+      ],
+      "files": 16,
+      "bytes": 144943,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/two-ways-across",
+      "date": "2026-12-25",
+      "project": "two-ways-across",
+      "title": "Two Ways Across",
+      "entries": [
+        {
+          "path": "two-ways-across/play.html",
+          "title": "Two Ways Across"
+        }
+      ],
+      "files": 10,
+      "bytes": 69780,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-25/weight-code",
+      "date": "2026-12-25",
+      "project": "weight-code",
+      "title": "The Weight Code",
+      "entries": [
+        {
+          "path": "weight-code/desk.html",
+          "title": "The Weight Code"
+        }
+      ],
+      "files": 11,
+      "bytes": 75510,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "christmas-day-workshop.zip",
+      "archive_sha256": "e1d8f5450a13b85275f6450ef4124277fde48df2223991a21b29500303b4a4f8",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/compass-post",
+      "date": "2026-12-26",
+      "project": "compass-post",
+      "title": "Compass Post",
+      "entries": [
+        {
+          "path": "compass-post/play.html",
+          "title": "Compass Post"
+        }
+      ],
+      "files": 12,
+      "bytes": 122247,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/lamp-identities",
+      "date": "2026-12-26",
+      "project": "lamp-identities",
+      "title": "The Lamp Ledger",
+      "entries": [
+        {
+          "path": "lamp-identities/play.html",
+          "title": "The Lamp Ledger"
+        }
+      ],
+      "files": 10,
+      "bytes": 34494,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/lantern-chapters",
+      "date": "2026-12-26",
+      "project": "lantern-chapters",
+      "title": "The Sixth Door",
+      "entries": [
+        {
+          "path": "lantern-chapters/read.html",
+          "title": "The Sixth Door"
+        }
+      ],
+      "files": 19,
+      "bytes": 112833,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/lantern-letter",
+      "date": "2026-12-26",
+      "project": "lantern-letter",
+      "title": "A Letter for the Light",
+      "entries": [
+        {
+          "path": "lantern-letter/read.html",
+          "title": "A Letter for the Light"
+        }
+      ],
+      "files": 17,
+      "bytes": 290580,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/longer-memory",
+      "date": "2026-12-26",
+      "project": "longer-memory",
+      "title": "Which Animal Came Last?",
+      "entries": [
+        {
+          "path": "longer-memory/desk.html",
+          "title": "Which Animal Came Last?"
+        }
+      ],
+      "files": 10,
+      "bytes": 512525,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/number-splits",
+      "date": "2026-12-26",
+      "project": "number-splits",
+      "title": "Six Different Draws",
+      "entries": [
+        {
+          "path": "number-splits/desk.html",
+          "title": "Six Different Draws"
+        }
+      ],
+      "files": 12,
+      "bytes": 907849,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/number-steps",
+      "date": "2026-12-26",
+      "project": "number-steps",
+      "title": "Numbers Have Neighbours",
+      "entries": [
+        {
+          "path": "number-steps/desk.html",
+          "title": "Numbers Have Neighbours"
+        }
+      ],
+      "files": 10,
+      "bytes": 658275,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/order-memory",
+      "date": "2026-12-26",
+      "project": "order-memory",
+      "title": "Which Animal Came First?",
+      "entries": [
+        {
+          "path": "order-memory/desk.html",
+          "title": "Which Animal Came First?"
+        }
+      ],
+      "files": 10,
+      "bytes": 492215,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/pal-postcards",
+      "date": "2026-12-26",
+      "project": "pal-postcards",
+      "title": "Lost Postcards",
+      "entries": [
+        {
+          "path": "pal-postcards/play.html",
+          "title": "Lost Postcards"
+        }
+      ],
+      "files": 18,
+      "bytes": 41308,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/pocket-pals",
+      "date": "2026-12-26",
+      "project": "pocket-pals",
+      "title": "Pond Pocket Pals",
+      "entries": [
+        {
+          "path": "pocket-pals/guide.html",
+          "title": "Pond Pocket Pals"
+        }
+      ],
+      "files": 27,
+      "bytes": 62889,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/pocket-pals-music",
+      "date": "2026-12-26",
+      "project": "pocket-pals-music",
+      "title": "Four Pocket Pals",
+      "entries": [
+        {
+          "path": "pocket-pals-music/listen.html",
+          "title": "Four Pocket Pals"
+        }
+      ],
+      "files": 17,
+      "bytes": 2035766,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/pocket-pals-shelf",
+      "date": "2026-12-26",
+      "project": "pocket-pals-shelf",
+      "title": "Pond Pocket Pals: The little shelf",
+      "entries": [
+        {
+          "path": "pocket-pals-shelf/index.html",
+          "title": "Pond Pocket Pals: The little shelf"
+        }
+      ],
+      "files": 6,
+      "bytes": 1504543,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/pond-post-diorama",
+      "date": "2026-12-26",
+      "project": "pond-post-diorama",
+      "title": "Pond Post Diorama",
+      "entries": [
+        {
+          "path": "pond-post-diorama/play.html",
+          "title": "Pond Post Diorama"
+        }
+      ],
+      "files": 11,
+      "bytes": 132983,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/postcard-press",
+      "date": "2026-12-26",
+      "project": "postcard-press",
+      "title": "Postcard Press",
+      "entries": [
+        {
+          "path": "postcard-press/press.html",
+          "title": "Postcard Press"
+        }
+      ],
+      "files": 14,
+      "bytes": 47269,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/quote-anchor",
+      "date": "2026-12-26",
+      "project": "quote-anchor",
+      "title": "The Bookmark That Moved",
+      "entries": [
+        {
+          "path": "quote-anchor/desk.html",
+          "title": "The Bookmark That Moved"
+        }
+      ],
+      "files": 10,
+      "bytes": 36571,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/shortcut-vote",
+      "date": "2026-12-26",
+      "project": "shortcut-vote",
+      "title": "The Shortcut Vote",
+      "entries": [
+        {
+          "path": "shortcut-vote/desk.html",
+          "title": "The Shortcut Vote"
+        }
+      ],
+      "files": 12,
+      "bytes": 328496,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/snail-painter",
+      "date": "2026-12-26",
+      "project": "snail-painter",
+      "title": "The Snail Who Painted a Lake",
+      "entries": [
+        {
+          "path": "snail-painter/watch.html",
+          "title": "The Snail Who Painted a Lake"
+        }
+      ],
+      "files": 24,
+      "bytes": 1000613,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/snowprint-atelier",
+      "date": "2026-12-26",
+      "project": "snowprint-atelier",
+      "title": "Snowprint Atelier",
+      "entries": [
+        {
+          "path": "snowprint-atelier/play.html",
+          "title": "Snowprint Atelier"
+        }
+      ],
+      "files": 10,
+      "bytes": 63818,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/stamp-rectangles",
+      "date": "2026-12-26",
+      "project": "stamp-rectangles",
+      "title": "Never the Largest Stamp",
+      "entries": [
+        {
+          "path": "stamp-rectangles/play.html",
+          "title": "Never the Largest Stamp"
+        }
+      ],
+      "files": 9,
+      "bytes": 25628,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/still-carriage",
+      "date": "2026-12-26",
+      "project": "still-carriage",
+      "title": "The Still Carriage",
+      "entries": [
+        {
+          "path": "still-carriage/watch.html",
+          "title": "The Still Carriage"
+        }
+      ],
+      "files": 20,
+      "bytes": 114637,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/terminal-receipt",
+      "date": "2026-12-26",
+      "project": "terminal-receipt",
+      "title": "Terminal Receipt",
+      "entries": [
+        {
+          "path": "terminal-receipt/desk.html",
+          "title": "Terminal Receipt"
+        }
+      ],
+      "files": 9,
+      "bytes": 25034,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-26/two-mail-routes",
+      "date": "2026-12-26",
+      "project": "two-mail-routes",
+      "title": "Two Mail Routes",
+      "entries": [
+        {
+          "path": "two-mail-routes/desk.html",
+          "title": "Two Mail Routes"
+        }
+      ],
+      "files": 9,
+      "bytes": 26250,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-post-workshop.zip",
+      "archive_sha256": "35081857c0843ab7756212313410f5ec5142b3c28aa3e095527b50bde1274f26",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/blank-ledger",
+      "date": "2026-12-27",
+      "project": "blank-ledger",
+      "title": "The Blank Is Not Zero",
+      "entries": [
+        {
+          "path": "blank-ledger/desk.html",
+          "title": "The Blank Is Not Zero"
+        }
+      ],
+      "files": 11,
+      "bytes": 49491,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/cupboard-comic",
+      "date": "2026-12-27",
+      "project": "cupboard-comic",
+      "title": "The Zero That Was Too Early",
+      "entries": [
+        {
+          "path": "cupboard-comic/comic.html",
+          "title": "The Zero That Was Too Early"
+        }
+      ],
+      "files": 17,
+      "bytes": 273486,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/fair-slice",
+      "date": "2026-12-27",
+      "project": "fair-slice",
+      "title": "Fair Slice Club",
+      "entries": [
+        {
+          "path": "fair-slice/play.html",
+          "title": "Fair Slice Club"
+        }
+      ],
+      "files": 10,
+      "bytes": 100692,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/garden-panorama",
+      "date": "2026-12-27",
+      "project": "garden-panorama",
+      "title": "Postcard Panorama",
+      "entries": [
+        {
+          "path": "garden-panorama/play.html",
+          "title": "Postcard Panorama"
+        }
+      ],
+      "files": 10,
+      "bytes": 29201,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/garden-waltz",
+      "date": "2026-12-27",
+      "project": "garden-waltz",
+      "title": "One Garden, Three Windows",
+      "entries": [
+        {
+          "path": "garden-waltz/listen.html",
+          "title": "One Garden, Three Windows"
+        }
+      ],
+      "files": 17,
+      "bytes": 7074978,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/gate-signal",
+      "date": "2026-12-27",
+      "project": "gate-signal",
+      "title": "Gate Signal Ledger",
+      "entries": [
+        {
+          "path": "gate-signal/play.html",
+          "title": "Gate Signal Ledger"
+        }
+      ],
+      "files": 13,
+      "bytes": 212576,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/gatekeeper-music",
+      "date": "2026-12-27",
+      "project": "gatekeeper-music",
+      "title": "The Gatekeeper’s Two Songs",
+      "entries": [
+        {
+          "path": "gatekeeper-music/listen.html",
+          "title": "The Gatekeeper’s Two Songs"
+        }
+      ],
+      "files": 18,
+      "bytes": 10251509,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/ground-doesnt-move",
+      "date": "2026-12-27",
+      "project": "ground-doesnt-move",
+      "title": "The Ground Doesn't Move",
+      "entries": [
+        {
+          "path": "ground-doesnt-move/play.html",
+          "title": "The Ground Doesn't Move"
+        }
+      ],
+      "files": 11,
+      "bytes": 208617,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/night-survey",
+      "date": "2026-12-27",
+      "project": "night-survey",
+      "title": "Night Survey",
+      "entries": [
+        {
+          "path": "night-survey/play.html",
+          "title": "Night Survey"
+        }
+      ],
+      "files": 11,
+      "bytes": 533455,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/snail-photobomb",
+      "date": "2026-12-27",
+      "project": "snail-photobomb",
+      "title": "The Snail in Two Postcards",
+      "entries": [
+        {
+          "path": "snail-photobomb/read.html",
+          "title": "The Snail in Two Postcards"
+        }
+      ],
+      "files": 13,
+      "bytes": 414923,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/stamp-snail",
+      "date": "2026-12-27",
+      "project": "stamp-snail",
+      "title": "Stamp Snail",
+      "entries": [
+        {
+          "path": "stamp-snail/view.html",
+          "title": "Stamp Snail"
+        }
+      ],
+      "files": 21,
+      "bytes": 343889,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/take-a-seat",
+      "date": "2026-12-27",
+      "project": "take-a-seat",
+      "title": "Take a Seat",
+      "entries": [
+        {
+          "path": "take-a-seat/comic.html",
+          "title": "Take a Seat"
+        }
+      ],
+      "files": 17,
+      "bytes": 428421,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/tea-break-dispatch",
+      "date": "2026-12-27",
+      "project": "tea-break-dispatch",
+      "title": "Tea Break Dispatch",
+      "entries": [
+        {
+          "path": "tea-break-dispatch/dispatch.html",
+          "title": "Tea Break Dispatch"
+        }
+      ],
+      "files": 12,
+      "bytes": 484591,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/tea-break-express",
+      "date": "2026-12-27",
+      "project": "tea-break-express",
+      "title": "Tea Break Express",
+      "entries": [
+        {
+          "path": "tea-break-express/play.html",
+          "title": "Tea Break Express"
+        }
+      ],
+      "files": 12,
+      "bytes": 85594,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/tea-break-round",
+      "date": "2026-12-27",
+      "project": "tea-break-round",
+      "title": "Tea Break Round",
+      "entries": [
+        {
+          "path": "tea-break-round/listen.html",
+          "title": "Tea Break Round"
+        }
+      ],
+      "files": 14,
+      "bytes": 8138654,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/tea-stamp-comic",
+      "date": "2026-12-27",
+      "project": "tea-stamp-comic",
+      "title": "Bench Seven",
+      "entries": [
+        {
+          "path": "tea-stamp-comic/comic.html",
+          "title": "Bench Seven"
+        }
+      ],
+      "files": 17,
+      "bytes": 282641,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/three-word-still",
+      "date": "2026-12-27",
+      "project": "three-word-still",
+      "title": "The Gatekeeper's Signal",
+      "entries": [
+        {
+          "path": "three-word-still/view.html",
+          "title": "The Gatekeeper's Signal"
+        }
+      ],
+      "files": 15,
+      "bytes": 200614,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/token-counter",
+      "date": "2026-12-27",
+      "project": "token-counter",
+      "title": "Ink on the Button",
+      "entries": [
+        {
+          "path": "token-counter/desk.html",
+          "title": "Ink on the Button"
+        }
+      ],
+      "files": 10,
+      "bytes": 395548,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/word-press",
+      "date": "2026-12-27",
+      "project": "word-press",
+      "title": "The Word Press",
+      "entries": [
+        {
+          "path": "word-press/desk.html",
+          "title": "The Word Press"
+        }
+      ],
+      "files": 9,
+      "bytes": 144841,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-27/word-press-parts",
+      "date": "2026-12-27",
+      "project": "word-press-parts",
+      "title": "Words made in parts",
+      "entries": [
+        {
+          "path": "word-press-parts/desk.html",
+          "title": "Words made in parts"
+        }
+      ],
+      "files": 11,
+      "bytes": 401943,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "winter-garden-workshop.zip",
+      "archive_sha256": "4417f11f8be4c752292dcbd9ddcd65e9384ccf65979842f38ae53f918be64a0e",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/beetle-parade",
+      "date": "2026-12-28",
+      "project": "beetle-parade",
+      "title": "The Beetle Parade",
+      "entries": [
+        {
+          "path": "beetle-parade/listen.html",
+          "title": "The Beetle Parade"
+        }
+      ],
+      "files": 21,
+      "bytes": 8631776,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/borrowed-key",
+      "date": "2026-12-28",
+      "project": "borrowed-key",
+      "title": "The Bell and the Borrowed Key",
+      "entries": [
+        {
+          "path": "borrowed-key/listen.html",
+          "title": "The Bell and the Borrowed Key"
+        }
+      ],
+      "files": 17,
+      "bytes": 8813155,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/last-octet",
+      "date": "2026-12-28",
+      "project": "last-octet",
+      "title": "The Last Octet",
+      "entries": [
+        {
+          "path": "last-octet/desk.html",
+          "title": "The Last Octet"
+        }
+      ],
+      "files": 10,
+      "bytes": 171039,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/light-off-paper-on",
+      "date": "2026-12-28",
+      "project": "light-off-paper-on",
+      "title": "Light Off, Paper On",
+      "entries": [
+        {
+          "path": "light-off-paper-on/desk.html",
+          "title": "Light Off, Paper On"
+        }
+      ],
+      "files": 9,
+      "bytes": 110063,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/other-crate",
+      "date": "2026-12-28",
+      "project": "other-crate",
+      "title": "The Other Crate",
+      "entries": [
+        {
+          "path": "other-crate/desk.html",
+          "title": "The Other Crate"
+        }
+      ],
+      "files": 9,
+      "bytes": 345346,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/puddle-umbrella",
+      "date": "2026-12-28",
+      "project": "puddle-umbrella",
+      "title": "The Puddle Umbrella",
+      "entries": [
+        {
+          "path": "puddle-umbrella/comic.html",
+          "title": "The Puddle Umbrella"
+        }
+      ],
+      "files": 18,
+      "bytes": 446151,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/quiet-plate",
+      "date": "2026-12-28",
+      "project": "quiet-plate",
+      "title": "A Quiet Plate",
+      "entries": [
+        {
+          "path": "quiet-plate/desk.html",
+          "title": "A Quiet Plate"
+        }
+      ],
+      "files": 10,
+      "bytes": 65631,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/receipt-court",
+      "date": "2026-12-28",
+      "project": "receipt-court",
+      "title": "Receipt Court",
+      "entries": [
+        {
+          "path": "receipt-court/desk.html",
+          "title": "Receipt Court"
+        }
+      ],
+      "files": 9,
+      "bytes": 817410,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/red-pencil",
+      "date": "2026-12-28",
+      "project": "red-pencil",
+      "title": "The Red Pencil",
+      "entries": [
+        {
+          "path": "red-pencil/desk.html",
+          "title": "The Red Pencil"
+        }
+      ],
+      "files": 9,
+      "bytes": 90574,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/sedgepost",
+      "date": "2026-12-28",
+      "project": "sedgepost",
+      "title": "Three Sedgeposts",
+      "entries": [
+        {
+          "path": "sedgepost/view.html",
+          "title": "Three Sedgeposts"
+        }
+      ],
+      "files": 24,
+      "bytes": 740255,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/sedgepost-ferry",
+      "date": "2026-12-28",
+      "project": "sedgepost-ferry",
+      "title": "One Ferry, Eight Poses",
+      "entries": [
+        {
+          "path": "sedgepost-ferry/study.html",
+          "title": "One Ferry, Eight Poses"
+        }
+      ],
+      "files": 20,
+      "bytes": 1739744,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/sedgepost-seed-ferry",
+      "date": "2026-12-28",
+      "project": "sedgepost-seed-ferry",
+      "title": "Sedgepost Seed Ferry",
+      "entries": [
+        {
+          "path": "sedgepost-seed-ferry/play.html",
+          "title": "Sedgepost Seed Ferry"
+        }
+      ],
+      "files": 12,
+      "bytes": 137049,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/shortest-receipt",
+      "date": "2026-12-28",
+      "project": "shortest-receipt",
+      "title": "The Shortest Receipt",
+      "entries": [
+        {
+          "path": "shortest-receipt/desk.html",
+          "title": "The Shortest Receipt"
+        }
+      ],
+      "files": 10,
+      "bytes": 59783,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/spiral-gap",
+      "date": "2026-12-28",
+      "project": "spiral-gap",
+      "title": "The Missing Arc",
+      "entries": [
+        {
+          "path": "spiral-gap/desk.html",
+          "title": "The Missing Arc"
+        }
+      ],
+      "files": 12,
+      "bytes": 573348,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/string-locks",
+      "date": "2026-12-28",
+      "project": "string-locks",
+      "title": "The String Locks",
+      "entries": [
+        {
+          "path": "string-locks/play.html",
+          "title": "The String Locks"
+        }
+      ],
+      "files": 10,
+      "bytes": 128264,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/three-stamp-odds",
+      "date": "2026-12-28",
+      "project": "three-stamp-odds",
+      "title": "Three Stamp Odds",
+      "entries": [
+        {
+          "path": "three-stamp-odds/desk.html",
+          "title": "Three Stamp Odds"
+        }
+      ],
+      "files": 11,
+      "bytes": 101057,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/three-stamp-queue",
+      "date": "2026-12-28",
+      "project": "three-stamp-queue",
+      "title": "Three Stamp Queue",
+      "entries": [
+        {
+          "path": "three-stamp-queue/play.html",
+          "title": "Three Stamp Queue"
+        }
+      ],
+      "files": 9,
+      "bytes": 24595,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/two-badges",
+      "date": "2026-12-28",
+      "project": "two-badges",
+      "title": "Two Badges, One Answer",
+      "entries": [
+        {
+          "path": "two-badges/desk.html",
+          "title": "Two Badges, One Answer"
+        }
+      ],
+      "files": 11,
+      "bytes": 2746318,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/two-gardens",
+      "date": "2026-12-28",
+      "project": "two-gardens",
+      "title": "Two gardens, one globe",
+      "entries": [
+        {
+          "path": "two-gardens/desk.html",
+          "title": "Two gardens, one globe"
+        }
+      ],
+      "files": 9,
+      "bytes": 183753,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/two-totals",
+      "date": "2026-12-28",
+      "project": "two-totals",
+      "title": "Two Totals",
+      "entries": [
+        {
+          "path": "two-totals/desk.html",
+          "title": "Two Totals"
+        }
+      ],
+      "files": 8,
+      "bytes": 24172,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/umbrella-visitors",
+      "date": "2026-12-28",
+      "project": "umbrella-visitors",
+      "title": "Three before closing",
+      "entries": [
+        {
+          "path": "umbrella-visitors/play.html",
+          "title": "Three before closing"
+        }
+      ],
+      "files": 12,
+      "bytes": 191130,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    },
+    {
+      "id": "2026-12-28/unfair-stamp-trial",
+      "date": "2026-12-28",
+      "project": "unfair-stamp-trial",
+      "title": "The Unfair Stamp Trial",
+      "entries": [
+        {
+          "path": "unfair-stamp-trial/desk.html",
+          "title": "The Unfair Stamp Trial"
+        }
+      ],
+      "files": 9,
+      "bytes": 44765,
+      "declared_state": "staged",
+      "published": false,
+      "archive": "pond-district-workshop.zip",
+      "archive_sha256": "b4acaf43597d726e83cb5fba964e2352e71bedfe15e3d802e1d57fed55f3f912",
+      "checks": "archive digest + members"
+    }
+  ],
+  "totals": {
+    "releases": 7,
+    "project_versions": 120,
+    "distinct_project_slugs": 118,
+    "project_files": 1533,
+    "zip_bytes": 45867849
+  }
+}

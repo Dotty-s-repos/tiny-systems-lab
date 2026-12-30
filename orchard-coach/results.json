@@ -1,0 +1,739 @@
+{
+  "definition": "all optimal ties accepted; regret is future score forfeited by choosing action then optimal continuation. Rollout regret compares realized four-gesture score to optimum.",
+  "split_seed": 8423,
+  "train_groups": 214,
+  "synthetic_holdout_groups": 54,
+  "orchard_groups": 18,
+  "train_vectors": 990,
+  "train_rows": 39600,
+  "synthetic_holdout_vectors": 245,
+  "orchard_vectors": 54,
+  "parameters": 483,
+  "features": "three normalized effective values, one-hot last gesture/no previous, three seen bits, remaining turns",
+  "brute_verified_prefixes": 2160,
+  "baselines": {
+    "synthetic_holdout": {
+      "greedy": {
+        "n": 9800,
+        "optimal": 9733,
+        "accuracy": 0.9931632653061224,
+        "mean_regret": 0.038877551020408165,
+        "worst_regret": 8
+      },
+      "two_step": {
+        "n": 9800,
+        "optimal": 9635,
+        "accuracy": 0.9831632653061224,
+        "mean_regret": 0.059081632653061225,
+        "worst_regret": 8
+      },
+      "greedy_rollout": {
+        "n": 245,
+        "optimal": 229,
+        "accuracy": 0.9346938775510204,
+        "mean_regret": 0.4163265306122449,
+        "worst_regret": 8,
+        "examples": [
+          {
+            "base": [
+              2,
+              15,
+              4
+            ],
+            "actions": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "achieved": 39,
+            "optimal": 47
+          },
+          {
+            "base": [
+              15,
+              2,
+              4
+            ],
+            "actions": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "achieved": 39,
+            "optimal": 47
+          },
+          {
+            "base": [
+              15,
+              4,
+              2
+            ],
+            "actions": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "achieved": 39,
+            "optimal": 47
+          },
+          {
+            "base": [
+              2,
+              3,
+              15
+            ],
+            "actions": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "achieved": 39,
+            "optimal": 46
+          }
+        ]
+      },
+      "two_step_rollout": {
+        "n": 245,
+        "optimal": 199,
+        "accuracy": 0.8122448979591836,
+        "mean_regret": 0.5469387755102041,
+        "worst_regret": 6,
+        "examples": [
+          {
+            "base": [
+              3,
+              3,
+              12
+            ],
+            "actions": [
+              0,
+              1,
+              2,
+              2
+            ],
+            "achieved": 33,
+            "optimal": 39
+          },
+          {
+            "base": [
+              3,
+              4,
+              12
+            ],
+            "actions": [
+              1,
+              0,
+              2,
+              2
+            ],
+            "achieved": 34,
+            "optimal": 40
+          },
+          {
+            "base": [
+              4,
+              3,
+              12
+            ],
+            "actions": [
+              0,
+              1,
+              2,
+              2
+            ],
+            "achieved": 34,
+            "optimal": 40
+          },
+          {
+            "base": [
+              8,
+              9,
+              15
+            ],
+            "actions": [
+              1,
+              0,
+              1,
+              2
+            ],
+            "achieved": 50,
+            "optimal": 56
+          }
+        ]
+      }
+    },
+    "orchard_holdout": {
+      "greedy": {
+        "n": 2160,
+        "optimal": 2132,
+        "accuracy": 0.987037037037037,
+        "mean_regret": 0.0763888888888889,
+        "worst_regret": 8
+      },
+      "two_step": {
+        "n": 2160,
+        "optimal": 2121,
+        "accuracy": 0.9819444444444444,
+        "mean_regret": 0.059722222222222225,
+        "worst_regret": 8
+      },
+      "greedy_rollout": {
+        "n": 54,
+        "optimal": 48,
+        "accuracy": 0.8888888888888888,
+        "mean_regret": 0.7407407407407407,
+        "worst_regret": 8,
+        "examples": [
+          {
+            "base": [
+              1,
+              15,
+              4
+            ],
+            "actions": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "achieved": 39,
+            "optimal": 47
+          },
+          {
+            "base": [
+              15,
+              4,
+              1
+            ],
+            "actions": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "achieved": 39,
+            "optimal": 47
+          },
+          {
+            "base": [
+              2,
+              2,
+              15
+            ],
+            "actions": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "achieved": 39,
+            "optimal": 45
+          },
+          {
+            "base": [
+              2,
+              15,
+              2
+            ],
+            "actions": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "achieved": 39,
+            "optimal": 45
+          }
+        ]
+      },
+      "two_step_rollout": {
+        "n": 54,
+        "optimal": 42,
+        "accuracy": 0.7777777777777778,
+        "mean_regret": 0.5740740740740741,
+        "worst_regret": 5,
+        "examples": [
+          {
+            "base": [
+              2,
+              3,
+              10
+            ],
+            "actions": [
+              1,
+              0,
+              2,
+              2
+            ],
+            "achieved": 29,
+            "optimal": 34
+          },
+          {
+            "base": [
+              2,
+              4,
+              9
+            ],
+            "actions": [
+              1,
+              0,
+              1,
+              2
+            ],
+            "achieved": 28,
+            "optimal": 33
+          },
+          {
+            "base": [
+              4,
+              3,
+              9
+            ],
+            "actions": [
+              0,
+              1,
+              0,
+              2
+            ],
+            "achieved": 29,
+            "optimal": 34
+          },
+          {
+            "base": [
+              3,
+              3,
+              8
+            ],
+            "actions": [
+              0,
+              1,
+              2,
+              2
+            ],
+            "achieved": 27,
+            "optimal": 31
+          }
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 13,
+      "train_mse": 0.9728411436080933,
+      "synthetic_holdout": {
+        "n": 9800,
+        "optimal": 9703,
+        "accuracy": 0.9901020408163266,
+        "mean_regret": 0.02193877551020408,
+        "worst_regret": 8,
+        "rmse": 1.040348768234253
+      },
+      "synthetic_holdout_rollout": {
+        "n": 245,
+        "optimal": 227,
+        "accuracy": 0.926530612244898,
+        "mean_regret": 0.16326530612244897,
+        "worst_regret": 8,
+        "examples": [
+          {
+            "base": [
+              15,
+              2,
+              3
+            ],
+            "actions": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "achieved": 38,
+            "optimal": 46
+          },
+          {
+            "base": [
+              15,
+              2,
+              4
+            ],
+            "actions": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "achieved": 39,
+            "optimal": 47
+          },
+          {
+            "base": [
+              2,
+              1,
+              4
+            ],
+            "actions": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "achieved": 18,
+            "optimal": 20
+          },
+          {
+            "base": [
+              3,
+              12,
+              1
+            ],
+            "actions": [
+              1,
+              2,
+              1,
+              0
+            ],
+            "achieved": 37,
+            "optimal": 39
+          }
+        ]
+      },
+      "orchard_holdout": {
+        "n": 2160,
+        "optimal": 2118,
+        "accuracy": 0.9805555555555555,
+        "mean_regret": 0.04675925925925926,
+        "worst_regret": 8,
+        "rmse": 1.0082905292510986
+      },
+      "orchard_holdout_rollout": {
+        "n": 54,
+        "optimal": 45,
+        "accuracy": 0.8333333333333334,
+        "mean_regret": 0.37037037037037035,
+        "worst_regret": 8,
+        "examples": [
+          {
+            "base": [
+              15,
+              2,
+              2
+            ],
+            "actions": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "achieved": 37,
+            "optimal": 45
+          },
+          {
+            "base": [
+              4,
+              1,
+              15
+            ],
+            "actions": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "achieved": 44,
+            "optimal": 47
+          },
+          {
+            "base": [
+              4,
+              3,
+              6
+            ],
+            "actions": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "achieved": 26,
+            "optimal": 28
+          },
+          {
+            "base": [
+              4,
+              4,
+              6
+            ],
+            "actions": [
+              1,
+              0,
+              2,
+              1
+            ],
+            "achieved": 27,
+            "optimal": 29
+          }
+        ]
+      }
+    },
+    {
+      "seed": 29,
+      "train_mse": 1.387377381324768,
+      "synthetic_holdout": {
+        "n": 9800,
+        "optimal": 9689,
+        "accuracy": 0.9886734693877551,
+        "mean_regret": 0.02122448979591837,
+        "worst_regret": 7,
+        "rmse": 1.2505824565887451
+      },
+      "synthetic_holdout_rollout": {
+        "n": 245,
+        "optimal": 217,
+        "accuracy": 0.8857142857142857,
+        "mean_regret": 0.21224489795918366,
+        "worst_regret": 6,
+        "examples": [
+          {
+            "base": [
+              12,
+              1,
+              3
+            ],
+            "actions": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "achieved": 33,
+            "optimal": 39
+          },
+          {
+            "base": [
+              2,
+              1,
+              6
+            ],
+            "actions": [
+              0,
+              2,
+              2,
+              1
+            ],
+            "achieved": 21,
+            "optimal": 24
+          },
+          {
+            "base": [
+              3,
+              1,
+              12
+            ],
+            "actions": [
+              0,
+              2,
+              0,
+              2
+            ],
+            "achieved": 36,
+            "optimal": 39
+          },
+          {
+            "base": [
+              12,
+              15,
+              12
+            ],
+            "actions": [
+              2,
+              0,
+              1,
+              0
+            ],
+            "achieved": 60,
+            "optimal": 63
+          }
+        ]
+      },
+      "orchard_holdout": {
+        "n": 2160,
+        "optimal": 2133,
+        "accuracy": 0.9875,
+        "mean_regret": 0.02824074074074074,
+        "worst_regret": 8,
+        "rmse": 1.1904747486114502
+      },
+      "orchard_holdout_rollout": {
+        "n": 54,
+        "optimal": 47,
+        "accuracy": 0.8703703703703703,
+        "mean_regret": 0.2037037037037037,
+        "worst_regret": 3,
+        "examples": [
+          {
+            "base": [
+              15,
+              4,
+              1
+            ],
+            "actions": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "achieved": 44,
+            "optimal": 47
+          },
+          {
+            "base": [
+              3,
+              6,
+              4
+            ],
+            "actions": [
+              2,
+              1,
+              2,
+              0
+            ],
+            "achieved": 26,
+            "optimal": 28
+          },
+          {
+            "base": [
+              15,
+              2,
+              2
+            ],
+            "actions": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "achieved": 43,
+            "optimal": 45
+          },
+          {
+            "base": [
+              3,
+              12,
+              2
+            ],
+            "actions": [
+              1,
+              2,
+              1,
+              0
+            ],
+            "achieved": 38,
+            "optimal": 39
+          }
+        ]
+      }
+    },
+    {
+      "seed": 71,
+      "train_mse": 0.9809072613716125,
+      "synthetic_holdout": {
+        "n": 9800,
+        "optimal": 9724,
+        "accuracy": 0.9922448979591837,
+        "mean_regret": 0.013775510204081633,
+        "worst_regret": 6,
+        "rmse": 1.0344138145446777
+      },
+      "synthetic_holdout_rollout": {
+        "n": 245,
+        "optimal": 236,
+        "accuracy": 0.963265306122449,
+        "mean_regret": 0.044897959183673466,
+        "worst_regret": 2,
+        "examples": [
+          {
+            "base": [
+              9,
+              8,
+              12
+            ],
+            "actions": [
+              0,
+              2,
+              0,
+              2
+            ],
+            "achieved": 48,
+            "optimal": 50
+          },
+          {
+            "base": [
+              12,
+              1,
+              3
+            ],
+            "actions": [
+              2,
+              0,
+              1,
+              0
+            ],
+            "achieved": 37,
+            "optimal": 39
+          },
+          {
+            "base": [
+              2,
+              15,
+              3
+            ],
+            "actions": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "achieved": 45,
+            "optimal": 46
+          },
+          {
+            "base": [
+              4,
+              6,
+              5
+            ],
+            "actions": [
+              0,
+              2,
+              1,
+              2
+            ],
+            "achieved": 29,
+            "optimal": 30
+          }
+        ]
+      },
+      "orchard_holdout": {
+        "n": 2160,
+        "optimal": 2145,
+        "accuracy": 0.9930555555555556,
+        "mean_regret": 0.014814814814814815,
+        "worst_regret": 6,
+        "rmse": 0.9656538367271423
+      },
+      "orchard_holdout_rollout": {
+        "n": 54,
+        "optimal": 54,
+        "accuracy": 1.0,
+        "mean_regret": 0.0,
+        "worst_regret": 0,
+        "examples": []
+      }
+    }
+  ]
+}

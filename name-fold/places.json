@@ -1,0 +1,20 @@
+[
+ {"id":"mora","name":"Mora","aliases":["South Quay"],"region":"Estuary","kind":"Village","note":"A wooden footbridge and a low-tide notice board."},
+ {"id":"moera","name":"Møra","aliases":["North Quay","Moera"],"region":"Estuary","kind":"Island","note":"A ferry bell and an island postbox."},
+ {"id":"moerasund","name":"Mørasund","aliases":["Moera Sund"],"region":"Estuary","kind":"Strait","note":"The narrow water between the two quays."},
+ {"id":"aerholm","name":"Ærholm","aliases":["Old Orchard"],"region":"Estuary","kind":"Hamlet","note":"A sheltered orchard beside the quay."},
+ {"id":"arholm","name":"Arholm","aliases":["West Orchard"],"region":"Estuary","kind":"Hamlet","note":"A different orchard inland, not the ferry stop."},
+ {"id":"roemer","name":"Rømer Bro","aliases":["Roemer Bridge"],"region":"Estuary","kind":"Bridge","note":"A long bridge across the inner channel."},
+ {"id":"roemer2","name":"Roemer Bro","aliases":["East Bridge"],"region":"Highlands","kind":"Bridge","note":"A stone arch in the hills, unrelated to Rømer Bro."},
+ {"id":"elara","name":"Élara","aliases":["Red Stair"],"region":"Highlands","kind":"Town","note":"A stepped market on a hillside."},
+ {"id":"elara2","name":"Elara","aliases":["White Stair"],"region":"Highlands","kind":"Hamlet","note":"A separate small settlement at the foot of the ridge."},
+ {"id":"nadir","name":"Naïr","aliases":["Mist Post"],"region":"Highlands","kind":"Station","note":"A sheltered station platform above the valley."},
+ {"id":"violet","name":"Violette","aliases":["Violet Garden"],"region":"Workshop","kind":"Garden","note":"Four paths outline a square pond."},
+ {"id":"coeur","name":"Cœur d’Or","aliases":["Golden Heart","Coeur d'Or"],"region":"Workshop","kind":"Square","note":"A clock tower with a brass heart on its dial."},
+ {"id":"flusse","name":"Flußweg","aliases":["River Walk"],"region":"Workshop","kind":"Path","note":"A brick path between the station and the river."},
+ {"id":"flusse2","name":"Flussweg","aliases":["Canal Walk"],"region":"Workshop","kind":"Path","note":"A separate path beside a narrow canal."},
+ {"id":"muelle","name":"Müller Tor","aliases":["Mill Gate"],"region":"Workshop","kind":"Gate","note":"A gate marked with a turning wheel."},
+ {"id":"muller","name":"Muller Tor","aliases":["Pine Gate"],"region":"Highlands","kind":"Gate","note":"A gate into a stand of pines."},
+ {"id":"goeland","name":"Goéland-sur-Rive","aliases":["Gull's Rest"],"region":"Estuary","kind":"Town","note":"A little harbor with a white gull emblem."},
+ {"id":"oe","name":"Œstre Lys","aliases":["East Light"],"region":"Estuary","kind":"Lighthouse","note":"A lantern on the east end of the jetty."}
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "title": "Postcards before the reorder",
+    "values": [
+      8,
+      -3,
+      5,
+      2
+    ],
+    "recipe": [
+      {
+        "op": "checkpoint",
+        "name": "arrival"
+      },
+      {
+        "op": "rotate",
+        "by": 1
+      },
+      {
+        "op": "shift",
+        "by": 2
+      },
+      {
+        "op": "checkpoint",
+        "name": "after_shift"
+      },
+      {
+        "op": "differences"
+      }
+    ],
+    "result": {
+      "values": [
+        6,
+        -11,
+        8
+      ],
+      "summary": {
+        "count": 3,
+        "total": 3,
+        "minimum": -11,
+        "maximum": 8
+      },
+      "checkpoints": {
+        "arrival": {
+          "values": [
+            8,
+            -3,
+            5,
+            2
+          ],
+          "summary": {
+            "count": 4,
+            "total": 12,
+            "minimum": -3,
+            "maximum": 8
+          }
+        },
+        "after_shift": {
+          "values": [
+            4,
+            10,
+            -1,
+            7
+          ],
+          "summary": {
+            "count": 4,
+            "total": 20,
+            "minimum": -1,
+            "maximum": 10
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "The empty tray",
+    "values": [
+      3,
+      5
+    ],
+    "recipe": [
+      {
+        "op": "keep_every",
+        "step": 4,
+        "phase": 3
+      },
+      {
+        "op": "checkpoint",
+        "name": "empty"
+      },
+      {
+        "op": "rotate",
+        "by": -7
+      },
+      {
+        "op": "prefix_totals"
+      }
+    ],
+    "result": {
+      "values": [],
+      "summary": {
+        "count": 0,
+        "total": 0,
+        "minimum": null,
+        "maximum": null
+      },
+      "checkpoints": {
+        "empty": {
+          "values": [],
+          "summary": {
+            "count": 0,
+            "total": 0,
+            "minimum": null,
+            "maximum": null
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Counting parcels",
+    "values": [
+      1,
+      4,
+      -2,
+      3,
+      2
+    ],
+    "recipe": [
+      {
+        "op": "prefix_totals"
+      },
+      {
+        "op": "checkpoint",
+        "name": "running_total"
+      },
+      {
+        "op": "scale",
+        "by": -2
+      },
+      {
+        "op": "keep_every",
+        "step": 2,
+        "phase": 0
+      }
+    ],
+    "result": {
+      "values": [
+        -2,
+        -6,
+        -16
+      ],
+      "summary": {
+        "count": 3,
+        "total": -24,
+        "minimum": -16,
+        "maximum": -2
+      },
+      "checkpoints": {
+        "running_total": {
+          "values": [
+            1,
+            5,
+            3,
+            6,
+            8
+          ],
+          "summary": {
+            "count": 5,
+            "total": 23,
+            "minimum": 1,
+            "maximum": 8
+          }
+        }
+      }
+    }
+  }
+]

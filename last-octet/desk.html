@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Last Octet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4e9;color:#22382f;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(14px,3vw,36px)}h1{font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.05;margin:8px 0}.tag{color:#2f6d54;text-transform:uppercase;font-size:.77rem;letter-spacing:.14em;font-weight:800}.desc{max-width:70ch}section{padding:16px;border:1px solid #b9c6b5;background:#fffdf7;border-radius:13px;min-width:0}h2{font-size:1.16rem;margin-top:0}.layout{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}.wide{grid-column:1/-1}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}button,select,textarea,input{font:inherit;color:inherit;border:1px solid #9baea0;background:#fffdf7;border-radius:6px;padding:8px;min-height:44px}button{cursor:pointer}button:hover{border-color:#2e614b}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #df7715;outline-offset:2px}.raw{width:100%;min-height:90px;font-family:ui-monospace,monospace;resize:vertical}.grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin:12px 0}.grid button{font:clamp(.65rem,1.4vw,.85rem) ui-monospace,monospace;border-radius:3px;min-width:0;aspect-ratio:1;min-height:0;padding:0;border:1px solid #abb8ae}.grid .ok{background:#c7eacd;color:#123e25;font-weight:bold}.grid .bad{background:#e9e5dc;color:#6b4b4b}.grid button[aria-current=true]{box-shadow:inset 0 0 0 2px #315e81}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#e9f0e6;border:1px solid #c1cbbf;border-radius:8px;padding:10px}.metric strong{font-size:1.4rem;display:block}.value{padding:10px;background:#eff1e7;border:1px dashed #b8c5b8;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:40px;font-family:ui-monospace,monospace}.note{font-size:.9rem;color:#4b6054}.err{color:#8b2525;font-weight:bold}.good{color:#20663a;font-weight:bold}.controls input{max-width:10em}.grid-label{font-family:ui-monospace,monospace}.wide p{max-width:85ch}@media(max-width:750px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}.grid button{font-size:clamp(.65rem,2.4vw,.9rem)}}@media(prefers-color-scheme:dark){body{background:#172e28;color:#f2f5e9}section,button,select,textarea,input{background:#243c34;color:#f2f5e9;border-color:#567366}.metric,.value{background:#30493c;border-color:#6b8d7b}.note{color:#c5d9cd}.tag,.good{color:#a3e6a8}.err{color:#ffb0a8}}
+</style><main><div class="tag">Byte archive / strict decoding puzzle</div><h1>The Last Octet</h1><p class="desc">A byte model can predict all 256 values. UTF-8 does not accept every value at every position. Try to finish a character, or deliberately break it, and see exactly which next bytes keep the tape extendible into valid Unicode.</p>
+<div class="layout"><section><h2>1. Edit the byte tape</h2><label for="raw">Hexadecimal bytes</label><textarea class="raw" id="raw" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="controls"><button id="apply">Load tape</button><button id="undo">Undo byte/edit</button><button id="clear">Clear</button></div>
+<p id="parseStatus" class="note" aria-live="polite"></p><label>Sample tape <select id="sample"></select></label><button id="load">Load sample</button>
+<div class="controls"><label for="text">Encode actual text</label><input id="text" value="A★🐸"><button id="encode">Encode</button></div>
+<h2>Current tape</h2><div id="tape" class="value"></div><h2>Completed valid prefix</h2><div id="decoded" class="value"></div><p id="state" aria-live="polite"></p><div class="metrics"><div class="metric">Allowed next bytes<strong id="count"></strong></div><div class="metric">Ways to finish current scalar<strong id="finish"></strong></div></div><p class="note">At a boundary the current scalar is already finished (one empty completion). An invalid prefix cannot be rescued by appending more bytes. Undo the bad byte to repair it.</p></section>
+<section><h2>2. Choose an octet</h2><p id="range" class="grid-label"></p><p class="note">Green = allowed; gray = forbidden but still clickable as an experiment. Tab to the grid, navigate with arrows, Space/Enter appends. No automatic masking or correction.</p><div class="grid" id="grid" role="group" aria-label="256 candidate next bytes"></div><p id="cursor" class="note" aria-live="polite"></p><p class="note">Rows are the high hexadecimal digit; columns the low digit. Byte 00 is NUL, not the character “0”.</p></section>
+<section class="wide"><h2>3. Seal the envelope</h2><p>Guess how many possible next bytes, or how many exact suffixes will finish the current scalar. Try the restricted second-byte cases first.</p>
+<div class="controls"><label for="challenge">Challenge</label><select id="challenge"></select><button id="show">Load challenge tape</button></div><p id="question"></p><div class="controls"><label>Answer <input id="guess" inputmode="numeric" autocomplete="off"></label><button id="check">Check</button><button id="reveal">Reveal</button></div><p id="feedback" aria-live="polite"></p><details><summary>Why the restricted second bytes matter</summary><p>After an ordinary lead, a continuation lives in 80–BF. E0 instead requires A0–BF to avoid overlong encodings; ED requires 80–9F to avoid surrogate code points; F0 needs 90–BF to avoid overlong four-byte encodings; F4 needs 80–8F so the result stays at or below U+10FFFF. Starts C0/C1 and F5–FF are forbidden. A full byte model need not obey any of these masks unless constrained during decoding. An incremental decoder may temporarily buffer a doomed prefix: CPython buffers ED A0 until more input arrives. This desk flags it immediately because no legal completion exists.</p><p>The empty tape has 179 valid next bytes: 128 ASCII, 30 two-byte leads, 16 three-byte leads, and 5 four-byte leads. That count is different from the number of legal complete Unicode scalar values: 1,112,064.</p></details></section>
+</div></main><script>'use strict';
+const Octet=(()=>{
+ const names=['boundary','one left','two left','three left','E0 second','ED second','F0 second','F4 second','invalid'];
+ function next(s,b){
+  if(!Number.isInteger(b)||b<0||b>255)return 8;
+  if(s===0){if(b<128)return 0;if(b>=194&&b<=223)return 1;if(b===224)return 4;if(b===237)return 5;if(b>=225&&b<=239)return 2;if(b===240)return 6;if(b===244)return 7;if(b>=241&&b<=243)return 3;return 8}
+  if(s===4)return b>=160&&b<=191?1:8;
+  if(s===5)return b>=128&&b<=159?1:8;
+  if(s===6)return b>=144&&b<=191?2:8;
+  if(s===7)return b>=128&&b<=143?2:8;
+  if(s>=1&&s<=3)return b>=128&&b<=191?s-1:8;
+  return 8;
+ }
+ function scan(bytes){let state=0,last=0,error=-1;for(let i=0;i<bytes.length;i++){state=next(state,bytes[i]);if(state===8){error=i;break}if(state===0)last=i+1}return {state,last,error}}
+ function allowed(s){return Array.from({length:256},(_,b)=>b).filter(b=>next(s,b)!==8)}
+ const memo=new Map([[0,1],[8,0]]);function ways(s){if(memo.has(s))return memo.get(s);let v=allowed(s).reduce((sum,b)=>sum+ways(next(s,b)),0);memo.set(s,v);return v}
+ // Precompute pending-state counts via direct transition products, not recursion at UI time.
+ const counts=[1,64,4096,262144,2048,2048,196608,65536,0];
+ const hex=b=>b.toString(16).toUpperCase().padStart(2,'0');
+ function format(bytes){return bytes.map(hex).join(' ')}
+ function parse(raw){let t=raw.trim();if(!t)return [];let a=t.split(/\s+/);if(a.some(x=>!/^[0-9a-fA-F]{2}$/.test(x)))throw Error('Write complete two-digit hexadecimal bytes, separated by spaces.');if(a.length>256)throw Error('This desk accepts at most 256 bytes.');return a.map(x=>parseInt(x,16))}
+ function label(s){return names[s]}
+ return {next,scan,allowed,counts,ways,hex,format,parse,label}
+})();
+if(typeof module!=='undefined')module.exports=Octet;
+</script><script>'use strict';
+(()=>{
+const $=id=>document.getElementById(id),samples=[['Blank',''],['Star pending','E2'],['Star two bytes','E2 98'],['Frog pending','F0 9F 90'],['Overlong risk','E0'],['Surrogate risk','ED'],['Upper limit','F4'],['Invalid continuation','E2 41'],['Complete frog','F0 9F 90 B8']];
+const challenges=[['Empty tape: allowed next bytes','',false],['E0: allowed second bytes','E0',false],['ED: finish scalar','ED',true],['F0: finish scalar','F0',true],['F4: allowed second bytes','F4',false],['Invalid E2 41: allowed next bytes','E2 41',false],['E2 98: finish scalar','E2 98',true]];
+let tape=[],hist=[],cursor=0,buttons=[];
+function ranges(a){let runs=[];for(let b of a){let last=runs.at(-1);if(last&&last[1]===b-1)last[1]=b;else runs.push([b,b])}return runs.map(([x,y])=>x===y?Octet.hex(x):Octet.hex(x)+'–'+Octet.hex(y)).join(', ')||'none'}
+function cursorLabel(){let a=Octet.scan(tape);$('cursor').textContent='Focused byte '+Octet.hex(cursor)+' · '+(Octet.next(a.state,cursor)!==8?'allowed':'forbidden')}
+function render(){let a=Octet.scan(tape),ok=Octet.allowed(a.state);$('tape').textContent=Octet.format(tape)||'(empty)';$('decoded').textContent=JSON.stringify(new TextDecoder("utf-8",{ignoreBOM:true}).decode(Uint8Array.from(tape.slice(0,a.last))));
+ $('state').textContent=a.error>=0?'Invalid at byte '+(a.error+1)+' ('+Octet.hex(tape[a.error])+').':a.state===0?'Complete valid UTF-8.':'Valid but incomplete · '+Octet.label(a.state);
+ $('state').className=a.error>=0?'err':'good';$('count').textContent=String(ok.length);$('finish').textContent=String(Octet.counts[a.state]);$('range').textContent='Allowed: '+ranges(ok);
+ buttons.forEach((b,i)=>{let allowed=Octet.next(a.state,i)!==8;b.className=allowed?'ok':'bad';b.setAttribute('aria-label','Hex '+Octet.hex(i)+', '+(allowed?'allowed':'forbidden'));b.setAttribute('aria-current',String(i===cursor));b.tabIndex=i===cursor?0:-1;b.disabled=tape.length>=256});$('undo').disabled=hist.length===0;cursorLabel()}
+function load(t){hist.push(tape.slice());tape=t.slice();$('raw').value=Octet.format(tape);$('parseStatus').textContent='Tape loaded.';$('parseStatus').className='note';render()}
+function append(b){if(tape.length>=256)return;load([...tape,b])}
+for(let i=0;i<256;i++){let b=document.createElement('button');b.type='button';b.textContent=Octet.hex(i);b.addEventListener('focus',()=>{cursor=i;buttons.forEach((x,j)=>{x.tabIndex=j===i?0:-1;x.setAttribute('aria-current',String(j===i))});cursorLabel()});b.addEventListener('click',()=>{cursor=i;append(i)});b.addEventListener('keydown',e=>{let row=Math.floor(i/16),col=i%16,delta={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];if(delta){e.preventDefault();let j=Math.max(0,Math.min(15,row+delta[0]))*16+Math.max(0,Math.min(15,col+delta[1]));buttons[j].focus()}});buttons.push(b);$('grid').append(b)}
+$('apply').addEventListener('click',()=>{try{load(Octet.parse($('raw').value))}catch(e){$('parseStatus').textContent=e.message;$('parseStatus').className='err'}});
+$('undo').addEventListener('click',()=>{if(hist.length){tape=hist.pop();$('raw').value=Octet.format(tape);$('parseStatus').textContent='Previous tape restored.';$('parseStatus').className='note';render()}});
+$('clear').addEventListener('click',()=>load([]));
+function options(id,rows){rows.forEach(([name],i)=>{let o=document.createElement('option');o.textContent=name;o.value=String(i);$(id).append(o)});$(id).value='0'}
+options('sample',samples);options('challenge',challenges);
+$('load').addEventListener('click',()=>load(Octet.parse(samples[Number($('sample').value)][1])));
+$('encode').addEventListener('click',()=>{let bytes=Array.from(new TextEncoder().encode($('text').value));if(bytes.length>256){$('parseStatus').textContent='Encoded text exceeds 256 bytes.';$('parseStatus').className='err';return}load(bytes)});
+const card=()=>challenges[Number($('challenge').value)||0];
+function question(){$('question').textContent=(card()[1]||'(empty tape)')+' — '+(card()[2]?'exact suffixes to finish this scalar?':'allowed next octets?');$('guess').value='';$('feedback').textContent=''}
+function answer(){let s=Octet.scan(Octet.parse(card()[1])).state;return card()[2]?Octet.counts[s]:Octet.allowed(s).length}
+$('challenge').addEventListener('change',question);$('show').addEventListener('click',()=>load(Octet.parse(card()[1])));
+$('check').addEventListener('click',()=>{$('feedback').textContent=/^\d+$/.test($('guess').value.trim())&&Number($('guess').value)===answer()?'Correct: '+answer()+'.':'Not quite. Look at the restricted second-byte interval, then multiply remaining choices.'});
+$('reveal').addEventListener('click',()=>{$('feedback').textContent='Answer: '+answer()+'.'});question();render()
+})();
+</script></html>

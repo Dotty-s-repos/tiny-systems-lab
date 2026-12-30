@@ -1,0 +1,24 @@
+{
+  "states": 144,
+  "transitions": 1440,
+  "view_classes": {
+    "case": 5,
+    "cutaway": 48,
+    "trace": 9
+  },
+  "visible_changes": {
+    "case": 240,
+    "cutaway": 384,
+    "trace": 256
+  },
+  "visible_unchanged": {
+    "case": 240,
+    "cutaway": 96,
+    "trace": 224
+  },
+  "state_noop": {
+    "case": 96,
+    "cutaway": 96,
+    "trace": 96
+  }
+}

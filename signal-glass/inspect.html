@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal Glass</title><style>
+:root{color-scheme:dark;--paper:#172c34;--ink:#edf6ed;--muted:#b9cecd;--edge:#557477;--glow:#ffca68}*{box-sizing:border-box}body{margin:0;background:#102129;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,44px)}header{margin-bottom:22px}.eyebrow{font:700 12px/1.4 system-ui;letter-spacing:.16em;color:#8fe8d5;text-transform:uppercase}h1{font:600 clamp(38px,8vw,64px)/1.12 Georgia,serif;margin:.13em 0;color:#fff4d6}h2{font-size:20px;margin:0 0 14px}p{margin:8px 0 15px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(255px,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--edge);border-radius:18px;padding:18px;min-width:0}svg{display:block;width:100%;height:auto;max-height:440px}fieldset{border:1px solid var(--edge);border-radius:10px;margin:0 0 14px;padding:8px 10px 10px}legend{color:var(--muted);padding:0 6px}label{display:inline-flex;gap:7px;align-items:center;min-height:42px;margin:0 10px 0 0;cursor:pointer}input{accent-color:#8fe8d5;width:17px;height:17px}button{background:#284650;color:var(--ink);font:inherit;border:1px solid #769595;border-radius:9px;min-height:44px;padding:7px 12px;cursor:pointer}button:hover{background:#395e66}button:focus-visible,input:focus-visible{outline:3px solid var(--glow);outline-offset:3px}.switches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.label{margin-top:16px;font-size:12px;font-weight:bold;letter-spacing:.08em;color:#9fd9cd;text-transform:uppercase}.capture{min-height:100px;border-left:3px solid #c6bf91;padding:0 12px}#result{font-weight:700;color:#ffdc95}#result[data-match="yes"]{color:#9af2d5}.footer{margin-top:18px;color:var(--muted);font-size:14px}@media(max-width:760px){.layout{grid-template-columns:1fr}.card{padding:13px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main><header><div class="eyebrow">Diagram workshop / 01</div><h1>Signal Glass</h1><p>Change a route, change the view, and see which details belong in a diagram's description.</p></header><div class="layout"><section class="card"><h2>Window</h2><svg id="diagram" role="img" aria-label="Closed case" viewBox="0 0 640 360"></svg><div class="label">Current diagram description</div><p id="description"></p><div class="label">Captured description (diagnostic only)</div><p class="capture" id="captured">Capture a description to compare with future views.</p><p role="status" aria-atomic="true" id="result">No captured description.</p><button id="capture">Capture current description</button> <button id="clear">Clear capture</button></section><section class="card"><h2>Control box</h2><fieldset><legend>Input</legend><label><input type="radio" name="source" value="off" checked> Off</label><label><input type="radio" name="source" value="amber"> Amber</label><label><input type="radio" name="source" value="teal"> Teal</label></fieldset><fieldset><legend>Window view</legend><label><input type="radio" name="view" value="case" checked> Case</label><label><input type="radio" name="view" value="cutaway"> Cutaway</label><label><input type="radio" name="view" value="trace"> Trace</label></fieldset><div class="label">Switch settings</div><p>These controls remain available even when the internal diagram is hidden.</p><div class="switches"><button id="gate0"></button><button id="gate1"></button><button id="gate2"></button><button id="gate3"></button></div><button id="reset">Reset board</button><p>Try Amber in Trace view, capture the description, then flip B. The unused switch changes, but the diagram and its description stay the same. Flip A instead: the visible path changes.</p></section></div><p class="footer">A fictional signal diagram, not an equipment simulator. 144 board settings, 62 distinct visible scenes. Silent, offline, no saved accounts or score.</p></main><script>
+const M=(()=>{const module={exports:{}};'use strict';
+// Visual descriptions are derived from the *current view*, not stale selection
+// controls, and not hidden internal state. No DOM dependency.
+const sources=['off','amber','teal'], views=['case','cutaway','trace'];
+const blank=()=>({source:'off',view:'case',bits:[0,0,0,0]});
+const gates=['A','B','C','D'];
+const choices=[['C','D'],['C','D'],['E','F'],['E','F']];
+function valid(s){
+  return s && sources.includes(s.source) && views.includes(s.view) &&
+    Array.isArray(s.bits) && s.bits.length===4 && s.bits.every(x=>x===0||x===1);
+}
+function route(s){
+  if(!valid(s)) throw Error('Invalid board');
+  if(s.source==='off') return [];
+  const first=s.source==='amber'?'A':'B';
+  const middle=choices[gates.indexOf(first)][s.bits[gates.indexOf(first)]];
+  const last=choices[gates.indexOf(middle)][s.bits[gates.indexOf(middle)]];
+  return [first,middle,last];
+}
+function scene(s){
+  const r=route(s);
+  const lit=r.length?r[2]:null;
+  // Fields not shown in a view are absent, deliberately not read aloud.
+  const v={view:s.view,source:s.source,lit};
+  if(s.view!=='case') v.route=r;
+  if(s.view==='cutaway') v.switches=gates.map((g,i)=>g+'→'+choices[i][s.bits[i]]);
+  return v;
+}
+function describe(v){
+  const prefix={case:'Closed case. Internal switches and paths hidden.',
+    cutaway:'Cutaway. All four switches visible.',
+    trace:'Trace view. Only the illuminated path is shown; inactive switches hidden.'}[v.view];
+  let result=prefix+' '+(v.source==='off'?'No input or output lamp is lit.':v.source[0].toUpperCase()+v.source.slice(1)+' input; output '+v.lit+' lit.');
+  if(v.route) result+=' '+(v.route.length?'Path '+v.route.join(' → ')+'.':'No active path.');
+  if(v.switches) result+=' Switches '+v.switches.join(', ')+'.';
+  return result;
+}
+const actions=[...sources.map(value=>({type:'source',value})),...views.map(value=>({type:'view',value})),...gates.map((_,value)=>({type:'flip',value}))];
+function step(s,a){
+  if(!valid(s))throw Error('Invalid board');
+  const n={source:s.source,view:s.view,bits:[...s.bits]};
+  if(a.type==='source' && sources.includes(a.value))n.source=a.value;
+  else if(a.type==='view' && views.includes(a.value))n.view=a.value;
+  else if(a.type==='flip' && Number.isInteger(a.value) && a.value>=0 && a.value<4)n.bits[a.value]^=1;
+  else throw Error('Invalid action');
+  return n;
+}
+function states(){
+  return views.flatMap(view=>sources.flatMap(source=>Array.from({length:16},(_,i)=>({view,source,bits:gates.map((_,j)=>(i>>j)&1)}))));
+}
+const key=s=>JSON.stringify(scene(s));
+if(typeof module!=='undefined')module.exports={blank,gates,choices,sources,views,actions,valid,route,scene,describe,step,states,key};
+;return module.exports})();
+const D=(()=>{const module={exports:{}};'use strict';
+const POS={A:[180,112],B:[180,248],C:[365,112],D:[365,248],E:[553,112],F:[553,248]};
+const edge=(a,b,color,width,dash='')=>{const [x,y]=POS[a],[X,Y]=POS[b];return '<path d="M'+(x+22)+' '+y+' C'+(x+85)+' '+y+' '+(X-85)+' '+Y+' '+(X-22)+' '+Y+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'};
+const node=(g,active=false)=>{const [x,y]=POS[g];return '<circle cx="'+x+'" cy="'+y+'" r="21" fill="'+(active?'#eaf6c2':'#304752')+'" stroke="'+(active?'#eaf6c2':'#90aeb3')+'" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="'+(active?'#142c35':'#e9f5ec')+'" font-size="18" font-weight="bold">'+g+'</text>'};
+function draw(v){
+  const a=v.source==='amber',t=v.source==='teal';
+  const light=a?'#ffca68':t?'#8fe8d5':'#8ca1a5';
+  let svg='<rect x="5" y="5" width="630" height="350" rx="22" fill="#142c35" stroke="#617b80" stroke-width="2"/><text x="27" y="38" fill="#b4d4d5" font-size="13" letter-spacing="3">SIGNAL GLASS / '+v.view.toUpperCase()+'</text>';
+  for(const [label,y,on,base] of [['AMBER',112,a,'#ffca68'],['TEAL',248,t,'#8fe8d5']]){
+    svg+='<rect x="23" y="'+(y-20)+'" width="90" height="40" rx="20" fill="'+(on?base:'#293e47')+'" stroke="'+base+'" stroke-width="2"/><text x="68" y="'+(y+5)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="'+(on?'#142c35':'#d3e5e5')+'">'+label+(on?' ●':'')+'</text>';
+  }
+  if(v.view==='case'){
+    svg+='<rect x="137" y="62" width="333" height="236" rx="15" fill="#36545d" stroke="#8ca4a8" stroke-width="3"/><path d="M147 74 L459 74 M147 286 L459 286" stroke="#597781"/><text x="303" y="163" text-anchor="middle" fill="#d8e7df" font-size="21" letter-spacing="2">SEALED CASE</text><text x="303" y="188" text-anchor="middle" fill="#bbd3d5" font-size="13">No internal path visible</text>';
+    for(const x of [153,453])for(const y of [80,280])svg+='<circle cx="'+x+'" cy="'+y+'" r="4" stroke="#a6bec0" fill="#1c363d"/>';
+  }else{
+    if(v.view==='cutaway'){
+      // All links and switches visible in cutaway, including inactive choices.
+      for(const g of ['A','B','C','D'])for(const h of (g==='A'||g==='B'?['C','D']:['E','F']))svg+=edge(g,h,'#54727b',2,'4 6');
+      for(const pair of v.switches){const [g,h]=pair.split('→');svg+=edge(g,h,'#b8d0c5',4);}
+    }
+    for(let i=1;i<v.route.length;i++)svg+=edge(v.route[i-1],v.route[i],light,7);
+    if(v.route.length){const [x,y]=POS[v.route[0]];svg+='<path d="M113 '+y+' H'+(x-22)+'" stroke="'+light+'" stroke-width="7"/>'}
+    for(const g of ['A','B','C','D'])if(v.view==='cutaway'||v.route.includes(g))svg+=node(g,v.route.includes(g));
+    svg+='<text x="320" y="324" fill="#b4d4d5" text-anchor="middle" font-size="13">'+(v.view==='trace'?'ACTIVE PATH ONLY': 'DOTTED = AVAILABLE · PALE = SELECTED · THICK = ACTIVE')+'</text>';
+  }
+  for(const g of ['E','F'])svg+=node(g,v.lit===g)+'<text x="553" y="'+(POS[g][1]+39)+'" fill="#b4d4d5" text-anchor="middle" font-size="12">'+(v.lit===g?'LIT':'OFF')+'</text>';
+  return svg;
+}
+if(typeof module!=='undefined')module.exports={draw};
+;return module.exports})();
+ let state=M.blank(),captured=null;
+const $=id=>document.getElementById(id);
+const radios=[...document.querySelectorAll('input[type=radio]')];
+function render(){
+  const v=M.scene(state),desc=M.describe(v);
+  $('diagram').innerHTML=D.draw(v);
+  $('diagram').setAttribute('aria-label',desc);
+  $('description').textContent=desc;
+  $('captured').textContent=captured?.text??'Capture a description to compare with future views.';
+  const match=captured&&captured.key===M.key(state);
+  const msg=!captured?'No captured description.':match?'MATCH: captured text still describes this visible scene.':'STALE: captured text describes a different visible scene.';
+  if($('result').textContent!==msg)$('result').textContent=msg;
+  $('result').dataset.match=match?'yes':'no';
+  $('clear').disabled=!captured;
+  for(const r of radios)r.checked=state[r.name]===r.value;
+  M.gates.forEach((g,i)=>{$('gate'+i).textContent=g+' → '+M.choices[i][state.bits[i]]});
+}
+function act(a){state=M.step(state,a);render()}
+for(const r of radios)r.addEventListener('change',()=>{if(r.checked)act({type:r.name,value:r.value})});
+M.gates.forEach((g,i)=>$('gate'+i).addEventListener('click',()=>act({type:'flip',value:i})));
+$('capture').addEventListener('click',()=>{captured={key:M.key(state),text:M.describe(M.scene(state))};render()});
+$('clear').addEventListener('click',()=>{captured=null;render();$('capture').focus()});
+$('reset').addEventListener('click',()=>{state=M.blank();render()});
+render();
+
+</script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive Shelf • Workshop catalogue</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#173830;background:#e4ede3;line-height:1.5;--ink:#173830;--muted:#3e5d52;--border:#9db59e;--paper:#fffdf3;--leaf:#234d3e;--warm:#f6e9c8;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:20px clamp(12px,4vw,40px) 40px}header{border-top:7px solid #4f825f;padding:18px 0}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin:7px 0 9px}h2{font-size:1.2rem;margin:0 0 10px}h3{font-size:1rem;margin:0}.eyebrow{text-transform:uppercase;font-weight:800;font-size:.78rem;letter-spacing:.13em;color:var(--muted)}p{margin:7px 0 12px;max-width:72ch}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.metric{border:1px solid var(--border);background:var(--paper);border-radius:12px;padding:12px}.metric strong{font-size:clamp(1.18rem,3vw,1.7rem);display:block}.metric small,.small{font-size:.88rem;color:var(--muted)}.notice{background:var(--warm);border:1px solid #c3a468;border-radius:10px;padding:12px;margin:10px 0 16px}.controls{display:grid;grid-template-columns:minmax(14ch,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:14px}.control{display:flex;flex-direction:column;min-width:0;gap:3px}label{font-size:.85rem;font-weight:750}button,input,select{font:inherit;color:var(--ink);min-height:44px;border:1px solid #67846d;border-radius:8px;background:#fffdf9;padding:7px 10px;max-width:100%}input,select{width:100%}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:hover:not(:disabled){background:#e4f0db}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b46a21;outline-offset:2px}.resultbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 10px}.resultbar p{margin:0}.pagination{display:flex;gap:8px;align-items:center}.pagination span{min-width:5ch;text-align:center}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{background:var(--paper);border:1px solid var(--border);border-radius:11px;min-width:0}.card summary{list-style:none;cursor:pointer;padding:13px;display:grid;gap:5px;min-width:0}.card summary::-webkit-details-marker{display:none}.card summary:after{content:'Details +';font-size:.8rem;color:var(--muted);font-weight:700}.card[open] summary:after{content:'Details −'}.card[open] summary{border-bottom:1px solid var(--border)}.title{font-size:1.05rem;font-weight:750;overflow-wrap:anywhere}.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem}.badge{background:#e1ecd6;border:1px solid #adc5a4;border-radius:20px;padding:2px 8px;color:#284e37}.badge.staged{background:#f1e4ba;border-color:#c9ab61;color:#533a0f}.badge.duplicate{background:#e1e9f0;border-color:#91afbf;color:#1c4859}.details{padding:12px 13px;min-width:0}.details dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;font-size:.9rem}.details dt{font-weight:650}.details dd{margin:0;overflow-wrap:anywhere}.entries{margin:8px 0 12px;padding-left:19px}.entries li{overflow-wrap:anywhere;margin-bottom:4px}.entries code{display:block;font-size:.8rem;color:var(--muted)}.copyline{display:flex;gap:5px;align-items:end;flex-wrap:wrap}.copyline label{width:100%}.copyline input{flex:1;min-width:0;font-size:.8rem}.copyline button{font-size:.82rem}.empty{padding:20px;border:1px dashed var(--border);border-radius:11px;background:var(--paper)}footer{font-size:.88rem;color:var(--muted);margin-top:25px}.archive-info{background:var(--paper);border:1px solid var(--border);padding:14px;margin:17px 0;border-radius:10px}.archive-info summary{cursor:pointer;font-weight:750}.archive-info ul{padding-left:20px}.archive-info li{overflow-wrap:anywhere;margin-bottom:6px}
+@media(max-width:760px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls .query{grid-column:1/-1}.controls .reset{width:100%}.cards{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">Workshop inventory · offline snapshot</div><h1>Archive Shelf</h1><p>Look up a project by title or date, find its exact archived version, and see which local bundle contains it. This index does not open, upload or extract files.</p></header>
+<div class="metrics" aria-label="Snapshot totals">
+<div class="metric"><strong id="versions">120</strong><small>Project versions</small></div>
+<div class="metric"><strong id="slugs">118</strong><small>Distinct projects</small></div>
+<div class="metric"><strong id="files">1,533</strong><small>Verified project files</small></div>
+<div class="metric"><strong id="bundles">7</strong><small>Dated bundles</small></div>
+</div>
+<p class="notice"><strong>Staged is not published.</strong> This snapshot lists archives from <span id="range">Dec 22–28, 2026</span>. Entry paths below are archive filenames, not publicly hosted links. A project can have several separately dated versions.</p>
+<section class="controls" aria-label="Search and filters">
+<div class="control query"><label for="query">Search projects</label><input type="search" id="query" autocomplete="off" placeholder="Try frog, stamp, lantern…"></div>
+<div class="control"><label for="date">Archive date</label><select id="date"><option value="">All dates</option></select></div>
+<div class="control"><label for="entry">Entry files</label><select id="entry"><option value="all">All projects</option><option value="entry">Has entry file</option><option value="source">No entry file</option></select></div>
+<div class="control"><label for="sort">Sort</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option><option value="files">Most files</option></select></div>
+<button id="reset" class="reset">Reset filters</button>
+</section>
+<section aria-labelledby="results-title">
+<div class="resultbar"><div><h2 id="results-title">Projects</h2><p class="small" id="result" role="status" aria-live="polite"></p></div>
+<div class="pagination"><button id="prev" aria-label="Previous result page">←</button><span id="page">1 / 1</span><button id="next" aria-label="Next result page">→</button></div></div>
+<div id="cards" class="cards"></div><p id="empty" class="empty" hidden>No projects match. Try fewer words or change the date or entry filter.</p>
+</section>
+<details class="archive-info"><summary>Archive verification details</summary><p class="small">Known bundle digests and declared file hashes were checked before this snapshot was generated. The oldest bundle has declared member hashes but no earlier whole-archive digest. This page does not recheck the ZIPs itself.</p><ul id="archives"></ul></details>
+<footer>Use the exact project ID from each detail panel with the local recovery command in the Archive Shelf README. The page is read-only, uses no network, and contains no archived file content or private messages.</footer>
+</main>
+<script>
+/* @MODEL@ */
+/* @CATALOG@ */
+/* @UI@ */
+</script>
+</body></html>

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Bookmark That Moved</title>
+<style>
+:root{color-scheme:light;--ink:#233b3b;--paper:#f5edda;--panel:#fffaf0;--green:#377268;--gold:#a76422;--line:#9caf9c}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 16px 48px}h1{font:600 clamp(2.3rem,6vw,4.2rem)/1.02 Georgia,serif;margin:12px 0}h2{margin:0 0 10px;font-size:1.3rem}.eyebrow{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:800}.intro{max-width:65ch}.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px;margin:16px 0}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}label{display:block;font-weight:700;margin:8px 0}textarea,select,button{font:inherit;color:var(--ink);border:1px solid var(--green);border-radius:8px;background:#fffdf7;padding:9px;min-height:44px;width:100%}textarea{resize:vertical;min-height:135px;line-height:1.5}button{width:auto;cursor:pointer;font-weight:650}button.primary{background:var(--green);color:white}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}.row select{width:auto;max-width:100%}blockquote{border-left:3px solid var(--gold);margin:12px 0;padding-left:12px;overflow-wrap:anywhere}.status{font-weight:750}.candidate{margin:10px 0;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.candidate strong{display:block}mark{background:#f7da89;color:var(--ink)}.muted{color:#45645d}small{color:#45645d}button:disabled{opacity:.45;cursor:default}.tag{font-size:.8rem;font-weight:700;padding:3px 7px;border:1px solid var(--green);border-radius:999px;display:inline-block}
+</style><main><div class="eyebrow">Dotty's local text desk</div><h1>The Bookmark That Moved</h1><p class="intro">A page number is not the same as a passage. Save the words around a place, then see what happens when the document is edited. This desk shows where the exact quotation reappears and refuses to choose silently when evidence is ambiguous.</p>
+<section class="panel"><h2>Try an example</h2><label for="demo">Six revision cases</label><div class="row"><select id="demo"></select><button id="loadDemo">Load example</button></div><p id="demoNote" class="muted"></p></section>
+<div class="split"><section class="panel"><h2>1 · Mark the original</h2><label for="old">Original text</label><textarea id="old" rows="8" maxlength="200000"></textarea><p class="muted">Select the passage in the field, then Capture. Keyboard text selection works too.</p><div class="row"><button class="primary" id="capture">Capture selected passage</button><button id="selectAll">Select all original text</button></div><p id="captureStatus" role="status"></p><blockquote id="quote"></blockquote><details><summary>Anchor JSON (local transfer)</summary><label for="json">Saved quote and surrounding context</label><textarea id="json" rows="7"></textarea><button id="import">Load JSON as anchor</button><p><small>Text only. Nothing is saved to a server or clipboard automatically. This JSON contains the selected words and nearby context; share it only if you mean to.</small></p></details></section>
+<section class="panel"><h2>2 · Find it after revision</h2><label for="revised">Revised text</label><textarea id="revised" rows="8" maxlength="200000"></textarea><div class="row"><button class="primary" id="resolve">Find exact passage</button><button id="jump" disabled>Select suggested match</button></div><p class="status" id="status" role="status"></p><div id="matches"></div><p id="note" class="muted"></p></section></div>
+<section class="panel"><h2>How this works</h2><p>Each anchor contains your exact text, up to 24 Unicode code points before and after, and whether each short context reached a document edge. All exact valid occurrences are counted, including overlaps. One exact occurrence is a candidate, not proof it refers to the same thing. For duplicates, the desk suggests only a uniquely complete match of both contexts and the edge conditions. Partial scores are visible but never silently break ties. Zero quote matches requires a new selection. The original numerical offset is deliberately not used to break ties.</p><p>Matching is literal, including case, spacing and Unicode normalization. No fuzzy correction. Unicode positions shown are code-point positions, not grapheme-cluster counts. The jump uses the original browser UTF-16 offsets. Limit 200,000 UTF-16 code units / selected quote 1,000 code points. At most 40 candidates displayed; all counted. Everything runs in the page, no network and no automatic persistence.</p></section></main>
+<script>(function(root){
+"use strict";
+const CTX=24, MAX=200000, QUOTE=1000, DISPLAY=40;
+function inspect(s){if(typeof s!=="string"||s.length>MAX)throw Error("Text must be at most 200,000 UTF-16 code units.");let chars=Array.from(s),offsets=[0];for(const ch of chars)offsets.push(offsets.at(-1)+ch.length);return {s,chars,offsets,map:new Map(offsets.map((v,i)=>[v,i]))};}
+function create(text,start,end){
+ let d=inspect(text),a=d.map.get(start),b=d.map.get(end);
+ if(a===undefined||b===undefined||b<=a||b-a>QUOTE||!text.slice(start,end).trim())throw Error("Select 1–1,000 nonblank Unicode characters without splitting a character.");
+ return {version:1,quote:d.chars.slice(a,b).join(""),before:d.chars.slice(Math.max(0,a-CTX),a).join(""),after:d.chars.slice(b,b+CTX).join(""),startBoundary:a<CTX,endBoundary:d.chars.length-b<CTX};
+}
+function valid(a){
+ if(!a||a.version!==1||typeof a.quote!=="string"||!a.quote.trim()||Array.from(a.quote).length>QUOTE||typeof a.before!=="string"||Array.from(a.before).length>CTX||typeof a.after!=="string"||Array.from(a.after).length>CTX||typeof a.startBoundary!=="boolean"||typeof a.endBoundary!=="boolean")throw Error("Invalid version-1 anchor.");
+ if(a.startBoundary!==(Array.from(a.before).length<CTX)||a.endBoundary!==(Array.from(a.after).length<CTX))throw Error("Anchor boundary flags do not match context lengths.");
+ return {version:1,quote:a.quote,before:a.before,after:a.after,startBoundary:a.startBoundary,endBoundary:a.endBoundary};
+}
+function resolve(text,anchor){
+ const a=valid(anchor),d=inspect(text),pre=Array.from(a.before),post=Array.from(a.after);
+ let results=[],count=0,fullCount=0,only=null,fullMatch=null;
+ for(let j=text.indexOf(a.quote);j>=0;j=text.indexOf(a.quote,j+1)){
+  let i=d.map.get(j),end=j+a.quote.length,k=d.map.get(end);
+  if(i===undefined||k===undefined)continue;
+  let left=0,right=0;
+  while(left<pre.length&&i-left>0&&pre[pre.length-1-left]===d.chars[i-1-left])left++;
+  while(right<post.length&&k+right<d.chars.length&&post[right]===d.chars[k+right])right++;
+  let full=left===pre.length&&right===post.length&&(!a.startBoundary||i===pre.length)&&(!a.endBoundary||d.chars.length-k===post.length);
+  let item={start:j,end,position:i,before:left,after:right,full,preview:d.chars.slice(Math.max(0,i-25),Math.min(d.chars.length,k+25)).join("")};
+  count++;only=item;if(full){fullCount++;fullMatch=item;}
+  if(results.length<DISPLAY)results.push(item);
+ }
+ const status=count===0?"missing":count===1?"unique":fullCount===1?"context":"ambiguous";
+ const suggested=status==="unique"?only:status==="context"?fullMatch:null;
+ if(suggested&&!results.some(r=>r.start===suggested.start)){results[results.length-1]=suggested;}
+ return {status,count,fullCount,results,suggested};
+}
+const api={create,valid,resolve,CTX,MAX,QUOTE,DISPLAY};if(typeof module!=="undefined")module.exports=api;else root.QuoteAnchor=api;
+})(globalThis);
+</script><script>const DEMOS=[
+ {"name":"Inserted prelude","original":"At the ferry office, the old bell rang twice. Mina found a yellow ticket beneath the cup. The small shell waited for her at the west gate.","quote":"a yellow ticket beneath the cup","revised":"A new line was added at dawn. At the ferry office, the old bell rang twice. Mina found a yellow ticket beneath the cup. The small shell waited for her at the west gate.","status":"unique"},
+ {"name":"Same words in two places","original":"The sign over the green counter says please wait here until the clerk opens the window. Rain dots the roof.","quote":"please wait here","revised":"The sign over the red counter says please wait here until the ferry arrives at the dock. The sign over the green counter says please wait here until the clerk opens the window. Rain dots the roof.","status":"context"},
+ {"name":"Identical local context","original":"First slip: the sign over the green counter says please wait here until the clerk opens the window. Rain dots the roof.","quote":"please wait here","revised":"First slip: the sign over the green counter says please wait here until the clerk opens the window. Rain dots the roof. Second slip: the sign over the green counter says please wait here until the clerk opens the window. Rain dots the roof.","status":"ambiguous"},
+ {"name":"Quote rewritten","original":"Inside the kettle, the last drop of rain was still warm. The clerk closed the gate.","quote":"the last drop of rain","revised":"Inside the kettle, the remaining raindrop was still warm. The clerk closed the gate.","status":"missing"},
+ {"name":"Changed context, same repeated text","original":"The blue door was open. Mina waited at the landing for the ferry. A gull crossed the sky.","quote":"Mina waited","revised":"The red door was closed. Mina waited by the gate. A gull slept. The green door opened. Mina waited on the bridge. A moth crossed the sky.","status":"ambiguous"},
+ {"name":"Unicode and a moved bookmark","original":"Morning 🌿. At the gate, 🐌 took the little ticket. A note read café.","quote":"🐌 took the little ticket","revised":"An extra 🌧️ line. Morning 🌿. At the gate, 🐌 took the little ticket. A note read café.","status":"unique"}
+]
+;</script><script>"use strict";const $=id=>document.getElementById(id), M=QuoteAnchor;
+let anchor=null,result=null,currentRevised=null;
+$("demo").innerHTML=DEMOS.map((d,i)=>'<option value="'+i+'">'+d.name+'</option>').join("");
+function invalidate() {result=null;currentRevised=null;$("jump").disabled=true;$("matches").replaceChildren();$("status").textContent="Find the passage when ready.";$("note").textContent="";}
+function save(a,label){anchor=a;$("quote").textContent=a.quote;$("json").value=JSON.stringify(a,null,2);$("captureStatus").textContent=label;invalidate();}
+function capture(){try{let e=$("old");save(M.create(e.value,e.selectionStart,e.selectionEnd),"Selected passage anchored.");}catch(e){$("captureStatus").textContent=e.message+" Previous anchor unchanged.";}}
+function jump(v){
+ if($("revised").value!==currentRevised){invalidate();$("status").textContent="Revised text changed. Run Find again.";return;}
+ let e=$("revised");e.focus();e.setSelectionRange(v.start,v.end);$("note").textContent="Selected candidate at character "+v.position+". Inspect the text before relying on it.";
+}
+function resolve(){
+ invalidate();if(!anchor){$("status").textContent="Capture or load an anchor first.";return;}
+ try{currentRevised=$("revised").value;result=M.resolve(currentRevised,anchor);}
+ catch(e){$("status").textContent=e.message;return;}
+ const r=result;
+ $("status").textContent=({unique:"One exact occurrence. Review before treating it as the same passage.",context:"Multiple occurrences; exactly one complete context match. Review it.",ambiguous:"Ambiguous: no unique complete context match. Choose manually.",missing:"No exact occurrence. Revise or capture a new anchor."})[r.status];
+ $("note").textContent=r.count+" exact occurrences; "+r.fullCount+" complete context matches."+(r.count>r.results.length?" Showing "+r.results.length+" candidates, including any suggestion.":"");
+ $("jump").disabled=!r.suggested;
+ for(const c of r.results){
+  let div=document.createElement("div");div.className="candidate";
+  let h=document.createElement("strong");h.textContent="Character "+c.position+" · context "+c.before+" before / "+c.after+" after"+(c.full?" · complete":"")+(r.suggested?.start===c.start?" · suggested":"");div.append(h);
+  let prev=document.createElement("p");prev.textContent=c.preview;div.append(prev);
+  let b=document.createElement("button");b.textContent="Select this occurrence";b.setAttribute("aria-label","Select occurrence at character "+c.position);b.addEventListener("click",()=>jump(c));div.append(b);$("matches").append(div);
+ }
+}
+function demo(){
+ let d=DEMOS[Number($("demo").value)],e=$("old");e.value=d.original;$("revised").value=d.revised;
+ let i=d.original.indexOf(d.quote);e.setSelectionRange(i,i+d.quote.length);save(M.create(d.original,i,i+d.quote.length),"Example anchor captured.");
+ $("demoNote").textContent=d.name+" · original selection and revision are editable.";
+ resolve();
+}
+$("capture").addEventListener("click",capture);
+$("selectAll").addEventListener("click",()=>{$("old").focus();$("old").select();});
+$("import").addEventListener("click",()=>{try{if($("json").value.length>12000)throw Error("Anchor JSON is too large.");save(M.valid(JSON.parse($("json").value)),"JSON anchor loaded.");}catch(e){$("captureStatus").textContent="Invalid anchor JSON. Previous anchor unchanged.";}}); 
+$("resolve").addEventListener("click",resolve);
+$("jump").addEventListener("click",()=>{if(result?.suggested)jump(result.suggested);});
+$("revised").addEventListener("input",invalidate);
+$("loadDemo").addEventListener("click",demo);$("demo").addEventListener("change",demo);
+$("demo").value="0";demo();
+</script></html>

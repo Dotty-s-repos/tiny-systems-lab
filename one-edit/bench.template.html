@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Edit · Tadpole Tailor</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#2e4140;background:#eaf0e3}*{box-sizing:border-box}body{margin:0}main{max-width:1020px;margin:auto;padding:clamp(14px,4vw,40px)}header{margin-bottom:18px}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:.2em 0}h2{font-size:1.25rem;margin:0 0 .6rem}p{margin:.6em 0}
+.eyebrow{font-size:.76rem;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:#527268}.subtle{color:#52665d}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.panel{background:#fffbef;border:1px solid #a8b6a0;border-radius:12px;padding:clamp(12px,3vw,22px)}svg{width:100%;height:auto;display:block;background:#d9e9df;border-radius:9px;border:1px solid #91a99a}
+.controls{display:grid;gap:12px}label,legend{font-weight:700}fieldset{border:1px solid #a8b6a0;border-radius:7px;padding:8px}input[type=range]{width:100%;min-height:44px;accent-color:#356e62}button{background:#f8f2dd;color:#304a42;border:1px solid #779389;border-radius:7px;min-height:46px;font:inherit;padding:9px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#426d62;color:#fffdf5;border-color:#314d46}button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible{outline:3px solid #936234;outline-offset:3px}.buttons{display:flex;flex-wrap:wrap;gap:8px}
+#status{padding:12px;border-left:4px solid #407262;background:#e5eee1;min-height:48px}#draft{font-weight:650;color:#66532c}#state{font-weight:650}
+.history{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.history ol{padding-left:1.35rem;margin:.3rem 0}.history li{margin:.45em 0;font-size:.92rem}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.history{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><div class="eyebrow">Independent undo test bench</div><h1>Tadpole Tailor</h1><p class="subtle">Edit a tiny creature. One drag or held adjustment key should become one history entry, not dozens.</p></header>
+<div class="layout">
+<section class="panel"><h2>Creature preview</h2><svg id="creature" viewBox="0 0 320 220" role="img" aria-label="Mint tadpole with bulk radius 26, no cap">
+<rect width="320" height="220" fill="#d9e9df"/><path d="M10 173Q70 181 127 173T310 173" fill="none" stroke="#b4d0bd" stroke-width="2"/><ellipse cx="162" cy="176" rx="96" ry="15" fill="#adc9b7"/>
+<path id="tail" d="M126 132Q91 143 53 123Q33 113 24 127Q22 156 78 159L132 148" fill="#6aab8e" stroke="#426e63" stroke-width="3"/>
+<ellipse id="body" cx="177" cy="128" rx="54" ry="26" fill="#6aab8e" stroke="#426e63" stroke-width="3"/><ellipse id="belly" cx="182" cy="143" rx="28" ry="9" fill="#e0e7b3"/>
+<circle id="eyeLeft" cx="190" cy="105" r="15" fill="#6aab8e" stroke="#426e63" stroke-width="2"/><circle id="eyeRight" cx="218" cy="108" r="14" fill="#6aab8e" stroke="#426e63" stroke-width="2"/>
+<circle cx="193" cy="105" r="7" fill="#fff5d7"/><circle cx="221" cy="108" r="7" fill="#fff5d7"/><circle cx="197" cy="106" r="3.5" fill="#2c4340"/><circle cx="225" cy="109" r="3.5" fill="#2c4340"/>
+<path d="M208 128Q218 134 231 126" fill="none" stroke="#426e63" stroke-width="2.5" stroke-linecap="round"/>
+<g id="cap" visibility="hidden"><path d="M172 93Q183 71 215 80L237 94Q203 99 172 93Z" fill="#e4bd69" stroke="#846c42" stroke-width="2"/><path d="M170 94Q198 102 238 94" fill="none" stroke="#846c42" stroke-width="4" stroke-linecap="round"/><circle cx="202" cy="79" r="5" fill="#d98a6e"/></g>
+</svg><p id="state">Mint · bulk 26 · no cap</p><p id="draft">No gesture in progress.</p></section>
+<section class="panel"><h2>Edit</h2><div class="controls">
+<label for="bulk">Bulk radius: <output id="bulkValue" for="bulk">26</output></label><input id="bulk" type="range" min="18" max="38" step="1" value="26">
+<fieldset><legend>Color</legend><div class="buttons"><button type="button" id="mint" aria-pressed="true">Mint</button><button type="button" id="coral" aria-pressed="false">Coral</button><button type="button" id="lilac" aria-pressed="false">Lilac</button></div></fieldset>
+<div class="buttons"><button id="capToggle" type="button" aria-pressed="false">Cap</button></div>
+<div class="buttons"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button><button id="reset" type="button">Reset</button></div></div>
+<p id="status" role="status" aria-live="polite">Ready.</p><p class="subtle">Try changing color, then dragging the radius. Undo should restore the radius first and the color second. Press Escape during a slider gesture to cancel it; leaving the slider commits the edit.</p></section>
+</div>
+<section class="panel" style="margin-top:18px"><h2>History</h2><p class="subtle">Top of each list is the next edit to undo or redo. Unchanged gestures do not create records or discard redo.</p><div class="history"><div><h3 id="undoCount">Undo (0)</h3><ol id="past"></ol></div><div><h3 id="redoCount">Redo (0)</h3><ol id="future"></ol></div></div></section>
+<p class="subtle">Offline original example with native form controls. No game score, accounts, sound or external requests.</p></main>
+<script>__JOURNAL__
+__ADAPTER__
+__UI__</script></body></html>

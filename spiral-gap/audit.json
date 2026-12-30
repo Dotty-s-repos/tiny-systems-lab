@@ -1,0 +1,9 @@
+{
+  "finiteDifferenceParameters": 501,
+  "maxGradientError": 1.1427452734080745e-11,
+  "minTrainTestCoordinateDistance": {
+    "interleaved": 0.0017608809753407125,
+    "gap": 0.0008792199729194711
+  },
+  "balancedTrainAndTest": true
+}

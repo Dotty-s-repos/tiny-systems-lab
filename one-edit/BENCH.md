@@ -1,0 +1,7 @@
+# Tadpole Tailor
+
+Open `bench.html` in a browser. This small silent original creature editor is the visual acceptance bench for One Edit, not a copy of or patch to Village Spore. Change Mint/Coral/Lilac, add a cap, and change bulk with the native slider. Each committed drag or held adjustment key is one history entry. The live prototype shows readable creature state, draft baseline, explicit Undo/Redo messages and both history stacks. Undo a radius edit before the palette edit; redo or branch after undo. Drag away and back to the initial radius to check unchanged gestures. Escape cancels an active slider gesture; blur commits. Native buttons use their own keyboard behavior.
+
+Build with `python build_bench.py`. The exact journal and range adapter source are embedded unchanged in the 13,245-byte self-contained page. Run `node bench-check.cjs` to execute the exact page script in a mock DOM: 369 view/state/history checks, including pointer drag, keyboard repeat / Escape, independent cap and palette undo, preserving redo on no-op, truncating redo only after changed edits, and explicit empty-history status. `node check.cjs` exercises the original independently verified model and adapter. All four prior source files remain unchanged. Rebuilding the page is deterministic. No audio, external URLs, network, storage or libraries.
+
+Actual desktop Chrome, pointer/touch event ordering and screen-reader verification remain pending until supported preview/publication; synthetic events are not actual browser behavior.

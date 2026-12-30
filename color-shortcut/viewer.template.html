@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Color Shortcut</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#f0eee1;background:#172934;color-scheme:dark}*{box-sizing:border-box}body{margin:0}
+main{max-width:1050px;padding:clamp(14px,4vw,42px);margin:auto}.eyebrow{font-size:.76rem;letter-spacing:.14em;color:#9dd9ca;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:.2em 0}h2{font-size:1.35rem;margin:0 0 .7rem}h3{margin:0 0 .35rem;font-size:1.1rem}
+p{margin:.6rem 0}.muted{color:#bad0d1}.panel{background:#243c47;border:1px solid #55717b;border-radius:14px;padding:clamp(12px,3vw,24px);margin:20px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}label{display:block;font-weight:600}select,button{font:inherit;border:1px solid #759997;border-radius:7px;padding:9px 12px;min-height:46px;background:#1a3039;color:#ffffee}select{width:100%}button{cursor:pointer}button:hover{background:#34515a}button:focus-visible,select:focus-visible{outline:3px solid #f1d594;outline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tag{font-weight:650;color:#f5dda0}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{background:#1a2d36;border:1px solid #55717b;border-radius:8px;padding:14px;min-width:0}.pixels{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;width:min(100%,192px);aspect-ratio:1;margin:.5rem auto 1rem;border:1px solid #577078;padding:2px;background:#213942}.pixel{background:#13242d;min-width:0}.pixel[data-tone="0"]{background:#ef9592}.pixel[data-tone="1"]{background:#a8dac1}
+.pred{min-height:65px;border-top:1px solid #49626c;padding:8px 0}.name{font-size:.8rem;color:#bfd1cf;font-weight:600}.good{color:#b9edc6}.bad{color:#ffc4ab}.confidence{font-size:.85rem;color:#c9d8d6}.label{font-weight:750}.result{font-size:.95rem}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}thead{font-size:.85rem}th,td{padding:6px 4px;border-bottom:1px solid #526e77}th:first-child{text-align:left}tfoot th{font-size:.85rem}
+.note{padding-left:12px;border-left:3px solid #e9c183}summary{cursor:pointer;font-weight:700}
+@media(max-width:550px){.comparison{grid-template-columns:1fr}.card{display:grid;grid-template-columns:minmax(100px,1fr) minmax(110px,1.2fr);gap:8px}.card h3,.card .result{grid-column:1/-1}.pixels{grid-column:1;grid-row:2/4;margin:0;width:100%}.pred{grid-column:2;min-height:0}.pred:first-of-type{grid-row:2}.pred:last-of-type{grid-row:3}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:340px){.card{display:block}.pixels{max-width:180px;margin:auto}}
+</style></head><body><main>
+<div class="eyebrow">Tiny neural laboratory / live seed-zero inference</div><h1>The Color Shortcut</h1>
+<p class="muted">Two neural networks see the same bar. One learned its color; the other learned enough about orientation to survive a color swap.</p>
+<section class="panel" aria-labelledby="lab"><h2 id="lab">Change only one thing</h2><div class="controls">
+<label for="x">Center X<select id="x">__X__</select></label><label for="y">Center Y<select id="y">__Y__</select></label>
+<label for="length">Length<select id="length">__LEN__</select></label><label for="thickness">Thickness<select id="thickness">__THICK__</select></label>
+<label for="shape">Orientation<select id="shape"><option value="0">Horizontal</option><option value="1">Vertical</option></select></label>
+<label for="color">Foreground<select id="color"><option value="0">Coral</option><option value="1">Mint</option></select></label>
+</div><div class="actions"><button id="switch" type="button">Swap color</button><button id="next" type="button">Next held-out geometry</button><button id="reset" type="button">Reset</button></div>
+<p id="membership" class="tag"></p>
+<div class="comparison" role="status" aria-live="polite">
+<div class="card"><h3 id="heading0">Current</h3><div id="grid0" class="pixels" role="img"></div><div class="pred"><div class="name">Color-correlated training</div><div id="matched0" class="label"></div><div id="matchedConfidence0" class="confidence"></div></div><div class="pred"><div class="name">Balanced colors</div><div id="balanced0" class="label"></div><div id="balancedConfidence0" class="confidence"></div></div><div class="result" id="status0"></div></div>
+<div class="card"><h3 id="heading1">Opposite</h3><div id="grid1" class="pixels" role="img"></div><div class="pred"><div class="name">Color-correlated training</div><div id="matched1" class="label"></div><div id="matchedConfidence1" class="confidence"></div></div><div class="pred"><div class="name">Balanced colors</div><div id="balanced1" class="label"></div><div id="balancedConfidence1" class="confidence"></div></div><div class="result" id="status1"></div></div></div>
+<p class="note" id="outcome"></p><p class="muted">These predictions are computed with the saved network weights each time. Confidence means softmax output, not a calibrated probability of correctness.</p></section>
+<section class="panel"><h2>Five paired seeds, all held-out shapes</h2>
+<table><thead><tr><th scope="col">Evaluation</th><th scope="col">Correlated</th><th scope="col">Balanced</th></tr></thead><tbody id="aggregate"></tbody></table>
+<p>On swapped colors, the correlated models were wrong in every case, despite an average confidence of <strong id="wrongConfidence"></strong>. The balanced models classified every swapped example correctly.</p>
+<p class="muted">Counts are model/example pairs on the same 54 held-out geometry tuples across five seeds; not independent images or a natural-image test.</p>
+<details><summary>Training setup and limits</summary><p>12×12 pixels, two binary color channels; both orientations have the same foreground area. A 288→16→2 ReLU network (4,658 parameters) trained on 162 geometry tuples, with 54 held out. Each condition used 648 rows and 300 full-batch Adam updates per seed. Correlated training repeats each of 324 distinct images twice; balanced training has both colors, so 648 distinct images. The extra unique counterfactuals are the treatment. The displayed coral and mint hues identify the input channels, not physical color measurements.</p><p>Results do not establish anything about image classes, geometry, colors, or data sources outside this experiment. The interactive section evaluates only the two seed-zero models; the table aggregates all five paired seeds.</p></details></section>
+<footer class="muted">Original synthetic data and model weights · offline, silent, no storage or network requests.</footer>
+<noscript>Enable local JavaScript for actual-weight predictions. The report contains the numerical results.</noscript></main>
+<script type="application/json" id="weights">__WEIGHTS__</script><script type="application/json" id="report">__REPORT__</script><script>__INFERENCE__
+__UI__</script></body></html>

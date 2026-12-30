@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pocket Recall</title><style>
+:root{color-scheme:light;--ink:#213d39;--muted:#48635d;--paper:#fffdf4;--line:#c8d9ca;--accent:#146957}*{box-sizing:border-box}body{margin:0;background:#e6efe2;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(12px,3vw,32px)}header{margin-bottom:1rem}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin:0}h2{font-size:1.15rem;margin:0 0 8px}p{margin:.5em 0}small,.sub{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);padding:16px;border-radius:16px}.stack{display:grid;gap:12px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,input{font:inherit}button{border:1px solid #689083;padding:9px 13px;border-radius:10px;background:white;color:var(--ink);cursor:pointer;min-height:44px}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c06c19;outline-offset:3px}form{display:flex;gap:8px;margin:8px 0}input{border:1px solid #689083;border-radius:10px;padding:10px;min-width:0;flex:1;background:white;color:var(--ink)}#conversation{height: min(46vh,375px);min-height:200px;overflow:auto;padding:4px 3px 8px}article{margin:8px 0;background:#e2efdf;border-radius:12px;padding:10px;overflow-wrap:anywhere;white-space:pre-wrap}article.user{background:#e4eaf7;margin-left:12%}article.bot{margin-right:8%}article strong{display:block;font-size:.8rem;color:var(--muted)}.facts,.revisions{display:grid;gap:6px;list-style:none;padding:0;margin:7px 0;max-height:260px;overflow:auto}.facts li,.revisions li{padding:7px 9px;border-left:3px solid var(--line);overflow-wrap:anywhere}.facts li.focused{border-color:var(--accent);background:#e1efdf}.missing{color:#75573f}code{font-size:.9em;overflow-wrap:anywhere}details{margin-top:8px}#reset-panel{margin-top:12px;padding:10px;border:1px solid #b88e5d;border-radius:10px}#reset-panel[hidden]{display:none}#status{margin:0;color:var(--muted);font-size:.9rem}@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:12px}.card{padding:12px}#conversation{height:280px}}@media(max-width:340px){form{flex-wrap:wrap}input{flex-basis:100%}}
+</style></head><body><main><header><p class="sub">FIELD NOTES · NO NETWORK</p><h1>Pocket Recall</h1><p>A tiny notebook that knows exactly what you tell it, and nothing more. <strong>Not an LLM.</strong> Everything stays in this tab until reset or reload.</p></header><div class="grid"><section class="card"><h2>Conversation</h2><div id="conversation" role="log" aria-live="polite" aria-relevant="additions"></div><label for="command">Notebook command</label><form id="form"><input id="command" maxlength="500" autocomplete="off" spellcheck="false" placeholder="remember lantern = amber"><button class="primary" id="send" type="submit">Send</button></form><p id="status" role="status"></p><div class="bar"><button id="example" type="button">Try example</button><button id="help" type="button">Help</button><button id="summary" type="button">Summary</button><button id="undo" type="button">Undo edit</button><button id="reset" type="button">Reset session</button></div><div id="reset-panel" hidden><p>Erase all facts and this conversation? This reset cannot be undone.</p><div class="bar"><button id="cancel" type="button">Keep session</button><button id="confirm" class="primary" type="button">Erase session</button></div></div><details><summary>Command examples</summary><p><code>remember lantern = amber</code><br><code>remember moth = silver</code><br><code>summary</code><br><code>change #2 to lilac</code><br><code>what is it?</code><br><code>history moth</code><br><code>find amber</code><br><code>forget moth</code><br><code>undo</code><br><code>repeat</code></p><small>Use short subjects and values. A conflict requires an explicit correction, not another remember command.</small></details></section><aside class="stack"><section class="card"><h2>Current facts <small id="count"></small></h2><p id="focus" class="sub"></p><ul id="facts" class="facts"></ul></section><section class="card"><h2>Last numbered list</h2><p class="sub">#numbers stay anchored until the next summary or find. A forgotten row is not replaced.</p><ol id="references" class="facts"></ol></section><section class="card"><h2>Edit history <small id="edit-count"></small></h2><p class="sub">Undo removes the latest edit. Not an append-only audit.</p><ol id="edits" class="revisions"></ol></section></aside></div></main><script>
+const PocketRecall = (() => {const module={exports:{}};
+'use strict';
+// Pocket Recall: a small deterministic conversational notebook.
+// It deliberately declines unsupported requests rather than invent a fact.
+function initial(){return {events:[],focus:[],listRefs:[],lastAnswer:null}}
+const norm=s=>String(s).trim().replace(/\s+/g,' ').toLowerCase();
+const clean=s=>String(s).trim().replace(/\s+/g,' ');
+const valid=s=>s.length>0&&s.length<=80&&!/[;\n\r]/.test(s);
+function active(events){
+ const facts=new Map();
+ for(const e of events){if(e.op==='set')facts.set(e.key,{key:e.key,label:e.label,value:e.value,revision:e.revision});else if(e.op==='remove')facts.delete(e.key)}
+ return facts;
+}
+function event(state,op,key,label,value){
+ const e={op,key,label,value,revision:state.events.length+1};
+ return {...state,events:[...state.events,e]};
+}
+function response(state,text,focus=state.focus,kind='answer'){
+ const result={text,kind,focus:[...focus]};
+ return {state:{...state,focus:[...focus],lastAnswer:result},result};
+}
+function list(state,keys,heading='Here are the current facts:'){
+ const facts=active(state.events);
+ const present=keys.map(k=>facts.get(k)).filter(Boolean);
+ if(!present.length)return response({...state,listRefs:[]},'I have no matching facts. Add one with: remember <subject> = <value>.',[],'empty');
+ return response({...state,listRefs:present.map(f=>f.key)},heading+'\n'+present.map((f,i)=>`${i+1}. ${f.label} = ${f.value}`).join('\n'),present.map(f=>f.key));
+}
+function resolve(state,raw){
+ const s=norm(raw),facts=active(state.events);
+ if(/^#\d+$/.test(s)){let n=Number(s.slice(1));return state.listRefs[n-1]??null}
+ if(s==='that'||s==='it'||s==='last'){
+  const missing=state.focus.filter(k=>facts.has(k));
+  return missing.length===1?missing[0]:null;
+ }
+ return s;
+}
+function transact(state,input){
+ if(typeof input!=='string'||input.length>500||/[\r\n]/.test(input))return response(state,'Please use one short notebook command.',state.focus,'unsupported');
+ const raw=input.trim();let m;
+ if(!raw)return response(state,'Try: remember lantern = amber, what is lantern?, summary, change #1 to blue, history lantern.',state.focus,'help');
+ if(/^help[?.!]?$/i.test(raw))return response(state,'Commands: remember SUBJECT = VALUE · what is SUBJECT? · summary · find WORD · change SUBJECT or #NUMBER to VALUE · forget SUBJECT · history SUBJECT · undo · repeat.',state.focus,'help');
+ if(/^repeat[?.!]?$/i.test(raw))return state.lastAnswer?response(state,state.lastAnswer.text,state.lastAnswer.focus,state.lastAnswer.kind):response(state,'Nothing to repeat yet.',[],'empty');
+ if(/^summary[?.!]?$/i.test(raw)||/^what do you remember[?]?$/i.test(raw))return list(state,[...active(state.events).keys()]);
+ if(/^undo[?.!]?$/i.test(raw)){
+  if(!state.events.length)return response(state,'There is nothing to undo.',[],'empty');
+  const before=active(state.events),events=state.events.slice(0,-1),after=active(events);
+  const last=state.events.at(-1);const updated=after.get(last.key);
+  const text=updated?`Undid the last edit. ${updated.label} = ${updated.value}.`:`Undid the last edit. ${before.get(last.key)?.label??last.label} is no longer remembered.`;
+  return response({...state,events},text,updated?[last.key]:[],'edited');
+ }
+ if((m=raw.match(/^remember\s+(.+?)\s*=\s*(.+)$/i))){
+  const label=clean(m[1]),value=clean(m[2]),key=norm(label);
+  if(!valid(label)||!valid(value)||/^#\d+$/.test(key)||['it','that','last'].includes(key))return response(state,'Use a specific short subject and value.',state.focus,'unsupported');
+  const existing=active(state.events).get(key);
+  if(existing&&existing.value===value)return response(state,`Already remembered: ${existing.label} = ${value}.`,[key]);
+  if(existing)return response(state,`${existing.label} is already ${existing.value}. Say "change ${existing.label} to ${value}" to replace it.`,[key],'conflict');
+  if(state.events.length>=512)return response(state,'The notebook has reached its 512-edit limit. Undo an edit before adding more.',state.focus,'limit');
+  return response(event(state,'set',key,label,value),`Remembered: ${label} = ${value}.`,[key],'edited');
+ }
+ if((m=raw.match(/^(?:change|correct)\s+(.+?)\s+to\s+(.+)$/i))){
+  const key=resolve(state,m[1]),value=clean(m[2]),old=active(state.events).get(key);
+  if(!key||!old)return response(state,'Which known subject do you mean? Use its name or a numbered fact from the last list.',state.focus,'clarify');
+  if(!valid(value))return response(state,'Use a short nonempty value.',state.focus,'unsupported');
+  if(old.value===value)return response(state,`Already remembered: ${old.label} = ${value}.`,[key]);
+  if(state.events.length>=512)return response(state,'The notebook has reached its edit limit. Undo an edit first.',state.focus,'limit');
+  return response(event(state,'set',key,old.label,value),`Changed ${old.label} from ${old.value} to ${value}.`,[key],'edited');
+ }
+ if((m=raw.match(/^forget\s+(.+?)$/i))){
+  const key=resolve(state,m[1]),old=active(state.events).get(key);
+  if(!old)return response(state,'I do not know which remembered fact to forget. Use its exact name or a numbered fact.',state.focus,'clarify');
+  if(state.events.length>=512)return response(state,'The notebook has reached its edit limit. Undo an edit first.',state.focus,'limit');
+  return response(event(state,'remove',key,old.label,null),`Forgot ${old.label}. Undo can restore it.`,[],'edited');
+ }
+ if((m=raw.match(/^history\s+(.+?)\??$/i))){
+  const key=resolve(state,m[1]),events=state.events.filter(e=>e.key===key);
+  if(!key||!events.length)return response(state,'No history for that subject.',state.focus,'empty');
+  return response(state,events.map(e=>`Revision ${e.revision}: ${e.label} ${e.op==='set'?'= '+e.value:'was forgotten'}`).join('\n'),active(state.events).has(key)?[key]:[]);
+ }
+ if((m=raw.match(/^find\s+(.+?)\??$/i))){
+  const q=norm(m[1]);if(!q)return response(state,'Give a search word.',state.focus,'help');
+  const keys=[...active(state.events)].filter(([k,f])=>k.includes(q)||norm(f.value).includes(q)).map(([k])=>k);
+  return list(state,keys,`Matches for "${clean(m[1])}":`);
+ }
+ if((m=raw.match(/^(?:what is|recall)\s+(.+?)\??$/i))){
+  const key=resolve(state,m[1]),f=active(state.events).get(key);
+  if(f)return response(state,`${f.label} = ${f.value}.`,[key]);
+  return response(state,key?`I do not have a current fact for "${clean(m[1])}".`:'Which fact? Use its name or #number from the last list.',state.focus,key?'unknown':'clarify');
+ }
+ return response(state,'I only know notebook commands, not general questions. Say help to see what I can do.',state.focus,'unsupported');
+}
+module.exports={initial,active,transact,norm};
+
+return module.exports;})();
+</script><script>
+'use strict';
+(() => {
+const core=PocketRecall, get=id=>document.getElementById(id);
+const el=Object.fromEntries(['conversation','command','form','status','example','help','summary','undo','reset','reset-panel','cancel','confirm','count','focus','facts','references','edits','edit-count'].map(id=>[id,get(id)]));
+let state=core.initial(), exampleIndex=0;
+const examples=['remember lantern = amber','remember moth = silver','summary','change #2 to lilac','what is it?','history moth','forget moth','undo'];
+function row(target,text,cls=''){const item=document.createElement('li');item.textContent=text;item.className=cls;target.append(item)}
+function message(role,text){const item=document.createElement('article'),label=document.createElement('strong'),body=document.createElement('span');item.className=role;label.textContent=role==='user'?'You':'Pocket Recall';body.textContent=text;item.append(label,body);el.conversation.append(item);while(el.conversation.children.length>160)el.conversation.firstElementChild.remove();el.conversation.scrollTop=el.conversation.scrollHeight}
+function render(){
+ const facts=core.active(state.events);
+ el.count.textContent='('+facts.size+')';
+ const focused=state.focus.filter(k=>facts.has(k));
+ el.focus.textContent=focused.length===1?'“it” refers to '+facts.get(focused[0]).label:focused.length>1?'“it” is ambiguous ('+focused.length+' focused facts)':'No single focused fact.';
+ el.facts.replaceChildren();el.references.replaceChildren();el.edits.replaceChildren();
+ if(!facts.size)row(el.facts,'No remembered facts yet.');
+ for(const [k,f] of facts)row(el.facts,f.label+' = '+f.value,focused.includes(k)?'focused':'');
+ if(!state.listRefs.length)row(el.references,'No numbered list yet.');
+ state.listRefs.forEach((k,i)=>{const f=facts.get(k);row(el.references,'#'+(i+1)+' · '+(f?f.label+' = '+f.value:k+' (not currently remembered)'),f?'':'missing')});
+ el['edit-count'].textContent='('+state.events.length+'/512)';
+ if(!state.events.length)row(el.edits,'No edits yet.');
+ for(const e of [...state.events].reverse())row(el.edits,'Revision '+e.revision+' · '+e.label+(e.op==='set'?' = '+e.value:' forgotten'));
+ el.undo.disabled=!state.events.length;
+}
+function submit(raw){
+ if(!raw.trim()){el.status.textContent='Enter a command or try an example.';el.command.focus();return}
+ message('user',raw);const outcome=core.transact(state,raw);state=outcome.state;
+ message('bot',outcome.result.text);el.status.textContent='Reply: '+outcome.result.kind+'.';
+ render();el.command.value='';el.command.focus();
+}
+el.form.addEventListener('submit',e=>{e.preventDefault();submit(el.command.value)});
+el.help.addEventListener('click',()=>submit('help'));el.summary.addEventListener('click',()=>submit('summary'));el.undo.addEventListener('click',()=>submit('undo'));
+el.example.addEventListener('click',()=>{el.command.value=examples[exampleIndex++%examples.length];el.command.focus()});
+el.reset.addEventListener('click',()=>{el['reset-panel'].hidden=false;el.cancel.focus()});
+el.cancel.addEventListener('click',()=>{el['reset-panel'].hidden=true;el.reset.focus()});
+el.confirm.addEventListener('click',()=>{state=core.initial();exampleIndex=0;el.conversation.replaceChildren();el['reset-panel'].hidden=true;el.command.value='';el.status.textContent='Session reset.';welcome();render();el.command.focus()});
+function welcome(){message('bot','Hello! I’m a local, rule-based notebook. Try “remember lantern = amber” or Help. The example button fills a command without sending it. Recent conversation shows up to 160 messages; the facts and edit list retain the full current notebook.')}
+welcome();render();
+})();
+
+</script></body></html>

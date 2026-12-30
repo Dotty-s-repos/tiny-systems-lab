@@ -1,0 +1,23 @@
+{
+  "independentScalarInferences": 32000,
+  "modelChecks": 114,
+  "mockUIChecks": 68,
+  "mean": {
+    "interleaved": {
+      "train": 75.3125,
+      "test": 75.171875,
+      "gap": 62.5625,
+      "outside": 79.375,
+      "noisy": 73.25,
+      "noisyGap": 61.625
+    },
+    "gap": {
+      "train": 100,
+      "test": 79.078125,
+      "gap": 16.3125,
+      "outside": 100,
+      "noisy": 77.4375,
+      "noisyGap": 15.5625
+    }
+  }
+}

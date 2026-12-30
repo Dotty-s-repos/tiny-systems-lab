@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule Commit • the little rule workshop</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#171b25;color:#f2f1e9}
+*{box-sizing:border-box}body{max-width:1040px;margin:0 auto;padding:clamp(12px,3vw,24px)}h1{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:12px 0 5px}p{line-height:1.5;color:#c6cfdd;margin:8px 0}label{display:block;font-weight:700;margin:1em 0 .4em}
+input,button,select{font:inherit;padding:.6em;color:inherit;background:#253146;border:1px solid #697a92;border-radius:6px;min-height:44px}
+input,select{width:100%}button{cursor:pointer;font-weight:650}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f7d077;outline-offset:3px}
+header{border-bottom:1px solid #59667b;margin-bottom:16px;padding-bottom:12px}#layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:#222b3a;border:1px solid #4d5d74;border-radius:9px;padding:14px;margin-bottom:14px}
+#board{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed;margin:10px 0}#board caption{text-align:left;color:#bfcbd9;font-size:.9rem;padding:5px 0}
+#board th{font-size:.76rem;color:#e2e9eb;padding:0;width:20px}#board thead th{width:auto}
+#board td{height:clamp(32px,5.2vw,56px);padding:2px 1px;text-align:center;color:#171b25;background:#c8a67b;border:2px solid transparent;border-radius:4px;position:relative;font-size:clamp(.62rem,1.7vw,.9rem);font-weight:800}
+#board td.light{background:#ece2bf}#board td.org{background:#315f99;color:white}#board td.added{background:#a9daae;border:2px solid #276250}#board td.removed{background:#edb2aa;border:2px dashed #6c1d2b}#board td.kept,#board td.active{background:#e5d49d;border:2px solid #876627}#board td small{display:block;font-size:.7rem}
+.legend,.small{font-size:.86rem;color:#c4c8d2}.legend{display:flex;flex-wrap:wrap;gap:8px}.legend b{padding:3px 7px;border-radius:4px;color:#171b25}.lg-add{background:#a9daae}.lg-remove{background:#edb2aa}.lg-keep{background:#e5d49d}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.primary{background:#315f99;border-color:#7fa9cd}
+.status{border-left:4px solid #9ac8a9;padding:9px 12px;background:#182336;border-radius:5px;min-height:3em}.status.warn{border-color:#f2bf82}
+dl{margin:10px 0}dt{font-size:.78rem;color:#b7c5dd;font-weight:700;text-transform:uppercase;letter-spacing:.07em}dd{margin:2px 0 8px;overflow-wrap:anywhere;color:#f6f2e9}
+#diff{font-size:.92rem}#diff ul{padding-left:18px;margin:5px 0 12px}#diff li{margin:4px 0;overflow-wrap:anywhere}
+#config{padding-left:20px;margin:8px 0}#config li{margin:6px 0}#revision{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}@media(max-width:690px){#layout{grid-template-columns:1fr}#board td{height:clamp(33px,7vw,56px)}}
+</style>
+<header><h1>Rule Commit</h1><p>A small editor that shows which destinations change before applying a rule. It never claims to understand arbitrary prose.</p></header>
+<main id="layout">
+<section class="panel" aria-labelledby="board-title"><h2 id="board-title">Fixed geometry board</h2><label for="piece">Inspect piece</label><select id="piece"></select>
+<table id="board"><caption id="caption">Active geometry</caption><thead><tr><th scope="col">Rank</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th><th scope="col">e</th><th scope="col">f</th><th scope="col">g</th><th scope="col">h</th></tr></thead><tbody id="squares"></tbody></table>
+<p class="legend"><b class="lg-add">+ Added</b><b class="lg-remove">− Removed</b><b class="lg-keep">= Retained / active</b></p>
+<p class="small">Piece IDs are B (bishop), F (frog), R (rook), 1 white / 2 black. C marks a destination containing an enemy. The board is fixed: rules change reachable squares, not pieces.</p>
+<p id="shown" aria-live="polite"></p>
+<h2>Active rules</h2><p id="revision"></p><ul id="config"></ul>
+<div class="buttons"><button id="undo">Undo rule</button><button id="reset">Reset rules</button></div>
+</section>
+<section class="panel" aria-labelledby="edit-title"><h2 id="edit-title">Propose a rule</h2>
+<label for="rule">Movement rule</label><input id="rule" value="Bishops can only move exactly two squares diagonally" maxlength="512" autocomplete="off">
+<label for="mode">Unsupported input handling</label><select id="mode"><option value="strict">Strict: reject unsupported requests</option><option value="suggest">Suggest: offer a separate frog rule</option></select>
+<div class="buttons"><button class="primary" id="preview">Preview only</button><button id="frog">Try a supported frog leap</button><button id="invalid">Try unsupported prime ranks</button></div>
+<p class="status" id="status" role="status"></p>
+<div id="proposal" hidden><dl><dt>Requested sentence</dt><dd id="requested"></dd><dt>Effective sentence (exactly what Apply will do)</dt><dd id="effective"></dd><dt>Interpretation</dt><dd id="interpretation"></dd></dl><p id="fallback" class="small" hidden></p><div id="diff"></div></div>
+<div class="buttons"><button class="primary" id="apply" disabled>Apply this exact rule</button></div>
+<p class="small">Only “Bishops/Frogs/Rooks can only move/jump exactly [1–7] square(s) diagonally/orthogonally” is supported on this toy board. Moves require a clear path; jumps do not. No king safety or actual chess moves. Suggestions don't interpret unsupported prose; they offer a separately labeled fixed alternative. Edit the text or mode, undo or reset, and the previous preview is invalidated.</p>
+</section>
+</main>
+<script>/*GEOMETRY*/</script>
+<script>/*WORKSHOP*/</script>
+<script>/*UI*/</script>
+</html>

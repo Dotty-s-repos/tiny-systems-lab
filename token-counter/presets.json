@@ -1,0 +1,10 @@
+[
+ {"name":"The button at the counter","description":"A small white label on a sage button. The same sage used as text on a dark card passes, but reversing foreground and background does not.",
+ "theme":{"palette":{"canvas":"#161618","card":"#1f1f22","white":"#ffffff","paper":"#f5f3ee","sage":"#689d6a","ink":"#e6e4df","blue":"#8ab4f8"},"roles":{"body":"ink","status":"sage","button":"white","link":"blue"},"checks":[{"label":"Body on card","role":"body","bg":"card","goal":4.5},{"label":"Status on card","role":"status","bg":"card","goal":4.5},{"label":"Primary button","role":"button","bg":"sage","goal":4.5},{"label":"Copy button","role":"button","bg":"sage","goal":4.5},{"label":"Link on card","role":"link","bg":"card","goal":4.5}]}},
+ {"name":"Two counters, one ink","description":"Black and white are the only palette colors. A single role shared across both surfaces cannot meet ordinary text contrast without changing the palette or splitting the role.",
+ "theme":{"palette":{"chalk":"#ffffff","coal":"#000000"},"roles":{"notice":"chalk"},"checks":[{"label":"Night sign","role":"notice","bg":"coal","goal":4.5},{"label":"Day sign","role":"notice","bg":"chalk","goal":4.5}]}},
+ {"name":"Split the notice","description":"Same two colors and two surfaces, but distinct roles allow one override. The backgrounds never change.",
+ "theme":{"palette":{"chalk":"#ffffff","coal":"#000000"},"roles":{"night":"chalk","day":"chalk"},"checks":[{"label":"Night sign","role":"night","bg":"coal","goal":4.5},{"label":"Day sign","role":"day","bg":"chalk","goal":4.5}]}},
+ {"name":"One ink for both, expanded palette","description":"A middle-gray candidate narrowly passes ordinary text on both black and white. Displayed 4.50 is not a substitute for the unrounded threshold.",
+ "theme":{"palette":{"chalk":"#ffffff","coal":"#000000","middle":"#767676","almost":"#777777"},"roles":{"notice":"chalk"},"checks":[{"label":"Night sign","role":"notice","bg":"coal","goal":4.5},{"label":"Day sign","role":"notice","bg":"chalk","goal":4.5}]}}
+]

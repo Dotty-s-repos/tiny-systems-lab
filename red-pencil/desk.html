@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Red Pencil</title>
+<style>
+:root{color-scheme:light;--ink:#243a35;--paper:#f9f4e6;--red:#a53127}*{box-sizing:border-box}body{margin:0;background:#dfe8e2;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:18px 12px 45px}header{padding:25px;border-radius:15px;background:#243a35;color:#fff7e5}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.2px;margin:0 0 10px}h2,p{margin:0 0 10px}section{padding:17px;margin-top:12px;background:var(--paper);border:1px solid #9fb2a2;border-radius:10px}label{display:block;font-weight:700}select,button,input{font:inherit;color:var(--ink)}select,button{border:1px solid #779285;padding:10px;border-radius:8px;background:white;min-height:44px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd652f;outline-offset:3px}select,input[type=range]{width:100%}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>*{flex:1}.primary{background:#a53127;color:white;font-weight:700}.desk{display:grid;grid-template-columns:1fr 1fr;gap:12px}.slip{background:white;border:1px solid #a9baac;border-radius:6px;padding:9px;margin:5px 0;display:block}.arrived{border-left:6px solid #3c8b71}.waiting{opacity:.52;border-left:6px dashed #7d8c81}.withdraw{color:#972b25;font-weight:600}.slot{margin:8px 0;padding:10px;border-radius:6px;background:white}.conflict{border-left:6px solid #a53127}.one{border-left:6px solid #29815e}.blank{border-left:6px solid #838f89}.warnings{color:#84271f;white-space:pre-line}.stamp{display:inline-block;border:2px solid #a53127;color:#a53127;padding:2px 6px;border-radius:4px;font-weight:bold}.mini{font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:bold}@media(max-width:640px){main{padding:12px 8px 30px}.desk{grid-template-columns:1fr}section{padding:13px}}
+</style><main><header><div class="mini">Receipt Court • annex 02</div><h1>The Red Pencil</h1><p>The red pencil knows a receipt number, not the order of envelopes.</p></header>
+<section><label for="case">Docket</label><select id="case"></select><h2 id="title"></h2><p id="story"></p><div class="row"><button id="orig">Listed order</button><button id="reverse">Reverse arrivals</button><button id="shuf">Docket's arrival order</button></div></section>
+<section><label for="step">Arrivals received</label><input type="range" min="0" value="0" id="step"><div id="progress" role="status" aria-live="polite"></div><div class="row"><button id="back">← Previous</button><button id="next" class="primary">Next envelope →</button><button id="all">Open all</button></div></section>
+<div class="desk"><section><h2>Incoming slips</h2><div id="events"></div></section><section><h2>Two clerks</h2><p>Keeper remembers numbered withdrawals and all distinct active slips.</p><div id="keeper"></div><p id="warnings" class="warnings"></p><hr><p>Quick Clerk keeps only the last arrived value per box.</p><div id="quick"></div><p id="compare"></p></section></div>
+<section><h2>Rules of this fictional desk</h2><p>Same ID and same payload: one slip, no extra evidence. Same ID and different payload: collision; reject that number visibly. A withdrawal targets a single numbered addition, even if that addition is late. Multiple active IDs may agree or conflict. Missing targets remain pending; withdrawals aimed at another withdrawal or collided number are flagged. The keeper is order-independent after seeing exactly the same valid envelope set, unlike the quick clerk. This is not a real record or permissions system.</p></section>
+</main><script>const RedPencil=(()=>{
+const fields=['ink','drawer'];
+const allowed={ink:['moss','coral','violet'],drawer:['A','B','C']};
+const add=(id,field,value)=>({id,op:'add',field,value});
+const cut=(id,target)=>({id,op:'withdraw',target});
+const cards=[
+ {title:'A second envelope',story:'One ink record was copied; a red pencil withdrew the original numbered record. Copies share its number.',events:[add('a','ink','moss'),add('b','drawer','A'),cut('c','a'),add('d','ink','coral'),add('a','ink','moss')],order:[0,1,2,3,4]},
+ {title:'Before the envelope',story:'The withdrawal reaches the desk before the record it names. It must still be remembered.',events:[add('a','drawer','B'),cut('b','a'),add('c','drawer','C'),add('d','ink','violet')],order:[1,2,3,0]},
+ {title:'Two slips, same color',story:'Two independent numbered slips have the same ink. Withdrawing one is not withdrawing the other.',events:[add('a','ink','moss'),add('b','ink','moss'),add('c','drawer','B'),cut('d','a')],order:[0,1,2,3]},
+ {title:'The disputed tray',story:'Two distinct active slips disagree about the drawer. A later arrival cannot silently choose the answer.',events:[add('a','drawer','A'),add('b','drawer','C'),add('c','ink','violet'),add('d','drawer','A')],order:[0,1,2,3]},
+ {title:'One number, two originals',story:'Two different payloads have the same record number. Reject that number instead of picking whichever arrived first.',events:[add('a','ink','moss'),add('a','ink','violet'),add('b','drawer','B'),add('c','ink','coral'),cut('d','z')],order:[1,2,0,3,4]}
+];
+function key(e){return e.op==='add'?'add:'+e.field+':'+e.value:'withdraw:'+e.target}
+function valid(e){
+ if(!e||typeof e.id!=='string'||!(/^[a-z][a-z0-9]{0,7}$/).test(e.id))return false;
+ return e.op==='add'?fields.includes(e.field)&&allowed[e.field].includes(e.value):e.op==='withdraw'&&typeof e.target==='string'&&/^[a-z][a-z0-9]{0,7}$/.test(e.target);
+}
+function reduce(events){
+ let by=new Map(),invalid=0;
+ for(let e of events){if(!valid(e)){invalid++;continue;}if(!by.has(e.id))by.set(e.id,new Map());let variants=by.get(e.id);variants.set(key(e),e);}
+ let collisions=[],additions=[],withdrawals=[];
+ for(let [id,variants] of by){if(variants.size!==1){collisions.push(id);continue;}let e=variants.values().next().value;(e.op==='add'?additions:withdrawals).push(e);}
+ const active=additions.filter(e=>!withdrawals.some(w=>w.target===e.id)).sort((a,b)=>a.id.localeCompare(b.id));
+ let pending=[],wrongTarget=[];
+ for(let w of withdrawals){if(!by.has(w.target))pending.push(w.target);else if(!additions.some(e=>e.id===w.target))wrongTarget.push(w.target);}
+ let slots=fields.map(field=>{let evidence=active.filter(e=>e.field===field),values=[...new Set(evidence.map(e=>e.value))].sort();return {field,ids:evidence.map(e=>e.id),values,kind:values.length===0?'blank':values.length===1?'one':'conflict'}});
+ return {slots,collisions:collisions.sort(),pending:[...new Set(pending)].sort(),wrongTarget:[...new Set(wrongTarget)].sort(),invalid};
+}
+// Deliberately naive alternative: event arrival overwrites the value for the field;
+// a withdrawal only removes a visible exact-ID slip. It loses tombstones.
+function naive(events){
+ const slots={ink:null,drawer:null};
+ for(let e of events){if(!valid(e))continue;if(e.op==='add')slots[e.field]=e;else for(let f of fields)if(slots[f]?.id===e.target)slots[f]=null;}
+ return fields.map(f=>slots[f]?.value||'blank');
+}
+return {fields,cards,reduce,naive,valid,key};
+})();
+if(typeof module!=='undefined')module.exports=RedPencil;
+</script><script>(()=>{
+const $=id=>document.getElementById(id),C=RedPencil;let caseIndex=0,order=[],step=0;
+for(let [i,c] of C.cards.entries()){let o=document.createElement('option');o.value=i;o.textContent=c.title;$('case').appendChild(o)}
+function reset(mode){let c=C.cards[caseIndex];let base=c.events.map((_,i)=>i);order=mode==='reverse'?base.reverse():mode==='shuf'?c.order.slice():base;step=0;render()}
+function load(){caseIndex=Number($('case').value)||0;reset('shuf')}
+function make(tag,cls,text){let e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function render(){
+ let c=C.cards[caseIndex],arr=order.map(i=>c.events[i]),prefix=arr.slice(0,step),r=C.reduce(prefix),q=C.naive(prefix);
+ $('title').textContent=c.title;$('story').textContent=c.story;$('step').max=order.length;$('step').value=step;$('progress').textContent=step+' / '+order.length+' envelopes received';$('back').disabled=step===0;$('next').disabled=step===order.length;$('all').disabled=step===order.length;
+ $('events').replaceChildren();arr.forEach((e,i)=>{$('events').appendChild(make('div','slip '+(i<step?'arrived':'waiting')+(e.op==='withdraw'?' withdraw':''),'#'+(i+1)+' · '+(i<step?'received':'waiting')+' · '+e.id+' · '+(e.op==='add'?e.field+' = '+e.value:'WITHDRAW '+e.target)))});
+ $('keeper').replaceChildren();r.slots.forEach(s=>$('keeper').appendChild(make('div','slot '+s.kind,s.field+': '+(s.values.join(' / ')||'(blank)')+' · '+s.kind+(s.ids.length?' · slips '+s.ids.join(', '):''))));
+ $('warnings').textContent=[r.collisions.length?'Collided IDs: '+r.collisions.join(', '):'',r.pending.length?'Pending targets: '+r.pending.join(', '):'',r.wrongTarget.length?'Invalid target: '+r.wrongTarget.join(', '):'',r.invalid?'Malformed envelopes: '+r.invalid:''].filter(Boolean).join('\n');
+ $('quick').replaceChildren();q.forEach((v,i)=>$('quick').appendChild(make('div','slot',C.fields[i]+': '+v)));
+ let same=r.slots.every((s,i)=>(s.values.length===0?'blank':s.values.length===1?s.values[0]:'conflict')===q[i]);$('compare').textContent=same?'The displayed values agree so far.':'The two clerks disagree.';if(step===order.length)$('compare').textContent+=' All arrivals examined.';
+}
+$('case').addEventListener('change',load);for(let m of ['orig','reverse','shuf'])$(m).addEventListener('click',()=>reset(m));$('step').addEventListener('input',()=>{step=Number($('step').value);render()});$('next').addEventListener('click',()=>{step=Math.min(step+1,order.length);render()});$('back').addEventListener('click',()=>{step=Math.max(step-1,0);render()});$('all').addEventListener('click',()=>{step=order.length;render()});$('case').value='0';load();
+})();
+</script></html>

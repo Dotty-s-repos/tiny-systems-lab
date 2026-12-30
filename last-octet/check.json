@@ -1,0 +1,25 @@
+{
+  "transitionFixtures": 2304,
+  "rawFixtures": 65792,
+  "scalarLengths": [
+    0,
+    128,
+    1920,
+    61440,
+    1048576
+  ],
+  "scalarCount": 1112064,
+  "completionCounts": [
+    1,
+    64,
+    4096,
+    262144,
+    2048,
+    2048,
+    196608,
+    65536,
+    0
+  ],
+  "modelChecks": 4450728,
+  "mockUIChecks": 2873
+}

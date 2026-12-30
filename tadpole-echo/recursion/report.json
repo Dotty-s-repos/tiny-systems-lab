@@ -1,0 +1,2858 @@
+{
+  "scope": "Conditional three-note classifier on finite synthetic motif space, fixed split, repeated holdout evaluations (not independent unique samples). Every recursive generation trains 486 labeled responses, reinitializing same 3222-weight architecture. All modes use matched initialization seeds. The initial teacher sees 162 responses (54 motifs). Oracle retrains from actual labels. Anchored-sampled keeps 162 actual labels and samples the other 324; sampled uses sampled labels throughout. Sampling independent notes, not autoregressive text. No claim about general model collapse.",
+  "split_seed": 1802,
+  "chains": [
+    4301,
+    4302,
+    4303
+  ],
+  "epochs": 120,
+  "generations": 3,
+  "pool_per_chain": 486,
+  "holdout_per_chain": 162,
+  "base_held_exact": 313,
+  "results": [
+    {
+      "chain": 4301,
+      "initial": {
+        "anchor_train": {
+          "examples": 162,
+          "exact": 162,
+          "notes": 486,
+          "distinct_outputs_by_rule": [
+            54,
+            54,
+            54
+          ],
+          "by_rule": [
+            54,
+            54,
+            54
+          ]
+        },
+        "pool": {
+          "examples": 486,
+          "exact": 379,
+          "notes": 1343,
+          "distinct_outputs_by_rule": [
+            128,
+            143,
+            128
+          ],
+          "by_rule": [
+            121,
+            139,
+            119
+          ]
+        },
+        "held": {
+          "examples": 162,
+          "exact": 92,
+          "notes": 410,
+          "distinct_outputs_by_rule": [
+            48,
+            52,
+            50
+          ],
+          "by_rule": [
+            27,
+            36,
+            29
+          ]
+        }
+      },
+      "arms": {
+        "greedy": [
+          {
+            "generation": 1,
+            "seed": 5301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 379,
+              "notes": 1343,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                121,
+                139,
+                119
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 379,
+              "notes": 1343,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                121,
+                139,
+                119
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 96,
+              "notes": 416,
+              "distinct_outputs_by_rule": [
+                48,
+                51,
+                49
+              ],
+              "by_rule": [
+                27,
+                38,
+                31
+              ]
+            },
+            "held_repaired": 24,
+            "held_broken": 20
+          },
+          {
+            "generation": 2,
+            "seed": 6301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 379,
+              "notes": 1343,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                121,
+                139,
+                119
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 379,
+              "notes": 1343,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                121,
+                139,
+                119
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 105,
+              "notes": 424,
+              "distinct_outputs_by_rule": [
+                50,
+                49,
+                50
+              ],
+              "by_rule": [
+                35,
+                37,
+                33
+              ]
+            },
+            "held_repaired": 25,
+            "held_broken": 16
+          },
+          {
+            "generation": 3,
+            "seed": 7301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 379,
+              "notes": 1343,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                121,
+                139,
+                119
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 379,
+              "notes": 1343,
+              "distinct_outputs_by_rule": [
+                128,
+                143,
+                128
+              ],
+              "by_rule": [
+                121,
+                139,
+                119
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 96,
+              "notes": 412,
+              "distinct_outputs_by_rule": [
+                51,
+                49,
+                51
+              ],
+              "by_rule": [
+                32,
+                35,
+                29
+              ]
+            },
+            "held_repaired": 15,
+            "held_broken": 24
+          }
+        ],
+        "sampled": [
+          {
+            "generation": 1,
+            "seed": 5301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 369,
+              "notes": 1325,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                119,
+                134,
+                116
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 369,
+              "notes": 1325,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                119,
+                134,
+                116
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 90,
+              "notes": 405,
+              "distinct_outputs_by_rule": [
+                49,
+                50,
+                48
+              ],
+              "by_rule": [
+                28,
+                32,
+                30
+              ]
+            },
+            "held_repaired": 25,
+            "held_broken": 27
+          },
+          {
+            "generation": 2,
+            "seed": 6301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 368,
+              "notes": 1324,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                119,
+                133,
+                116
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 368,
+              "notes": 1324,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                119,
+                133,
+                116
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 94,
+              "notes": 410,
+              "distinct_outputs_by_rule": [
+                52,
+                51,
+                50
+              ],
+              "by_rule": [
+                34,
+                32,
+                28
+              ]
+            },
+            "held_repaired": 25,
+            "held_broken": 21
+          },
+          {
+            "generation": 3,
+            "seed": 7301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 366,
+              "notes": 1322,
+              "distinct_outputs_by_rule": [
+                125,
+                139,
+                125
+              ],
+              "by_rule": [
+                117,
+                133,
+                116
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                125,
+                139,
+                125
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 366,
+              "notes": 1322,
+              "distinct_outputs_by_rule": [
+                125,
+                139,
+                125
+              ],
+              "by_rule": [
+                117,
+                133,
+                116
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 95,
+              "notes": 409,
+              "distinct_outputs_by_rule": [
+                51,
+                53,
+                49
+              ],
+              "by_rule": [
+                34,
+                35,
+                26
+              ]
+            },
+            "held_repaired": 20,
+            "held_broken": 19
+          }
+        ],
+        "anchored_sampled": [
+          {
+            "generation": 1,
+            "seed": 5301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 369,
+              "notes": 1325,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                119,
+                134,
+                116
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 369,
+              "notes": 1325,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                119,
+                134,
+                116
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 90,
+              "notes": 405,
+              "distinct_outputs_by_rule": [
+                49,
+                50,
+                48
+              ],
+              "by_rule": [
+                28,
+                32,
+                30
+              ]
+            },
+            "held_repaired": 25,
+            "held_broken": 27
+          },
+          {
+            "generation": 2,
+            "seed": 6301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 369,
+              "notes": 1325,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                119,
+                134,
+                116
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 369,
+              "notes": 1325,
+              "distinct_outputs_by_rule": [
+                126,
+                139,
+                125
+              ],
+              "by_rule": [
+                119,
+                134,
+                116
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 95,
+              "notes": 414,
+              "distinct_outputs_by_rule": [
+                52,
+                51,
+                49
+              ],
+              "by_rule": [
+                33,
+                30,
+                32
+              ]
+            },
+            "held_repaired": 25,
+            "held_broken": 20
+          },
+          {
+            "generation": 3,
+            "seed": 7301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 369,
+              "notes": 1327,
+              "distinct_outputs_by_rule": [
+                127,
+                138,
+                125
+              ],
+              "by_rule": [
+                119,
+                134,
+                116
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                127,
+                138,
+                125
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 369,
+              "notes": 1327,
+              "distinct_outputs_by_rule": [
+                127,
+                138,
+                125
+              ],
+              "by_rule": [
+                119,
+                134,
+                116
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 89,
+              "notes": 408,
+              "distinct_outputs_by_rule": [
+                49,
+                51,
+                50
+              ],
+              "by_rule": [
+                32,
+                30,
+                27
+              ]
+            },
+            "held_repaired": 18,
+            "held_broken": 24
+          }
+        ],
+        "oracle": [
+          {
+            "generation": 1,
+            "seed": 5301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 158,
+              "notes": 482,
+              "distinct_outputs_by_rule": [
+                54,
+                54,
+                54
+              ],
+              "by_rule": [
+                52,
+                52,
+                54
+              ]
+            },
+            "held_repaired": 66,
+            "held_broken": 0
+          },
+          {
+            "generation": 2,
+            "seed": 6301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 157,
+              "notes": 481,
+              "distinct_outputs_by_rule": [
+                54,
+                54,
+                54
+              ],
+              "by_rule": [
+                52,
+                53,
+                52
+              ]
+            },
+            "held_repaired": 4,
+            "held_broken": 5
+          },
+          {
+            "generation": 3,
+            "seed": 7301,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 150,
+              "notes": 474,
+              "distinct_outputs_by_rule": [
+                52,
+                54,
+                53
+              ],
+              "by_rule": [
+                46,
+                54,
+                50
+              ]
+            },
+            "held_repaired": 4,
+            "held_broken": 11
+          }
+        ]
+      }
+    },
+    {
+      "chain": 4302,
+      "initial": {
+        "anchor_train": {
+          "examples": 162,
+          "exact": 162,
+          "notes": 486,
+          "distinct_outputs_by_rule": [
+            54,
+            54,
+            54
+          ],
+          "by_rule": [
+            54,
+            54,
+            54
+          ]
+        },
+        "pool": {
+          "examples": 486,
+          "exact": 378,
+          "notes": 1344,
+          "distinct_outputs_by_rule": [
+            134,
+            146,
+            117
+          ],
+          "by_rule": [
+            127,
+            144,
+            107
+          ]
+        },
+        "held": {
+          "examples": 162,
+          "exact": 106,
+          "notes": 427,
+          "distinct_outputs_by_rule": [
+            51,
+            54,
+            47
+          ],
+          "by_rule": [
+            34,
+            47,
+            25
+          ]
+        }
+      },
+      "arms": {
+        "greedy": [
+          {
+            "generation": 1,
+            "seed": 5302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 378,
+              "notes": 1344,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                127,
+                144,
+                107
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 378,
+              "notes": 1344,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                127,
+                144,
+                107
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 94,
+              "notes": 414,
+              "distinct_outputs_by_rule": [
+                50,
+                52,
+                49
+              ],
+              "by_rule": [
+                29,
+                41,
+                24
+              ]
+            },
+            "held_repaired": 18,
+            "held_broken": 30
+          },
+          {
+            "generation": 2,
+            "seed": 6302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 378,
+              "notes": 1344,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                127,
+                144,
+                107
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 378,
+              "notes": 1344,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                127,
+                144,
+                107
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 110,
+              "notes": 430,
+              "distinct_outputs_by_rule": [
+                52,
+                53,
+                48
+              ],
+              "by_rule": [
+                36,
+                46,
+                28
+              ]
+            },
+            "held_repaired": 33,
+            "held_broken": 17
+          },
+          {
+            "generation": 3,
+            "seed": 7302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 378,
+              "notes": 1344,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                127,
+                144,
+                107
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 378,
+              "notes": 1344,
+              "distinct_outputs_by_rule": [
+                134,
+                146,
+                117
+              ],
+              "by_rule": [
+                127,
+                144,
+                107
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 101,
+              "notes": 423,
+              "distinct_outputs_by_rule": [
+                52,
+                52,
+                50
+              ],
+              "by_rule": [
+                37,
+                42,
+                22
+              ]
+            },
+            "held_repaired": 23,
+            "held_broken": 32
+          }
+        ],
+        "sampled": [
+          {
+            "generation": 1,
+            "seed": 5302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 362,
+              "notes": 1324,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                121
+              ],
+              "by_rule": [
+                126,
+                130,
+                106
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                121
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 362,
+              "notes": 1324,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                121
+              ],
+              "by_rule": [
+                126,
+                130,
+                106
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 95,
+              "notes": 413,
+              "distinct_outputs_by_rule": [
+                52,
+                51,
+                50
+              ],
+              "by_rule": [
+                29,
+                39,
+                27
+              ]
+            },
+            "held_repaired": 19,
+            "held_broken": 30
+          },
+          {
+            "generation": 2,
+            "seed": 6302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 362,
+              "notes": 1323,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                126,
+                130,
+                106
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 362,
+              "notes": 1323,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                126,
+                130,
+                106
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 105,
+              "notes": 424,
+              "distinct_outputs_by_rule": [
+                52,
+                49,
+                49
+              ],
+              "by_rule": [
+                33,
+                37,
+                35
+              ]
+            },
+            "held_repaired": 29,
+            "held_broken": 19
+          },
+          {
+            "generation": 3,
+            "seed": 7302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 361,
+              "notes": 1322,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                126,
+                130,
+                105
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 361,
+              "notes": 1322,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                126,
+                130,
+                105
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 94,
+              "notes": 412,
+              "distinct_outputs_by_rule": [
+                48,
+                50,
+                50
+              ],
+              "by_rule": [
+                33,
+                36,
+                25
+              ]
+            },
+            "held_repaired": 21,
+            "held_broken": 32
+          }
+        ],
+        "anchored_sampled": [
+          {
+            "generation": 1,
+            "seed": 5302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 362,
+              "notes": 1324,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                121
+              ],
+              "by_rule": [
+                126,
+                130,
+                106
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                121
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 362,
+              "notes": 1324,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                121
+              ],
+              "by_rule": [
+                126,
+                130,
+                106
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 95,
+              "notes": 413,
+              "distinct_outputs_by_rule": [
+                52,
+                51,
+                50
+              ],
+              "by_rule": [
+                29,
+                39,
+                27
+              ]
+            },
+            "held_repaired": 19,
+            "held_broken": 30
+          },
+          {
+            "generation": 2,
+            "seed": 6302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 362,
+              "notes": 1323,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                126,
+                130,
+                106
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 362,
+              "notes": 1323,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                126,
+                130,
+                106
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 105,
+              "notes": 424,
+              "distinct_outputs_by_rule": [
+                52,
+                49,
+                49
+              ],
+              "by_rule": [
+                33,
+                37,
+                35
+              ]
+            },
+            "held_repaired": 29,
+            "held_broken": 19
+          },
+          {
+            "generation": 3,
+            "seed": 7302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 361,
+              "notes": 1322,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                126,
+                130,
+                105
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 361,
+              "notes": 1322,
+              "distinct_outputs_by_rule": [
+                134,
+                134,
+                122
+              ],
+              "by_rule": [
+                126,
+                130,
+                105
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 94,
+              "notes": 412,
+              "distinct_outputs_by_rule": [
+                48,
+                50,
+                50
+              ],
+              "by_rule": [
+                33,
+                36,
+                25
+              ]
+            },
+            "held_repaired": 21,
+            "held_broken": 32
+          }
+        ],
+        "oracle": [
+          {
+            "generation": 1,
+            "seed": 5302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 158,
+              "notes": 482,
+              "distinct_outputs_by_rule": [
+                53,
+                54,
+                54
+              ],
+              "by_rule": [
+                51,
+                53,
+                54
+              ]
+            },
+            "held_repaired": 53,
+            "held_broken": 1
+          },
+          {
+            "generation": 2,
+            "seed": 6302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 158,
+              "notes": 482,
+              "distinct_outputs_by_rule": [
+                54,
+                54,
+                54
+              ],
+              "by_rule": [
+                50,
+                54,
+                54
+              ]
+            },
+            "held_repaired": 4,
+            "held_broken": 4
+          },
+          {
+            "generation": 3,
+            "seed": 7302,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 160,
+              "notes": 484,
+              "distinct_outputs_by_rule": [
+                54,
+                54,
+                54
+              ],
+              "by_rule": [
+                54,
+                54,
+                52
+              ]
+            },
+            "held_repaired": 4,
+            "held_broken": 2
+          }
+        ]
+      }
+    },
+    {
+      "chain": 4303,
+      "initial": {
+        "anchor_train": {
+          "examples": 162,
+          "exact": 162,
+          "notes": 486,
+          "distinct_outputs_by_rule": [
+            54,
+            54,
+            54
+          ],
+          "by_rule": [
+            54,
+            54,
+            54
+          ]
+        },
+        "pool": {
+          "examples": 486,
+          "exact": 417,
+          "notes": 1387,
+          "distinct_outputs_by_rule": [
+            144,
+            148,
+            141
+          ],
+          "by_rule": [
+            141,
+            144,
+            132
+          ]
+        },
+        "held": {
+          "examples": 162,
+          "exact": 115,
+          "notes": 438,
+          "distinct_outputs_by_rule": [
+            52,
+            53,
+            52
+          ],
+          "by_rule": [
+            37,
+            46,
+            32
+          ]
+        }
+      },
+      "arms": {
+        "greedy": [
+          {
+            "generation": 1,
+            "seed": 5303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 417,
+              "notes": 1387,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                141,
+                144,
+                132
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 417,
+              "notes": 1387,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                141,
+                144,
+                132
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 110,
+              "notes": 433,
+              "distinct_outputs_by_rule": [
+                50,
+                48,
+                51
+              ],
+              "by_rule": [
+                35,
+                39,
+                36
+              ]
+            },
+            "held_repaired": 21,
+            "held_broken": 26
+          },
+          {
+            "generation": 2,
+            "seed": 6303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 417,
+              "notes": 1387,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                141,
+                144,
+                132
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 417,
+              "notes": 1387,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                141,
+                144,
+                132
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 113,
+              "notes": 436,
+              "distinct_outputs_by_rule": [
+                52,
+                52,
+                49
+              ],
+              "by_rule": [
+                35,
+                45,
+                33
+              ]
+            },
+            "held_repaired": 24,
+            "held_broken": 21
+          },
+          {
+            "generation": 3,
+            "seed": 7303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 417,
+              "notes": 1387,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                141,
+                144,
+                132
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 417,
+              "notes": 1387,
+              "distinct_outputs_by_rule": [
+                144,
+                148,
+                141
+              ],
+              "by_rule": [
+                141,
+                144,
+                132
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 120,
+              "notes": 441,
+              "distinct_outputs_by_rule": [
+                53,
+                51,
+                49
+              ],
+              "by_rule": [
+                43,
+                41,
+                36
+              ]
+            },
+            "held_repaired": 27,
+            "held_broken": 20
+          }
+        ],
+        "sampled": [
+          {
+            "generation": 1,
+            "seed": 5303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 407,
+              "notes": 1375,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                139,
+                136,
+                132
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 407,
+              "notes": 1375,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                139,
+                136,
+                132
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 103,
+              "notes": 422,
+              "distinct_outputs_by_rule": [
+                51,
+                48,
+                50
+              ],
+              "by_rule": [
+                35,
+                34,
+                34
+              ]
+            },
+            "held_repaired": 17,
+            "held_broken": 29
+          },
+          {
+            "generation": 2,
+            "seed": 6303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 407,
+              "notes": 1375,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                139,
+                136,
+                132
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 407,
+              "notes": 1375,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                139,
+                136,
+                132
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 115,
+              "notes": 435,
+              "distinct_outputs_by_rule": [
+                53,
+                50,
+                53
+              ],
+              "by_rule": [
+                34,
+                39,
+                42
+              ]
+            },
+            "held_repaired": 24,
+            "held_broken": 12
+          },
+          {
+            "generation": 3,
+            "seed": 7303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 406,
+              "notes": 1374,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                140
+              ],
+              "by_rule": [
+                139,
+                136,
+                131
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                140
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 406,
+              "notes": 1374,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                140
+              ],
+              "by_rule": [
+                139,
+                136,
+                131
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 104,
+              "notes": 422,
+              "distinct_outputs_by_rule": [
+                53,
+                51,
+                47
+              ],
+              "by_rule": [
+                33,
+                41,
+                30
+              ]
+            },
+            "held_repaired": 15,
+            "held_broken": 26
+          }
+        ],
+        "anchored_sampled": [
+          {
+            "generation": 1,
+            "seed": 5303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 407,
+              "notes": 1375,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                139,
+                136,
+                132
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 407,
+              "notes": 1375,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                139,
+                136,
+                132
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 103,
+              "notes": 422,
+              "distinct_outputs_by_rule": [
+                51,
+                48,
+                50
+              ],
+              "by_rule": [
+                35,
+                34,
+                34
+              ]
+            },
+            "held_repaired": 17,
+            "held_broken": 29
+          },
+          {
+            "generation": 2,
+            "seed": 6303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 407,
+              "notes": 1375,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                139,
+                136,
+                132
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 407,
+              "notes": 1375,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                141
+              ],
+              "by_rule": [
+                139,
+                136,
+                132
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 115,
+              "notes": 435,
+              "distinct_outputs_by_rule": [
+                53,
+                50,
+                53
+              ],
+              "by_rule": [
+                34,
+                39,
+                42
+              ]
+            },
+            "held_repaired": 24,
+            "held_broken": 12
+          },
+          {
+            "generation": 3,
+            "seed": 7303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 406,
+              "notes": 1374,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                140
+              ],
+              "by_rule": [
+                139,
+                136,
+                131
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                140
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 406,
+              "notes": 1374,
+              "distinct_outputs_by_rule": [
+                144,
+                144,
+                140
+              ],
+              "by_rule": [
+                139,
+                136,
+                131
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 104,
+              "notes": 422,
+              "distinct_outputs_by_rule": [
+                53,
+                51,
+                47
+              ],
+              "by_rule": [
+                33,
+                41,
+                30
+              ]
+            },
+            "held_repaired": 15,
+            "held_broken": 26
+          }
+        ],
+        "oracle": [
+          {
+            "generation": 1,
+            "seed": 5303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 150,
+              "notes": 474,
+              "distinct_outputs_by_rule": [
+                54,
+                52,
+                53
+              ],
+              "by_rule": [
+                48,
+                50,
+                52
+              ]
+            },
+            "held_repaired": 41,
+            "held_broken": 6
+          },
+          {
+            "generation": 2,
+            "seed": 6303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 155,
+              "notes": 479,
+              "distinct_outputs_by_rule": [
+                53,
+                54,
+                54
+              ],
+              "by_rule": [
+                50,
+                54,
+                51
+              ]
+            },
+            "held_repaired": 11,
+            "held_broken": 6
+          },
+          {
+            "generation": 3,
+            "seed": 7303,
+            "label_quality": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "label_fit": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "pool": {
+              "examples": 486,
+              "exact": 486,
+              "notes": 1458,
+              "distinct_outputs_by_rule": [
+                162,
+                162,
+                162
+              ],
+              "by_rule": [
+                162,
+                162,
+                162
+              ]
+            },
+            "held": {
+              "examples": 162,
+              "exact": 158,
+              "notes": 482,
+              "distinct_outputs_by_rule": [
+                54,
+                54,
+                54
+              ],
+              "by_rule": [
+                53,
+                53,
+                52
+              ]
+            },
+            "held_repaired": 7,
+            "held_broken": 4
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "greedy": [
+      {
+        "generation": 1,
+        "label_exact": 1174,
+        "held_exact": 300,
+        "held_notes": 1263,
+        "held_distinct_outputs_by_rule": [
+          [
+            48,
+            51,
+            49
+          ],
+          [
+            50,
+            52,
+            49
+          ],
+          [
+            50,
+            48,
+            51
+          ]
+        ]
+      },
+      {
+        "generation": 2,
+        "label_exact": 1174,
+        "held_exact": 328,
+        "held_notes": 1290,
+        "held_distinct_outputs_by_rule": [
+          [
+            50,
+            49,
+            50
+          ],
+          [
+            52,
+            53,
+            48
+          ],
+          [
+            52,
+            52,
+            49
+          ]
+        ]
+      },
+      {
+        "generation": 3,
+        "label_exact": 1174,
+        "held_exact": 317,
+        "held_notes": 1276,
+        "held_distinct_outputs_by_rule": [
+          [
+            51,
+            49,
+            51
+          ],
+          [
+            52,
+            52,
+            50
+          ],
+          [
+            53,
+            51,
+            49
+          ]
+        ]
+      }
+    ],
+    "sampled": [
+      {
+        "generation": 1,
+        "label_exact": 1138,
+        "held_exact": 288,
+        "held_notes": 1240,
+        "held_distinct_outputs_by_rule": [
+          [
+            49,
+            50,
+            48
+          ],
+          [
+            52,
+            51,
+            50
+          ],
+          [
+            51,
+            48,
+            50
+          ]
+        ]
+      },
+      {
+        "generation": 2,
+        "label_exact": 1137,
+        "held_exact": 314,
+        "held_notes": 1269,
+        "held_distinct_outputs_by_rule": [
+          [
+            52,
+            51,
+            50
+          ],
+          [
+            52,
+            49,
+            49
+          ],
+          [
+            53,
+            50,
+            53
+          ]
+        ]
+      },
+      {
+        "generation": 3,
+        "label_exact": 1133,
+        "held_exact": 293,
+        "held_notes": 1243,
+        "held_distinct_outputs_by_rule": [
+          [
+            51,
+            53,
+            49
+          ],
+          [
+            48,
+            50,
+            50
+          ],
+          [
+            53,
+            51,
+            47
+          ]
+        ]
+      }
+    ],
+    "anchored_sampled": [
+      {
+        "generation": 1,
+        "label_exact": 1138,
+        "held_exact": 288,
+        "held_notes": 1240,
+        "held_distinct_outputs_by_rule": [
+          [
+            49,
+            50,
+            48
+          ],
+          [
+            52,
+            51,
+            50
+          ],
+          [
+            51,
+            48,
+            50
+          ]
+        ]
+      },
+      {
+        "generation": 2,
+        "label_exact": 1138,
+        "held_exact": 315,
+        "held_notes": 1273,
+        "held_distinct_outputs_by_rule": [
+          [
+            52,
+            51,
+            49
+          ],
+          [
+            52,
+            49,
+            49
+          ],
+          [
+            53,
+            50,
+            53
+          ]
+        ]
+      },
+      {
+        "generation": 3,
+        "label_exact": 1136,
+        "held_exact": 287,
+        "held_notes": 1242,
+        "held_distinct_outputs_by_rule": [
+          [
+            49,
+            51,
+            50
+          ],
+          [
+            48,
+            50,
+            50
+          ],
+          [
+            53,
+            51,
+            47
+          ]
+        ]
+      }
+    ],
+    "oracle": [
+      {
+        "generation": 1,
+        "label_exact": 1458,
+        "held_exact": 466,
+        "held_notes": 1438,
+        "held_distinct_outputs_by_rule": [
+          [
+            54,
+            54,
+            54
+          ],
+          [
+            53,
+            54,
+            54
+          ],
+          [
+            54,
+            52,
+            53
+          ]
+        ]
+      },
+      {
+        "generation": 2,
+        "label_exact": 1458,
+        "held_exact": 470,
+        "held_notes": 1442,
+        "held_distinct_outputs_by_rule": [
+          [
+            54,
+            54,
+            54
+          ],
+          [
+            54,
+            54,
+            54
+          ],
+          [
+            53,
+            54,
+            54
+          ]
+        ]
+      },
+      {
+        "generation": 3,
+        "label_exact": 1458,
+        "held_exact": 468,
+        "held_notes": 1440,
+        "held_distinct_outputs_by_rule": [
+          [
+            52,
+            54,
+            53
+          ],
+          [
+            54,
+            54,
+            54
+          ],
+          [
+            54,
+            54,
+            54
+          ]
+        ]
+      }
+    ]
+  }
+}

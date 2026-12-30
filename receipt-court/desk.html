@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Receipt Court</title>
+<style>
+:root{color-scheme:light;--ink:#183d39;--paper:#f5f0df;--teal:#17665a}*{box-sizing:border-box}body{margin:0;background:#d9e9de;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 14px 60px}header{background:#183d39;color:#fff9e8;padding:24px;border-radius:18px 18px 6px 6px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-1px}small{font-size:.85rem}.eyebrow{letter-spacing:.17em;text-transform:uppercase;font-weight:700;font-size:12px}.panel{background:var(--paper);border:1px solid #9dae9f;padding:18px;border-radius:12px;margin-top:12px;box-shadow:0 2px 4px #395b4520}.columns{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}.stack{display:grid;gap:8px}button,select{font:inherit;color:var(--ink);background:#fffdf3;border:1px solid #6b8f82;border-radius:8px;padding:10px;min-height:44px}button{cursor:pointer}button.primary{background:var(--teal);color:white;font-weight:700}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c07530;outline-offset:3px}textarea{width:100%;min-height:175px;resize:vertical;background:#fffdf3;border:1px solid #6b8f82;border-radius:8px;padding:12px;font:16px/1.5 ui-monospace,monospace;color:#173833}label{display:block;font-weight:700}select{width:100%}.row{display:flex;flex-wrap:wrap;gap:8px}.slot{padding:12px;background:#fffdf5;border:1px solid #a8b7aa;border-left:6px solid #8c9c92;border-radius:6px}.slot.exact{border-left-color:#27815b}.slot.wrong{border-left-color:#af4435}.slot.conflict{border-left-color:#8b458b}.slot.uncertain{border-left-color:#b86b20}.slot.missing{border-left-color:#52616a}.slot strong{display:block}.metric{display:flex;gap:10px;flex-wrap:wrap}.metric>div{background:#f0e2c4;padding:12px;border-radius:8px;flex:1;min-width:125px}.metric b{font-size:26px;display:block}code{overflow-wrap:anywhere}.error{color:#992e2e}#result[hidden]{display:none}@media(max-width:650px){.columns{grid-template-columns:1fr}main{padding:12px 10px 40px}.panel{padding:14px}}
+</style><main>
+<header><div class="eyebrow">Fictional workshop • evidence desk 01</div><h1>Receipt Court</h1><p>A filled box isn't proof. Test whether a copied record agrees with its own source.</p></header>
+<section class="panel"><label for="case">Choose a docket</label><select id="case"></select><h2 id="title"></h2><p id="story"></p></section>
+<div class="columns"><section class="panel"><h2>Copied receipt</h2><p>Four allowed fields. One claim per line. Repeat a line to test duplicates, disagree with it to test conflict. <code>none</code> means explicitly no one or no permission; <code>?</code> means unknown. Blank means omitted.</p><label for="draft">Editable toy receipt</label><textarea id="draft" spellcheck="false"></textarea><div class="row"><button id="check" class="primary">Judge receipt</button><button id="reset">Restore draft</button><button id="clear">Blank draft</button></div><small>Names: Ivy, Moss, Pip, none, ?. Permission: workshop, public, denied, none, ?.</small></section>
+<section class="panel"><h2>Clerk's verdict</h2><p id="notice" role="status" aria-live="polite">Judge the receipt to compare claims.</p><div id="result" hidden><div class="metric"><div>Slots named<b id="present"></b></div><div>Exact bindings<b id="exact"></b></div></div><div id="slots" class="stack"></div><div id="errors" class="error"></div></div></section></div>
+<section class="panel"><strong>Five ways to read a box</strong><p>Exact is one correct value (identical duplicates add no evidence). Wrong is one concrete different value; uncertain is one question mark; missing is no claim; conflict is two or more distinct claims, even when one is correct. Malformed lines never count. This deliberately narrow grammar checks literal fictional tuples; it does not interpret prose, infer actual permission, or authorize real publication.</p></section>
+</main><script>const Court=(()=>{
+'use strict';
+const fields=['author','custodian','publisher','permission'];
+const values={author:['Ivy','Moss','Pip','none','?'],custodian:['Ivy','Moss','Pip','none','?'],publisher:['Ivy','Moss','Pip','none','?'],permission:['workshop','public','denied','none','?']};
+const status=['missing','uncertain','exact','wrong','conflict'];
+const cases=[
+ {title:'The borrowed lantern',story:'Ivy designed the lantern. Moss keeps it in her drawer. Ivy alone may display it at the workshop.',truth:['Ivy','Moss','Ivy','workshop'],draft:'author=Ivy\ncustodian=Moss\npublisher=Ivy\npermission=workshop'},
+ {title:'The borrowed signature',story:'Pip sketched the ferry. Ivy stores the sketch. Pip alone approved public display.',truth:['Pip','Ivy','Pip','public'],draft:'author=Ivy\ncustodian=Pip\npublisher=Ivy\npermission=public'},
+ {title:'No permit is not a blank permit',story:'Moss designed the stamp and Pip holds it. No one has publication authority; external display was explicitly denied.',truth:['Moss','Pip','none','denied'],draft:'author=Moss\ncustodian=Pip\npermission=?'},
+ {title:'Two copies disagree',story:'Ivy drew the pond map; Pip keeps it. Ivy approves workshop display only. The second copy of the receipt disagrees.',truth:['Ivy','Pip','Ivy','workshop'],draft:'author=Ivy\ncustodian=Pip\npublisher=Ivy\npermission=workshop\npermission=public'},
+ {title:'Nothing in the drawer',story:'Pip made a paper badge and keeps no physical copy: there is no custodian. Moss may publish it publicly.',truth:['Pip','none','Moss','public'],draft:'author=Pip\ncustodian=none\npublisher=Moss\npermission=public\npublisher=Moss'}
+];
+function parse(source){
+ const items=fields.map(()=>[]),errors=[];
+ String(source).split(/\r?\n/).forEach((line,i)=>{
+  if(!line.trim())return;
+  let match=line.match(/^\s*([a-z]+)\s*=\s*([A-Za-z?]+)\s*$/);
+  if(!match||!fields.includes(match[1])||!values[match[1]].includes(match[2])) {errors.push({line:i+1,text:line});return;}
+  items[fields.indexOf(match[1])].push(match[2]);
+ });
+ return {items,errors};
+}
+function classify(list,expected){
+ const set=new Set(list);
+ if(set.size===0)return 'missing';
+ if(set.size>1)return 'conflict';
+ if(set.has('?'))return 'uncertain';
+ return set.has(expected)?'exact':'wrong';
+}
+function review(source,truth){
+ const {items,errors}=parse(source);
+ const slots=items.map((list,i)=>({field:fields[i],expected:truth[i],observed:[...new Set(list)],state:classify(list,truth[i]),duplicates:list.length-new Set(list).size}));
+ return {slots,errors,present:slots.filter(s=>s.state!=='missing').length,exact:slots.filter(s=>s.state==='exact').length,clean:errors.length===0&&slots.every(s=>s.state==='exact')};
+}
+return {fields,values,status,cases,parse,classify,review};
+})();
+if(typeof module!=='undefined')module.exports=Court;
+</script><script>(()=>{
+const $=id=>document.getElementById(id);let current=0;
+for(const [i,c] of Court.cases.entries()){const option=document.createElement('option');option.value=i;option.textContent=c.title;$('case').appendChild(option);}
+function invalidate(){$('result').hidden=true;$('notice').textContent='Receipt changed. Judge again for a fresh verdict.';}
+function load(){current=Number($('case').value)||0;let c=Court.cases[current];$('title').textContent=c.title;$('story').textContent=c.story;$('draft').value=c.draft;invalidate();}
+function judge(){
+ let v=Court.review($('draft').value,Court.cases[current].truth);
+ $('present').textContent=v.present+'/4';$('exact').textContent=v.exact+'/4';
+ $('slots').replaceChildren();
+ for(let s of v.slots){const card=document.createElement('div');card.className='slot '+s.state;const heading=document.createElement('strong');heading.textContent=s.field+' — '+s.state.toUpperCase();const line=document.createElement('div');line.textContent='Observed: '+(s.observed.join(', ')||'(omitted)')+' · source: '+s.expected+(s.duplicates?' · '+s.duplicates+' duplicate(s) ignored':'');card.append(heading,line);$('slots').appendChild(card);}
+ $('errors').textContent=v.errors.length?'Invalid line(s): '+v.errors.map(e=>e.line).join(', ')+'. Check spelling and allowed values.':'';
+ $('result').hidden=false;
+ $('notice').textContent=v.clean?'All four bindings agree with the fictional source.':v.present+' of 4 slots named; '+v.exact+' of 4 exact. '+(v.errors.length?'Syntax errors remain.':'Check the differences below.');
+}
+$('case').addEventListener('change',load);$('draft').addEventListener('input',invalidate);$('check').addEventListener('click',judge);$('reset').addEventListener('click',load);$('clear').addEventListener('click',()=>{$('draft').value='';invalidate();});
+$('case').value='0';load();
+})();
+</script></html>
