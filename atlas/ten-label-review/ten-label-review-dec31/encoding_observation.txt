@@ -1,0 +1,15 @@
+{
+  "variables": 330,
+  "clauses": 30361,
+  "counts": {
+    "nonempty": 1,
+    "pure": 120,
+    "no_boundary": 840,
+    "complementary": 4200,
+    "pair_count": 25200
+  },
+  "local_truth_table_rows": 424,
+  "set_reference_clauses_matched": 30361,
+  "control": "empty assignment accepted iff nonempty requirement absent"
+}
+independent DIMACS sha256: aefadd4fcb2c4bcee268e2b78e363509a7dc682f093c89958da8efa3b972dfe0

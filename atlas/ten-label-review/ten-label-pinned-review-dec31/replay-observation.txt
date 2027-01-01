@@ -1,0 +1,39 @@
+full 0 PASS: 18302 RUP additions including final empty clause
+truncated 1 REJECT: missing final empty clause
+unsupported_empty 1 REJECT: non-RUP at addition 1
+mutated_first 1 REJECT: non-RUP at addition 1
+{
+  "canonical_digest": "78e2bd711ec1c60222bb2e2962669d7cc755da38e07a256f27b555e073987a10",
+  "certificate_digest": "f98da2cbdc8584a180fee391e6a03dc8ee6367bd31828b22e6652e9b0fc4ddd1",
+  "bijection_size": 330,
+  "named_controls": {
+    "empty_assignment_without_nonempty": true,
+    "five_cycle_without_pure": true,
+    "triangles": 30,
+    "tetrahedra": 5
+  },
+  "random_rup_probes": 2400,
+  "rows": {
+    "full": {
+      "exit": 0,
+      "stdout": "PASS: 18302 RUP additions including final empty clause",
+      "seconds": 1.016
+    },
+    "truncated": {
+      "exit": 1,
+      "stdout": "REJECT: missing final empty clause",
+      "seconds": 1.125
+    },
+    "unsupported_empty": {
+      "exit": 1,
+      "stdout": "REJECT: non-RUP at addition 1",
+      "seconds": 0.051
+    },
+    "mutated_first": {
+      "exit": 1,
+      "stdout": "REJECT: non-RUP at addition 1",
+      "seconds": 0.067
+    }
+  },
+  "scope": "finite system only, no Lean kernel proof"
+}
