@@ -1,0 +1,26 @@
+Leaf cells: [(-3, 0), (0, -2), (1, 5)]
+Disjoint possible new neighbors: [[(-4, 0), (-3, -1), (-3, 1)], [(-1, -2), (0, -3), (1, -2)], [(0, 5), (1, 6), (2, 5)]]
+Minimum size: 3
+All minimum candidates: 27 ; cross-checked component comparisons: 1134
+Solution 1: ((-3, -1), (-1, -2), (0, 5)); 65 edges; all single deletions connected
+. . . . . . . . . .
+. . . + L . . . . .
+. + o o o . o o . .
+. L o o o o o o o .
+. . o o o o o o o .
+. . o o o o o o o .
+. . o o o o o o . .
+. . . o o o . . . .
+. . . . + L . . . .
+. . . . . . . . . .
+Solution 2: ((-3, 1), (-1, -2), (0, 5)); 65 edges; all single deletions connected
+. . . . . . . . . .
+. . . + L . . . . .
+. . o o o . o o . .
+. L o o o o o o o .
+. + o o o o o o o .
+. . o o o o o o o .
+. . o o o o o o . .
+. . . o o o . . . .
+. . . . + L . . . .
+. . . . . . . . . .

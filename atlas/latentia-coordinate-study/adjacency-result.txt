@@ -1,0 +1,3 @@
+Exact component/edge agreement checks on 3x3 subsets (initial plus deletions): 5632
+Mode 4 {"articulation_points": [[[-2, 0], [36, 1]], [[0, -1], [36, 1]], [[1, 4], [36, 1]]], "component_sizes": [38], "degree_counts": {"1": 3, "2": 8, "3": 9, "4": 18}, "edges": 59, "points": 38}
+Mode 8 {"articulation_points": [], "component_sizes": [38], "degree_counts": {"2": 2, "3": 1, "4": 8, "5": 4, "6": 5, "7": 7, "8": 11}, "edges": 113, "points": 38}
